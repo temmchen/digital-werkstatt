@@ -344,7 +344,7 @@ Dans la zone **Export**, tu crées des fichiers.
 
 ### Une seule page
 
-Chaque fiche de travail, chaque corrigé et chaque compte rendu tient sur **exactement une page A4** en format portrait. Si le contenu est trop long, toute la feuille est réduite de façon régulière : texte, logigramme et chronogramme ensemble. Rien n’est coupé. Pour de très longs tracés, la feuille peut donc devenir petite. Raccourcis alors le tracé.
+Chaque fiche de travail, chaque corrigé et chaque compte rendu tient sur **exactement une page A4** en format portrait. Si le contenu est trop long, toute la feuille est réduite de façon régulière : texte, logigramme et chronogramme ensemble. Rien n’est coupé. Pour de très longs tracés, la feuille peut donc devenir petite, mais jamais plus petite que la moitié de sa taille. Si un très grand circuit personnel ne tient toujours pas, il continue sur une deuxième page. Raccourcis alors le tracé.
 
 ### Dans MATLAB
 

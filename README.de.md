@@ -16,7 +16,7 @@ Beide Fassungen nutzen dieselben Dateien in `shared/` (Übungen, Beispiele, Spra
 | **Werkbank** | Ein Baustein (UND, ODER, NICHT, RS-Flipflop, Vorwärts-/Rückwärtszähler) mit Schaltzeichen, Wahrheits- bzw. Zustandstabelle, Gleichung und Zeitablaufdiagramm |
 | **Schaltungs-Werkstatt** | Schaltungen per Klick bauen, prüfen und simulieren; Wahrheitstabelle; Laden und Speichern |
 | **Übungen** | 34 Übungen in 5 Stufen: Verläufe zeichnen, Zählerstände eintragen, Wahrheitstabellen, Schaltungen bauen, Fehler finden – mit Tipps, Kontrolle und Lösung |
-| **Export** | Protokoll, Arbeitsblatt und Lösung als PDF (Portable Document Format) – immer genau eine DIN-A4-Seite –, Diagramm als SVG (Scalable Vector Graphics), PNG (Portable Network Graphics), CSV (kommagetrennte Werte) oder TikZ (für LaTeX) |
+| **Export** | Protokoll, Arbeitsblatt und Lösung als PDF (Portable Document Format) – eine DIN-A4-Seite, zu lange Blätter werden verkleinert –, Diagramm als SVG (Scalable Vector Graphics), PNG (Portable Network Graphics), CSV (kommagetrennte Werte) oder TikZ (für LaTeX) |
 
 Einstellungen: Sprache Deutsch/Französisch, Pegel 0/1 oder L/H, Hilfe je Bereich, Präsentationsmodus (große Schrift für den Beamer), automatische Sicherung.
 
@@ -34,7 +34,7 @@ Einstellungen: Sprache Deutsch/Französisch, Pegel 0/1 oder L/H, Hilfe je Bereic
 
     python3 web/tools/serve.py
 
-dann <http://127.0.0.1:8742/web/> öffnen. Französisch: `?lang=fr`; Direktlinks: `#exercise=3.2`, `#worksheet=3.2`, `#solution=3.2`.
+dann <http://127.0.0.1:8742/web/> öffnen. „Offline“ heißt: Die Seite braucht kein Internet und lädt nichts von fremden Servern; sie braucht aber einen Webserver (lokal genügt der Befehl oben mit Python), denn direkt als Datei (`file://`) geöffnet blockiert der Browser das Nachladen. Ohne eigene Installation geht es über GitHub Pages: <https://temmchen.github.io/digital-werkstatt/web/>. Französisch: `?lang=fr`; Direktlinks: `#exercise=3.2`, `#worksheet=3.2`, `#solution=3.2`.
 
 ## Skripte
 

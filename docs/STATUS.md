@@ -1,6 +1,6 @@
 # Status
 
-Stand: 12.12.2026 · Phasen 1–9 erledigt, **Haltepunkt 2** erreicht. Repository privat: https://github.com/temmchen/digital-werkstatt
+Stand: 12.12.2026 · Phasen 1–10 erledigt. Haltepunkt 2 freigegeben: Repository **öffentlich** https://github.com/temmchen/digital-werkstatt, Web-Version auf GitHub Pages https://temmchen.github.io/digital-werkstatt/web/
 
 ## Erledigt
 
@@ -14,20 +14,21 @@ Stand: 12.12.2026 · Phasen 1–9 erledigt, **Haltepunkt 2** erreicht. Repositor
 - **GitHub-Abläufe** `.github/workflows/tests.yml` (Node.js; MATLAB R2023b und aktuell, im privaten Repository nur mit Lizenz-Token) und `pages.yml` (nur von Hand, erst nach Freigabe).
 - README (kurz, DE, FR), CHANGELOG, Bildschirmfotos in `docs/img`.
 - Doku DE/FR in `docs/de` und `docs/fr` (Schülerheft, Lehrerhandbuch, Simulationsmodell, Dateiformat), Französisch gegengelesen; Checkliste `docs/TEST_MATLAB_ONLINE.md`.
-- GitHub: Repository privat angelegt; Ablauf „Tests“ grün (Web); MATLAB-Ablauf läuft erst öffentlich oder mit Lizenz-Token.
+- GitHub: Repository öffentlich, Pages eingerichtet; Ablauf „Tests“ grün für Web, MATLAB R2023b und MATLAB aktuell.
+- **Phase 10 – Zweitprüfung** (unabhängig): nichts Kritisches; Bitgleichheit an 9 neuen Schaltungen bestätigt. Behoben: Kopfzeile bei langen Titeln, Web-Start bei gesperrtem/beschädigtem Browserspeicher, „Prüfen“ in MATLAB und Web gleich (leerer Stimulus = Verläufe der Schaltung), Aufgabenfeld `locked` gegen den Modulo-Trick in 4.5/4.6, Schaltplan bei Zeichenaufgaben, Mindestgröße 50 % beim Einpassen, Taktgeber-Angabe in der Bausteinliste, Tipps 3.3/4.7, Musterverläufe 2.6/5.1/5.3, leerer Parameter im Web, tote Verweise, lastabhängiger Zeittest, Skript-Test schreibt nicht mehr ins Repository, README-Hinweis „offline“, Prüfpunkt Ersatzschrift ∧ ∨ ¬, neuere GitHub-Aktionen.
 
 ## Abweichungen und Hinweise (keine stillen Abstriche)
 
 - Negierte Eingänge sind intern eigene NICHT-Glieder (PLAN.md, Frage 1).
 - A4-Export für R2023b–R2024b über `print` mit A4-Papierformat (PLAN.md, Risiko 2), geprüft durch den GitHub-Lauf mit R2023b.
 - MATLAB Online ist hier nicht prüfbar: Checkliste `docs/TEST_MATLAB_ONLINE.md`.
-- Sehr lange Blätter (z. B. Protokoll mit 200 Schritten) werden stark verkleinert, bleiben aber eine Seite.
+- Zu lange Blätter werden höchstens auf die halbe Größe verkleinert; nur sehr große eigene Schaltungen (z. B. 6 Eingänge, 64 Tabellenzeilen) gehen dann auf eine zweite Seite. Alle Übungen und Beispiele sind eine Seite.
+- Nicht geändert (aus der Zweitprüfung): Bausteine heißen im Schaltplan B1, B2 … wie die Melder B1, B2 in einigen Übungen (Umbenennen wäre ein Formatbruch); automatische Anordnung für Schaltungen ohne Koordinaten (nur Skripte) ist einfach, Leitungen können sich kreuzen.
 - Ordner `build/` (Probeskripte, Probebilder, PDFs) ist von Git ausgenommen.
 
 ## Offen
 
-- Haltepunkt 2: Abschlussbericht, Frage nach Veröffentlichung und Pages.
-- Phase 10: unabhängige Zweitprüfung.
+- Test in MATLAB Online nach `docs/TEST_MATLAB_ONLINE.md` (durch eine Lehrkraft).
 
 ## Befehle
 

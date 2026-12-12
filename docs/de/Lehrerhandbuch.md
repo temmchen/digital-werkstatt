@@ -64,7 +64,7 @@ Sprachen: Deutsch und Französisch. Die Umschaltung wirkt sofort auf Oberfläche
 
 **Zu einer eigenen Schaltung** (Bereich Export, Quelle `Schaltung aus der Werkstatt`): `Arbeitsblatt (PDF)` und `Lösung (PDF)` erzeugen aus beliebigen Schaltungen ein Blatt. Alle Ausgänge sind zu zeichnen, ein Zähler zum Eintragen der Zählerstände, und bei Schaltungen ohne Speicher gibt es zusätzlich eine leere Wahrheitstabelle. Die Verläufe stammen aus der letzten Simulation in der Werkstatt. Damit können Sie eigene Aufgaben in wenigen Minuten erstellen: Schaltung in der Werkstatt zeichnen, simulieren und die Eingangsverläufe festlegen (Betriebsart Plan), dann im Bereich Export das Blatt erzeugen.
 
-**Jedes Blatt ist genau eine DIN-A4-Seite** (Hochformat). Ist der Inhalt länger, wird das ganze Blatt gleichmäßig verkleinert (Text, Schaltplan und Diagramm zusammen). Bei sehr langen Eingangsverläufen werden die Blätter dadurch klein. Halten Sie die Verläufe daher möglichst bei etwa 16 bis 32 Schritten.
+**Jedes Blatt ist genau eine DIN-A4-Seite** (Hochformat). Ist der Inhalt länger, wird das ganze Blatt gleichmäßig verkleinert (Text, Schaltplan und Diagramm zusammen). Bei sehr langen Eingangsverläufen werden die Blätter dadurch klein, höchstens bis auf die halbe Größe; nur sehr große eigene Schaltungen (etwa 6 Eingänge mit 64 Tabellenzeilen) gehen dann auf eine zweite Seite. Alle 34 Übungen passen auf eine Seite. Halten Sie die Verläufe daher möglichst bei etwa 16 bis 32 Schritten.
 
 Das Protokoll (`Protokoll (PDF)`) enthält den Schaltplan, die Bausteinliste, bei Schaltungen ohne Speicher die Schaltfunktion und die Wahrheitstabelle, das Zeitablaufdiagramm und fünf freie Zeilen für Beobachtungen.
 

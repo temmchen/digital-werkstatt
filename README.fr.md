@@ -16,7 +16,7 @@ Les deux versions utilisent les mêmes fichiers dans `shared/` (exercices, exemp
 | **Établi** | Un bloc (ET, OU, NON, bascule RS, compteur/décompteur) avec symbole, table de vérité ou d’états, équation et chronogramme |
 | **Atelier de circuits** | Monter, vérifier et simuler des logigrammes par clic ; table de vérité ; ouvrir et enregistrer |
 | **Exercices** | 34 exercices en 5 niveaux : tracer des chronogrammes, noter des valeurs du compteur, tables de vérité, monter des circuits, trouver des erreurs – avec indices, correction et solution |
-| **Export** | Compte rendu, fiche de travail et corrigé en PDF (Portable Document Format) – toujours une seule page A4 –, chronogramme en SVG (graphique vectoriel), PNG (image), CSV (valeurs séparées par des virgules) ou TikZ (pour LaTeX) |
+| **Export** | Compte rendu, fiche de travail et corrigé en PDF (Portable Document Format) – une page A4, les feuilles trop longues sont réduites –, chronogramme en SVG (graphique vectoriel), PNG (image), CSV (valeurs séparées par des virgules) ou TikZ (pour LaTeX) |
 
 Réglages : langue allemand/français, niveaux 0/1 ou L/H, aide par espace, mode présentation (grands caractères pour le vidéoprojecteur), sauvegarde automatique.
 
@@ -34,7 +34,7 @@ Réglages : langue allemand/français, niveaux 0/1 ou L/H, aide par espace, mode
 
     python3 web/tools/serve.py
 
-puis ouvrir <http://127.0.0.1:8742/web/?lang=fr>. Liens directs : `#exercise=3.2`, `#worksheet=3.2`, `#solution=3.2`.
+puis ouvrir <http://127.0.0.1:8742/web/?lang=fr>. « Hors ligne » signifie : la page n’a pas besoin d’internet et ne charge rien depuis des serveurs tiers ; il lui faut toutefois un serveur web (en local, la commande ci-dessus avec Python suffit), car ouverte directement comme fichier (`file://`), le navigateur bloque le chargement. Sans installation, via GitHub Pages : <https://temmchen.github.io/digital-werkstatt/web/?lang=fr>. Liens directs : `#exercise=3.2`, `#worksheet=3.2`, `#solution=3.2`.
 
 ## Scripts
 

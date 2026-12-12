@@ -118,6 +118,7 @@ Quelle: `Gewählte Übung` (Übung 3.2). Nach jedem Klick sehen Sie im Feld `Erz
 | 7.11 | Wechseln Sie die Quelle auf `Schaltung aus der Werkstatt` und erzeugen Sie `Arbeitsblatt (PDF)`. | Die Datei entsteht, eine A4-Seite. | ☐ |
 | 7.12 | Machen Sie im Bereich Übungen bei Übung 3.2 einige Eintragungen, klicken Sie auf `Kontrolle` und dann auf `Mein Ergebnis (PDF)`. | Datei `result_3-2_…pdf`. Es zeigt Ihre Eintragungen und die Punkte. Falsche Schritte sind schraffiert. | ☐ |
 | 7.13 | Wählen Sie die Sprache `Français` und erzeugen Sie `Compte rendu (PDF)` und `Corrigé (PDF)`. | Beide PDF-Dateien sind französisch. | ☐ |
+| 7.13a | Öffnen Sie ein Protokoll mit Schaltfunktion (z. B. Beispiel `1_und_oder_nicht`) und sehen Sie sich die Zeichen ∧, ∨ und ¬ an. | Die Zeichen sind lesbar und stehen auf der Grundlinie (unter Linux kann eine Ersatzschrift greifen). | ☐ |
 | 7.14 | Schließen Sie die App und starten Sie sie neu. Sehen Sie sich das Feld `Name` im Bereich Export an. | Das Feld `Name` ist **leer**. (`Schule` und `Klasse` bleiben erhalten.) | ☐ |
 
 ## 8. Skripte

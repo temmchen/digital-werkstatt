@@ -64,7 +64,7 @@ Langues : allemand et français. Le changement agit tout de suite sur l’interf
 
 **Pour un circuit personnel** (zone Export, source `Circuit de l’atelier`) : `Fiche de travail (PDF)` et `Corrigé (PDF)` créent une feuille à partir de n’importe quel circuit. Toutes les sorties sont à tracer, un compteur à compléter avec ses valeurs, et pour les circuits sans mémoire il y a en plus une table de vérité vide. Les tracés viennent de la dernière simulation faite dans l’atelier. Vous pouvez ainsi créer vos propres exercices en quelques minutes : dessiner le circuit dans l’atelier, le simuler et fixer l’évolution des entrées (mode Plan), puis créer la feuille dans la zone Export.
 
-**Chaque feuille tient sur exactement une page A4** (format portrait). Si le contenu est trop long, toute la feuille est réduite de façon régulière (texte, logigramme et chronogramme ensemble). Pour de très longs tracés d’entrée, les feuilles deviennent donc petites. Gardez de préférence les tracés entre 16 et 32 pas environ.
+**Chaque feuille tient sur exactement une page A4** (format portrait). Si le contenu est trop long, toute la feuille est réduite de façon régulière (texte, logigramme et chronogramme ensemble). Pour de très longs tracés d’entrée, les feuilles deviennent donc petites, au plus jusqu’à la moitié de leur taille ; seuls de très grands circuits personnels (par exemple 6 entrées et une table de 64 lignes) continuent alors sur une deuxième page. Les 34 exercices tiennent tous sur une page. Gardez de préférence les tracés entre 16 et 32 pas environ.
 
 Le compte rendu (`Compte rendu (PDF)`) contient le logigramme, la liste des blocs, pour les circuits sans mémoire l’équation logique et la table de vérité, le chronogramme et cinq lignes libres pour les observations.
 

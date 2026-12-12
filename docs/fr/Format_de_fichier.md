@@ -233,6 +233,7 @@ Le fichier s’appelle `<id>_<nom_court>.json`, par exemple `3.2_rs_priority.jso
 | `table` | `true` | compléter la table de vérité |
 | `build` | `true` | construire le circuit ; le circuit de référence sert au contrôle |
 | `blocks` | liste | blocs permis pour les exercices de construction, par exemple `["and", "or", "not"]` |
+| `locked` | liste | paramètres de bloc qui doivent garder leur valeur par défaut dans les exercices de construction, par exemple `["modulo"]` (4.5, 4.6 : la remise à zéro doit être réalisée avec une porte ET). Si la solution en modifie un, le contrôle échoue. |
 | `test` | tracés | tracé de test caché pour les exercices de construction avec mémoire ou compteur, construit comme `stimulus` |
 | `faulty` | circuit | circuit défectueux pour une recherche de défaut, au format `digital-werkstatt/1` |
 | `free` | `true` | exercice libre sans contrôle |

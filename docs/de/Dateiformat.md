@@ -233,6 +233,7 @@ Die Datei heißt `<id>_<kurzer_name>.json`, zum Beispiel `3.2_rs_priority.json`.
 | `table` | `true` | Wahrheitstabelle ausfüllen |
 | `build` | `true` | Schaltung bauen; die Musterschaltung dient zur Kontrolle |
 | `blocks` | Liste | erlaubte Bausteine bei Bauaufgaben, zum Beispiel `["and", "or", "not"]` |
+| `locked` | Liste | Bausteinparameter, die bei Bauaufgaben auf dem Grundwert bleiben müssen, zum Beispiel `["modulo"]` (4.5, 4.6: das Rücksetzen soll mit einem UND-Glied gebaut werden). Setzt die Lösung einen davon, ist die Kontrolle nicht bestanden. |
 | `test` | Verläufe | verdeckter Testverlauf für Bauaufgaben mit Speicher oder Zähler, aufgebaut wie `stimulus` |
 | `faulty` | Schaltung | fehlerhafte Schaltung bei einer Fehlersuche, im Format `digital-werkstatt/1` |
 | `free` | `true` | freie Aufgabe ohne Kontrolle |
