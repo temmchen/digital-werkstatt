@@ -16,8 +16,16 @@ const STORE = 'digital-werkstatt.settings';
 class App {
   constructor() {
     this.shared = SHARED;
-    const stored = JSON.parse(localStorage.getItem(STORE) ?? '{}');
+    // Browser storage may be blocked (private mode, school policy) or damaged:
+    // then the app starts with the default settings instead of an empty page.
+    let stored = {};
+    try {
+      const parsed = JSON.parse(localStorage.getItem(STORE) ?? '{}');
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) stored = parsed;
+    } catch { /* blocked or damaged: defaults */ }
     this.settings = { language: '', levelNames: '01', meta: { school: '', class: '' }, ...stored };
+    if (!this.settings.meta || typeof this.settings.meta !== 'object') this.settings.meta = { school: '', class: '' };
+    if (!['01', 'LH'].includes(this.settings.levelNames)) this.settings.levelNames = '01';
     this.levelNames = this.settings.levelNames;
     this.presentation = false;
     this.current = 'workbench';
@@ -129,7 +137,9 @@ class App {
     this.save();
   }
 
-  save() { localStorage.setItem(STORE, JSON.stringify(this.settings)); }
+  save() {
+    try { localStorage.setItem(STORE, JSON.stringify(this.settings)); } catch { /* storage blocked: settings last for this visit */ }
+  }
 
   help() { this.alert(this.t(`help.${this.current}`), `${this.t('app.help')} – ${this.t(`tab.${this.current}`)}`); }
 

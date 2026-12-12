@@ -5,7 +5,8 @@ import { normalizeExercise, truthTable, checkTraces, checkTable } from '../core/
 import { TimingDiagram } from './diagram.js';
 import { scaffold } from './workshop.js';
 import { worksheetDoc, printDocument } from './printdoc.js';
-import { h, select } from './dom.js';
+import { h, s, select } from './dom.js';
+import { drawSchematic } from './schematic.js';
 
 export class Exercises {
   constructor(app) {
@@ -190,6 +191,12 @@ export class Exercises {
     const parts = [];
     this.diagram = null;
     this.tableBox = null;
+    if (checkable && !(ex.task.build && !ex.task.faulty)) {
+      // the circuit belongs to the task (as on the worksheet): which flip-flop is "the upper one" etc.
+      const svg = s('svg', { role: 'img', 'aria-label': t('pdf.circuit') });
+      parts.push(h('div', { class: 'ex-schematic' }, svg));
+      drawSchematic(svg, ex.task.faulty ?? ex.circuit);
+    }
     if (hasTraces) {
       this.counterLabel = h('span');
       this.counterInput = h('input', { type: 'number', min: 0, max: 255, step: 1, value: 0, 'aria-label': t('diagram.counterValue'),

@@ -280,14 +280,29 @@ classdef Exercises < handle
             obj.Diagram = [];
             obj.UI.table = [];
             rows = {};
+            checkable = hasTraces || ex.task.table;
+            if checkable && ~(ex.task.build && isempty(ex.task.faulty))
+                rows{end + 1} = 'circuit';    % the circuit belongs to the task, as on the worksheet
+            end
             if hasTraces, rows{end + 1} = 'traces'; end
             if ex.task.table, rows{end + 1} = 'table'; end
             if isempty(rows), rows = {'info'}; end
             heights = repmat({'1x'}, 1, numel(rows));
+            heights(strcmp(rows, 'circuit')) = {app.fs(190)};
             obj.UI.task.RowHeight = heights;
             obj.UI.task.ColumnWidth = {'1x'};
             for r = 1:numel(rows)
                 switch rows{r}
+                    case 'circuit'
+                        axS = uiaxes(obj.UI.task);
+                        axS.Toolbar.Visible = 'off';
+                        disableDefaultInteractivity(axS);
+                        shown = ex.circuit;
+                        if ~isempty(ex.task.faulty)
+                            shown = ex.task.faulty;
+                        end
+                        drawnow
+                        dw.draw.schematic(axS, shown, 'Accent', dw.config().accent);
                     case 'traces'
                         box = uigridlayout(obj.UI.task, [2 1], 'RowHeight', {'fit', '1x'}, 'Padding', [0 0 0 0], 'RowSpacing', 3);
                         top = uigridlayout(box, [1 4], 'ColumnWidth', {'1x', 'fit', app.fs(90), 'fit'}, 'Padding', [0 0 0 0]);

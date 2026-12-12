@@ -119,6 +119,10 @@ table.tt td.bad { background: #ffd1d1; font-weight: bold; }
 table.tt select { min-height: 1.8em; padding: 0 .3em; }
 .table-scroll { max-height: 22em; overflow: auto; }
 
+/* exercises: circuit above the diagram */
+.ex-schematic { height: 13em; background: #fff; border: 1px solid var(--line); border-radius: 6px; margin: .4em 0; }
+.ex-schematic svg.schematic { cursor: default; }
+
 /* workshop */
 .workshop { display: grid; grid-template-columns: 1fr minmax(15em, 19em); grid-template-rows: auto auto minmax(20em, 1fr) auto; gap: .5em; }
 .workshop .banner, .workshop .toolbars, .workshop .sim-panel { grid-column: 1 / -1; }
