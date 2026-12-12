@@ -28,6 +28,8 @@ classdef TimingDiagram < handle
         ShowArrows = true
         ShowValue = true        % current level (or level at the cursor) at the right edge
         Blank = {}              % ids of traces drawn as an empty grid (worksheet)
+        Wrong = struct()        % id -> logical row: steps marked as wrong (hatched)
+        Guides = {}             % ids of traces that get a dotted line at the high level (to draw on)
         StepLabel = 'k'
         ClickedFcn = []
     end
@@ -66,6 +68,21 @@ classdef TimingDiagram < handle
             obj.Traces = traces;
             obj.Steps = nSteps;
             obj.refresh();
+        end
+
+        function setState(obj, traces, nSteps, view, cursor)
+            %SETSTATE Data, visible range and cursor in one call (one redraw; used by the live simulation).
+            obj.Traces = traces;
+            obj.Steps = nSteps;
+            obj.View = [max(0, round(view(1))), max(round(view(1)) + 1, round(view(2)))];
+            obj.Cursor = cursor;
+            key = sprintf('%d%s|', numel(obj.Traces), strjoin({obj.Traces.kind}, ','));
+            key = [key strjoin({obj.Traces.group}, ',')];
+            if ~strcmp(key, obj.LayoutKey) || ~isfield(obj.H, 'frame') || ~isvalid(obj.H.frame)
+                obj.refresh();
+            else
+                obj.update();
+            end
         end
 
         function setView(obj, k0, k1)
@@ -166,6 +183,7 @@ classdef TimingDiagram < handle
                 if strcmp(tr.kind, 'bit')
                     x = reshape([xOf(ks); xOf(ks + 1)], 1, []);
                     y = reshape([v; v], 1, []);
+                    % a drawn cell next to an empty one still gets its own horizontal stroke
                     set(obj.H.trace(t), 'XData', x, 'YData', lo + y * (hi - lo));
                     if obj.ShowArrows && ~isempty(tr.arrow) && ~blank && numel(ks) > 1
                         rising = strcmp(tr.arrow, 'rising');
@@ -184,6 +202,9 @@ classdef TimingDiagram < handle
                     [x, y, runs] = obj.busPath(v, ks, xOf, lo, hi, pps, blank);
                     set(obj.H.trace(t), 'XData', x, 'YData', y);
                     for r = 1:size(runs, 1)
+                        if isnan(runs(r, 3))
+                            continue
+                        end
                         label = obj.busText(runs(r, 3), tr.bits);
                         width = (runs(r, 2) - runs(r, 1)) * pps;
                         if width >= numel(label) * s.fontSize * 0.62 + 2 && busText < numel(obj.H.busText)
@@ -192,14 +213,20 @@ classdef TimingDiagram < handle
                                 'Position', [xOf((runs(r, 1) + runs(r, 2)) / 2), (lo + hi) / 2, 0]);
                         end
                     end
-                    if blank || ~obj.ShowValue || valueStep < 0 || valueStep >= obj.Steps
+                    if blank || ~obj.ShowValue || valueStep < 0 || valueStep >= obj.Steps || isnan(tr.values(valueStep + 1))
                         obj.H.value(t).String = '';
                     else
                         obj.H.value(t).String = obj.busText(tr.values(valueStep + 1), tr.bits);
                     end
                 end
-                if ~blank && any(tr.hatch(ks + 1))
-                    for k = ks(tr.hatch(ks + 1))
+                marks = tr.hatch(ks + 1);
+                if isfield(obj.Wrong, tr.id)
+                    wrongRow = obj.Wrong.(tr.id);
+                    wrongRow(end + 1:obj.Steps) = false;
+                    marks = marks | wrongRow(ks + 1);
+                end
+                if ~blank && any(marks)
+                    for k = ks(marks)
                         for i = 0:2
                             hx = [hx, xOf(k) + i * pps / 3, xOf(k) + (i + 1) * pps / 3, NaN]; %#ok<AGROW>
                             hy = [hy, lo, hi, NaN]; %#ok<AGROW>
@@ -224,11 +251,13 @@ classdef TimingDiagram < handle
             drawnow limitrate
         end
 
-        function [k, traceIndex] = hitTest(obj, point)
+        function [k, traceIndex, upper] = hitTest(obj, point)
             %HITTEST Step number and trace index under a point (axes coordinates, in points).
+            %   upper: true if the point is in the upper half of the trace row.
             g = obj.Geometry;
             k = NaN;
             traceIndex = 0;
+            upper = false;
             if isempty(fieldnames(g)) || point(1) < g.left || point(1) > g.right
                 return
             end
@@ -236,6 +265,7 @@ classdef TimingDiagram < handle
             for t = 1:numel(obj.Traces)
                 if point(2) >= g.rowBottom(t) && point(2) < g.rowBottom(t) + g.rowHeight
                     traceIndex = t;
+                    upper = point(2) >= (g.low(t) + g.high(t)) / 2;
                 end
             end
         end
@@ -361,7 +391,7 @@ classdef TimingDiagram < handle
             set(h.sep, 'XData', sx, 'YData', sy);
             [bx, by] = dw.ui.TimingDiagram.segments(repmat(g.left, 1, nT), repmat(g.right, 1, nT), g.low, g.low);
             set(h.base, 'XData', bx, 'YData', by);
-            isBlank = ismember({obj.Traces.id}, obj.Blank);
+            isBlank = ismember({obj.Traces.id}, [obj.Blank, obj.Guides]) & strcmp({obj.Traces.kind}, 'bit');
             [ux, uy] = dw.ui.TimingDiagram.segments(repmat(g.left, 1, nnz(isBlank)), ...
                 repmat(g.right, 1, nnz(isBlank)), g.high(isBlank), g.high(isBlank));
             set(h.guide, 'XData', ux, 'YData', uy);
@@ -432,7 +462,7 @@ classdef TimingDiagram < handle
                 y = [hi, hi, NaN, lo, lo];
                 return
             end
-            change = [true, diff(v) ~= 0];
+            change = [true, ~(diff(v) == 0)];      % NaN (empty) cells are runs of their own
             starts = ks(change);
             ends = [starts(2:end), ks(end) + 1];
             d = min(0.18 * pps, 3);
@@ -475,7 +505,7 @@ classdef TimingDiagram < handle
 
         function onClick(obj)
             point = obj.Axes.CurrentPoint(1, 1:2);
-            [k, traceIndex] = obj.hitTest(point);
+            [k, traceIndex, upper] = obj.hitTest(point);
             if isnan(k)
                 return
             end
@@ -484,7 +514,7 @@ classdef TimingDiagram < handle
                     obj.setCursor(k);
                 end
             else
-                obj.ClickedFcn(k, traceIndex);
+                obj.ClickedFcn(k, traceIndex, upper);
             end
         end
     end
