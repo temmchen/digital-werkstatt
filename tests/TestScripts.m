@@ -51,7 +51,13 @@ classdef TestScripts < matlab.unittest.TestCase
             tc.addTeardown(@() cd(here));
             before = findall(groot, 'Type', 'figure');
             tc.addTeardown(@() delete(setdiff(findall(groot, 'Type', 'figure'), before)));
-            evalc('run(script)');
+            % run a copy in the temporary folder: run() changes to the script's own
+            % folder, and the PDFs the examples write must not land in the repository
+            [~, name] = fileparts(script);
+            copy = fullfile(folder, [name '.m']);
+            copyfile(script, copy);
+            evalc('run(copy)');
+            tc.verifyEmpty(dir(fullfile(fileparts(script), '*.pdf')), 'no files written next to the example scripts');
             tc.verifyNotEmpty(setdiff(findall(groot, 'Type', 'figure'), before), 'the script shows a window');
         end
     end

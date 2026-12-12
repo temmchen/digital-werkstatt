@@ -55,12 +55,15 @@ classdef TestApp < matlab.unittest.TestCase
             sim = tc.App.Workbench.Sim;
             sim.toggleInput(1);
             drawnow
-            t = tic;
-            for i = 1:10
+            % median of single clicks: robust against a busy computer (CI, MATLAB Online)
+            times = zeros(1, 11);
+            for i = 1:11
+                t = tic;
                 sim.toggleInput(mod(i, 2) + 1);
                 drawnow limitrate
+                times(i) = toc(t);
             end
-            tc.verifyLessThan(toc(t) / 10, 0.2);
+            tc.verifyLessThan(median(times), 0.25);
         end
 
         function modes(tc)
