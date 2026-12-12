@@ -11,7 +11,10 @@ for i = 1:numel(circuit.inputs)
         high = 1;
         if isfield(in, 'period') && ~isempty(in.period), period = in.period; end
         if isfield(in, 'high') && ~isempty(in.high), high = in.high; end
-        detail = sprintf('%s%s%s %d, %s %d', detail, tr.t('param.colon'), tr.t('param.period'), period, tr.t('param.high'), high);
+        period = max(2, round(period));
+        high = min(max(1, round(high)), period - 1);      % as in the simulation
+        detail = sprintf('%s%s%s %d, %s%s%d', detail, tr.t('param.colon'), tr.t('param.period'), period, ...
+            tr.t('param.high'), tr.t('param.colon'), high);
     elseif strcmp(in.type, 'const')
         detail = sprintf('%s %d', detail, isfield(in, 'value') && ~isempty(in.value) && in.value ~= 0);
     end

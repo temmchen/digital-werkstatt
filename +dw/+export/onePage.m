@@ -12,7 +12,7 @@ if numel(doc.Pages) <= 1
 end
 perPage = (doc.Height - doc.Margin.top - doc.Margin.bottom) * doc.Scale;   % mm on paper
 hi = 1;
-lo = 0.3;
+lo = 0.5;            % smaller than half size is no longer readable on paper
 guess = max(lo, min(0.98, 0.98 * perPage / doc.used()));
 delete(doc);
 best = [];
@@ -32,13 +32,15 @@ for round = 1:6
         break
     end
     if isempty(best)
-        guess = max(0.3, guess * 0.92);
+        guess = max(lo, guess * 0.92);
     else
         guess = (lo + hi) / 2;
     end
 end
 if isempty(best)
-    best = build(lo);     % smallest scale: always one page for the documents of this app
+    % does not fit even at half size (e.g. own circuits with 6 inputs and a
+    % 64-row truth table): stay readable and continue on a second page
+    best = build(lo);
 end
 file = best.finish(file);
 end

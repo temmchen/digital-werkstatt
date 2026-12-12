@@ -41,7 +41,7 @@ function ttTable(app, tt, values, wrong) {
 
 function blockList(app, circuit) {
   const rows = [];
-  for (const i of circuit.inputs) rows.push([i.id, app.t(`inputType.${i.type}`), i.type === 'clock' ? `T = ${i.period ?? 2}, high = ${i.high ?? 1}` : '', i.name]);
+  for (const i of circuit.inputs) rows.push([i.id, app.t(`inputType.${i.type}`), i.type === 'clock' ? clockText(app, i) : '', i.name]);
   for (const b of circuit.blocks) {
     const def = registry[b.type];
     const p = blockParams(def, b);
@@ -56,6 +56,13 @@ function blockList(app, circuit) {
   return h('table', { class: 'doc-list' },
     h('thead', {}, h('tr', {}, ['colId', 'colType', 'colParams', 'colName'].map((c) => h('th', {}, app.t(`pdf.${c}`))))),
     h('tbody', {}, rows.map((r) => h('tr', {}, r.map((v) => h('td', {}, v))))));
+}
+
+// "Periode 3, Schritte auf 1: 2" – same text and limits as the MATLAB block list
+function clockText(app, input) {
+  const period = Math.max(2, Math.round(Number(input.period ?? 2)));
+  const high = Math.min(Math.max(1, Math.round(Number(input.high ?? 1))), period - 1);
+  return `${app.t('param.period')} ${period}, ${app.t('param.high')}${app.t('param.colon')}${high}`;
 }
 
 export function protocolDoc(app, circuit, result, meta, labelMode = 'both') {
@@ -140,6 +147,8 @@ export const PAGE = { width: 177, height: 265 };
  * Scale the document so that it fills at most one A4 page. The area is laid out
  * off screen at the width of the text area and measured; a document that is too
  * tall is shrunk with CSS zoom (text and graphics alike, nothing is cut off).
+ * Never below half size: a document that does not fit even then (very large
+ * own circuits) keeps half size and continues on a second page.
  * Returns the factor used (1 = fits without scaling).
  */
 export function fitToPage(area, doc) {
@@ -154,11 +163,12 @@ export function fitToPage(area, doc) {
   if (height(1) > PAGE.height) {
     // largest factor that still fits, found by bisection (the height does not
     // shrink exactly in proportion, because text reflows into wider lines)
-    let lo = 0.3, hi = 1;
+    let lo = 0.5, hi = 1;     // below half size print is no longer readable
     for (let round = 0; round < 10; round++) {
       const mid = (lo + hi) / 2;
       if (height(mid) <= PAGE.height) lo = mid; else hi = mid;
     }
+    // at half size the rest continues on a second page (only for very large own circuits)
     fit = Math.floor(lo * 1000) / 1000;
     height(fit);
   }

@@ -389,7 +389,7 @@ classdef Document < handle
             box = patch(ax, m.left + [0 boxW boxW 0], y + [0 0 8 8], obj.Config.accent, 'EdgeColor', 'none');
             uistack(box, 'bottom');
             uistack(box, 'up');             % above the white page background
-            text(ax, m.left + boxW + 3, y + 4, obj.Title, 'Interpreter', 'none', 'FontSize', obj.pt(13), ...
+            titleText = text(ax, m.left + boxW + 3, y + 4, obj.Title, 'Interpreter', 'none', 'FontSize', obj.pt(13), ...
                 'FontWeight', 'bold', 'Color', [0 0 0], 'VerticalAlignment', 'middle');
             school = obj.Meta.school;
             if isempty(school)
@@ -411,8 +411,23 @@ classdef Document < handle
                     logoW = logoW + 3;
                 end
             end
-            text(ax, right - logoW, y + 4, school, 'Interpreter', 'none', 'FontSize', obj.pt(9), 'Color', [0 0 0], ...
+            schoolText = text(ax, right - logoW, y + 4, school, 'Interpreter', 'none', 'FontSize', obj.pt(9), 'Color', [0 0 0], ...
                 'HorizontalAlignment', 'right', 'VerticalAlignment', 'middle');
+            % a long title must not run into the school name or over the edge:
+            % smaller type down to 9 pt, then shortened with an ellipsis
+            free = right - logoW - m.left - boxW - 3;
+            if ~isempty(school)
+                free = free - schoolText.Extent(3) - 4;
+            end
+            while titleText.Extent(3) > free && titleText.FontSize > obj.pt(9) + 1e-9
+                titleText.FontSize = max(obj.pt(9), titleText.FontSize - obj.pt(0.5));
+            end
+            full = char(obj.Title);
+            n = numel(full);
+            while titleText.Extent(3) > free && n > 1
+                n = n - 1;
+                titleText.String = [strtrim(full(1:n)) '…'];
+            end
             y = y + 9.5;
             line(ax, [m.left right], [y y], 'Color', obj.Config.accent, 'LineWidth', 1.0);
             if first && obj.ShowFields
