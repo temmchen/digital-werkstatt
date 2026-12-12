@@ -62,8 +62,10 @@ classdef Workbench < handle
 
             right = uipanel(grid, 'Title', '', 'FontSize', app.fs(12), 'FontWeight', 'bold');
             obj.UI.tablePanel = right;
-            rg = uigridlayout(right, [1 1], 'Padding', [4 4 4 4]);
+            rg = uigridlayout(right, [2 1], 'RowHeight', {'1x', 'fit'}, 'Padding', [4 4 4 4]);
             obj.UI.table = uitable(rg, 'FontSize', app.fs(13), 'RowName', {}, 'ColumnEditable', false);
+            obj.UI.toLogic = uibutton(rg, 'Text', app.t('logic.runTable'), 'FontSize', app.fs(12), ...
+                'ButtonPushedFcn', @(~, ~) obj.toLogic());
 
             bottom = uipanel(grid, 'Title', app.t('diagram.title'), 'FontSize', app.fs(12), 'FontWeight', 'bold');
             bottom.Layout.Row = 2;
@@ -193,6 +195,13 @@ classdef Workbench < handle
             obj.simChanged();
         end
 
+        function toLogic(obj)
+            %TOLOGIC Run through the truth table of the block in the tab "Schaltfunktion".
+            if obj.App.Logic.showCircuit(obj.Circuit)
+                obj.App.selectTab('logic');
+            end
+        end
+
         function fillTable(obj)
             app = obj.App;
             def = dw.sim.registry().(obj.Block.type);
@@ -200,6 +209,7 @@ classdef Workbench < handle
             names = app.LevelNames;
             tbl = obj.UI.table;
             removeStyle(tbl);
+            obj.UI.toLogic.Visible = strcmp(def.category, 'gate');
             switch def.category
                 case 'gate'
                     tt = dw.exercise.truthTable(obj.Circuit);

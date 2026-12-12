@@ -1,5 +1,6 @@
 classdef App < handle
-    %APP Main window of the Digital-Werkstatt: workbench, circuit workshop, exercises, export.
+    %APP Main window of the Digital-Werkstatt: workbench, switching function, circuit workshop,
+    %   exercises, export.
     %   One uifigure, built in code only. Language, level names (0/1 or L/H)
     %   and presentation mode can be switched at run time; the window is
     %   then rebuilt while the views keep their state.
@@ -11,6 +12,7 @@ classdef App < handle
         LevelNames = '01'
         Scale = 1               % 1 = normal, 1.45 = presentation mode
         Workbench
+        Logic
         Workshop
         Exercises
         ExportView
@@ -48,6 +50,7 @@ classdef App < handle
             obj.Fig.SizeChangedFcn = @(~, ~) obj.onResize();
 
             obj.Workbench = dw.ui.Workbench(obj);
+            obj.Logic = dw.ui.LogicView(obj);
             obj.Workshop = dw.ui.Workshop(obj);
             obj.Exercises = dw.ui.Exercises(obj);
             obj.ExportView = dw.ui.ExportView(obj);
@@ -61,7 +64,7 @@ classdef App < handle
         end
 
         function delete(obj)
-            views = {obj.Workbench, obj.Workshop, obj.Exercises, obj.ExportView};
+            views = {obj.Workbench, obj.Logic, obj.Workshop, obj.Exercises, obj.ExportView};
             for i = 1:numel(views)
                 if ~isempty(views{i}) && isvalid(views{i})
                     delete(views{i});
@@ -159,6 +162,7 @@ classdef App < handle
                 selected = obj.currentTab();
             end
             obj.Workbench.detach();
+            obj.Logic.detach();
             obj.Workshop.detach();
             obj.Exercises.detach();
             obj.ExportView.detach();
@@ -186,8 +190,8 @@ classdef App < handle
 
             obj.TabGroup = uitabgroup(main, 'SelectionChangedFcn', @(~, ~) obj.onResize());
             obj.Tabs = struct();
-            names = {'workbench', 'workshop', 'exercises', 'export'};
-            views = {obj.Workbench, obj.Workshop, obj.Exercises, obj.ExportView};
+            names = {'workbench', 'logic', 'workshop', 'exercises', 'export'};
+            views = {obj.Workbench, obj.Logic, obj.Workshop, obj.Exercises, obj.ExportView};
             for i = 1:numel(names)
                 obj.Tabs.(names{i}) = uitab(obj.TabGroup, 'Title', obj.t(['tab.' names{i}]));
                 views{i}.build(obj.Tabs.(names{i}));
@@ -206,6 +210,7 @@ classdef App < handle
             end
             drawnow
             obj.Workbench.resize();
+            obj.Logic.resize();
             obj.Workshop.resize();
             obj.Exercises.resize();
         end

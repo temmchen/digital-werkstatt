@@ -97,7 +97,7 @@ classdef Workshop < handle
             obj.UI.modeButton.Layout.Row = 1;
             obj.UI.modeButton.Layout.Column = 12;
             actions = {'move', @() obj.armMove(); 'delete', @() obj.deleteSelected(); 'undo', @() obj.undo(); ...
-                'redo', @() obj.redo(); 'check', @() obj.check(); 'truthTable', @() obj.showTruthTable(); ...
+                'redo', @() obj.redo(); 'check', @() obj.check(); 'truthTable', @() obj.showTruthTable(); 'toLogic', @() obj.toLogic(); ...
                 'new', @() obj.newCircuit(); 'load', @() obj.loadDialog(); 'save', @() obj.saveDialog()};
             obj.UI.actions = struct();
             for i = 1:size(actions, 1)
@@ -113,7 +113,7 @@ classdef Workshop < handle
             obj.UI.examples = uidropdown(bar, 'Items', items, 'FontSize', f(12), ...
                 'ValueChangedFcn', @(src, ~) obj.loadExample(src));
             obj.UI.examples.Layout.Row = 2;
-            obj.UI.examples.Layout.Column = [10 12];
+            obj.UI.examples.Layout.Column = [11 12];
 
             % canvas and side panel
             obj.UI.ax = uiaxes(grid);
@@ -482,6 +482,16 @@ classdef Workshop < handle
                 messages = {app.t('workshop.msgOk')};
             end
             obj.showMessages(messages);
+        end
+
+        function ok = toLogic(obj)
+            %TOLOGIC Run through the truth table of the circuit in the tab "Schaltfunktion".
+            ok = obj.App.Logic.showCircuit(obj.Circuit);
+            if ok
+                obj.App.selectTab('logic');
+            else
+                obj.App.alert(obj.App.t('workshop.msgNoTable'));
+            end
         end
 
         function tt = showTruthTable(obj)

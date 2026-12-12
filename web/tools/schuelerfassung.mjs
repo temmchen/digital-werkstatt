@@ -20,7 +20,7 @@ const FULL = 'https://github.com/temmchen/digital-werkstatt';
 // changed guide makes the build fail instead of leaving MATLAB text behind.
 const GUIDES = {
   'docs/de/Schuelerheft.md': [
-    ['Es gibt zwei Wege. Beide zeigen dieselben vier Bereiche.\n\n- **Im Browser (Web-Version):** Deine Lehrkraft nennt dir eine Adresse. Du öffnest sie in einem aktuellen Browser. Du musst nichts installieren.\n- **In MATLAB:** Du gibst im Befehlsfenster `DigitalWerkstatt` ein und drückst die Eingabetaste. Es öffnet sich ein Fenster. In MATLAB Online (MATLAB im Browser) ist es derselbe Befehl.',
+    ['Es gibt zwei Wege. Beide zeigen dieselben fünf Bereiche.\n\n- **Im Browser (Web-Version):** Deine Lehrkraft nennt dir eine Adresse. Du öffnest sie in einem aktuellen Browser. Du musst nichts installieren.\n- **In MATLAB:** Du gibst im Befehlsfenster `DigitalWerkstatt` ein und drückst die Eingabetaste. Es öffnet sich ein Fenster. In MATLAB Online (MATLAB im Browser) ist es derselbe Befehl.',
       `Öffne in einem aktuellen Browser (Safari, Chrome, Edge oder Firefox) die Adresse\n\n**<${PAGES}>**\n\nDu musst nichts installieren und brauchst kein Konto. Das Programm speichert nichts über dich; Einstellungen wie die Sprache bleiben nur in deinem Browser.`],
     ['| `Diagramm (PDF)` (MATLAB) oder `Diagramm (SVG)` (Browser) |', '| `Diagramm (SVG)` |'],
     ['**In MATLAB** landen die Dateien im Ordner, der bei `Ordner` steht. Das ist zu Beginn der Unterordner `DigitalWerkstatt-Export` im aktuellen MATLAB-Ordner. In **MATLAB Online** findest du die Dateien links im Dateibereich. Mit Rechtsklick und `Herunterladen` holst du sie auf dein Gerät.\n\n**Im Browser** werden', 'Der Browser lädt'],
@@ -28,7 +28,7 @@ const GUIDES = {
     [/### In MATLAB\n\n[^\n]*\n\n### Im Browser\n/, '### PDF erzeugen\n'],
   ],
   'docs/fr/Cahier_eleve.md': [
-    ['Il y a deux possibilités. Les deux montrent les mêmes quatre zones.\n\n', ''],
+    ['Il y a deux possibilités. Les deux montrent les mêmes cinq zones.\n\n', ''],
     ['- **Dans le navigateur (version web) :** Ton enseignant te donne une adresse. Tu l’ouvres dans un navigateur récent. Tu n’as rien à installer.\n- **Dans MATLAB :** Tu tapes `DigitalWerkstatt` dans la fenêtre de commande et tu appuies sur la touche Entrée. Une fenêtre s’ouvre. Dans MATLAB Online (MATLAB dans le navigateur), la commande est la même.',
       `Ouvre dans un navigateur récent (Safari, Chrome, Edge ou Firefox) l’adresse\n\n**<${PAGES}?lang=fr>**\n\nTu n’as rien à installer et tu n’as pas besoin de compte. Le programme n’enregistre rien sur toi ; les réglages comme la langue restent seulement dans ton navigateur.`],
     ['| `Chronogramme (PDF)` (MATLAB) ou `Chronogramme (SVG)` (navigateur) |', '| `Chronogramme (SVG)` |'],
@@ -77,6 +77,7 @@ Rien à installer, pas de compte, pas de cookies, pas de publicité. La page ne 
 | Bereich · Zone | Deutsch | Français |
 |---|---|---|
 | **Werkbank · Établi** | Einen Baustein ausprobieren: Eingänge schalten, Ausgang und Wahrheitstabelle sehen. | Essayer un bloc : commuter les entrées, voir la sortie et la table de vérité. |
+| **Schaltfunktion · Fonction logique** | Gleichung oder Wahrheitstabelle eingeben: Das Programm baut die Schaltung und läuft die Tabelle Zeile für Zeile durch – du siehst, wann ein Ausgang umschaltet. | Saisir une équation ou une table de vérité : le programme construit le circuit et parcourt la table ligne par ligne – tu vois quand une sortie bascule. |
 | **Schaltungs-Werkstatt · Atelier** | Eigene Schaltungen bauen, prüfen, simulieren, speichern. | Construire, vérifier, simuler et enregistrer ses propres circuits. |
 | **Übungen · Exercices** | 34 Übungen in 5 Stufen, mit Tipps und Kontrolle. | 34 exercices en 5 niveaux, avec indices et contrôle. |
 | **Export** | Protokoll, Arbeitsblatt und Ergebnis als PDF (eine A4-Seite), Diagramm als Bild. | Compte rendu, fiche et résultat en PDF (une page A4), chronogramme en image. |

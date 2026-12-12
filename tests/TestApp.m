@@ -19,12 +19,55 @@ classdef TestApp < matlab.unittest.TestCase
 
     methods (Test)
         function allTabsOpenQuickly(tc)
-            tabs = {'workbench', 'workshop', 'exercises', 'export', 'workbench'};
+            tabs = {'workbench', 'logic', 'workshop', 'exercises', 'export', 'workbench'};
             for i = 1:numel(tabs)
                 tc.App.selectTab(tabs{i});
                 drawnow
                 tc.verifyEqual(tc.App.currentTab(), tabs{i});
             end
+        end
+
+        function switchingFunction(tc)
+            lv = tc.App.Logic;
+            tc.App.selectTab('logic');
+            lv.setMode('equation');
+            lv.setText('S = A ⊕ B; C = A ∧ B');
+            tc.verifyTrue(lv.generate());
+            tc.verifyEqual(lv.Result.table.out, [0 0; 1 0; 1 0; 0 1]);
+            tc.verifyEqual({lv.Result.lines.min}, {'A ∧ ¬B ∨ ¬A ∧ B', 'A ∧ B'});
+            % run through the table: every step shows the row of the sequence
+            lv.setOrder('gray');
+            for k = 0:3
+                lv.go(k);
+                drawnow
+                tc.verifyEqual(lv.K, k);
+            end
+            lv.go(99);
+            tc.verifyEqual(lv.K, 3);
+            lv.play();
+            lv.stop();
+            % errors are shown, not thrown
+            lv.setText('Q = A ∧');
+            tc.verifyFalse(lv.generate());
+            tc.verifyNotEmpty(lv.Message);
+            % truth table -> simplified equation and circuit
+            lv.setMode('table');
+            lv.resizeSpec(3, 1);
+            lv.clearTable();
+            for r = [2 4 6 7 8]
+                lv.setCell(r, 1, '1');
+            end
+            lv.setCell(1, 1, 'x');
+            tc.verifyTrue(lv.generate());
+            tc.verifyEqual({lv.Result.lines.min}, {'A ∧ B ∨ C'});
+            tt = dw.exercise.truthTable(lv.Result.circuit);
+            tc.verifyEqual(tt.out.', [0 1 0 1 0 1 1 1]);
+            % into the workshop and back
+            lv.openInWorkshop();
+            tc.verifyEqual(tc.App.currentTab(), 'workshop');
+            tc.verifyTrue(tc.App.Workshop.toLogic());
+            tc.verifyEqual(tc.App.currentTab(), 'logic');
+            tc.verifyEqual(lv.Result.origin, 'circuit');
         end
 
         function workbenchAllBlocks(tc)
