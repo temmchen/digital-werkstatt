@@ -41,4 +41,9 @@ end
 if ~isfield(circuit, 'stimulus') || isempty(circuit.stimulus)
     circuit.stimulus = struct();
 end
+% canonical field order, so that equal circuits compare equal
+first = {'format', 'title', 'inputs', 'outputs', 'blocks', 'wires', 'probes', 'stimulus'};
+names = fieldnames(circuit);
+rest = names(~ismember(names, first));
+circuit = orderfields(circuit, [first(:); rest(:)]);
 end

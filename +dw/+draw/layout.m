@@ -128,6 +128,7 @@ end
 
 allWire = vertcat(wires{:}, zeros(0, 2));
 geo = struct();
+geo.circuit = circuit;
 geo.inputs = inputs;
 geo.outputs = outputs;
 geo.blocks = blocks;
