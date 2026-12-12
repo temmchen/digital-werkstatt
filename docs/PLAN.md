@@ -1,6 +1,6 @@
 # Digital-Werkstatt – Plan
 
-Stand: 12.12.2026 · Version 0.1.0 · Haltepunkt 1
+Stand: 12.12.2026 · Version 0.1.0 · Haltepunkt 1 (Version 0.2.0 mit dem Bereich Schaltfunktion: siehe STATUS.md)
 
 ## 1. Werkzeuge (geprüft)
 

@@ -1,5 +1,13 @@
 # Änderungen / Modifications
 
+## 0.2.0 – 12.12.2026
+
+- Neuer Bereich **Schaltfunktion** / nouvelle zone **Fonction logique** (MATLAB und Web): Gleichung oder Wahrheitstabelle (mit × für beliebig) → Schaltung, Wahrheitstabelle, Normalform (DNF), vereinfachte Gleichung (Quine-McCluskey) und Zeitablaufdiagramm. Animation „Tabelle durchlaufen“: Zeile für Zeile, binär oder im Gray-Code, mit Pegeln im Schaltplan, wachsendem Diagramm und ⚡ bei jeder Änderung eines Ausgangs. Übergabe aus Werkstatt und Werkbank, Direktlink `#logic=` (Web).
+- MATLAB und Web erzeugen dieselben Schaltungen; Referenzfälle in `shared/logic/reference.json`.
+- MATLAB: Fehler „Unrecognized property 'Value' for class 'matlab.ui.control.Button'“ beim Wechsel der Eingangsart in der Werkbank behoben.
+- Web: Direktlink auf eine Übung zeigt wieder die richtige Übung (nicht 1.1).
+- Schülerfassung ohne MATLAB als eigenes öffentliches Repository (`web/tools/schuelerfassung.mjs`).
+
 ## 0.1.0 – 12.12.2026
 
 Erste Fassung / Première version.

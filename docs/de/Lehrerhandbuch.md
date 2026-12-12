@@ -30,11 +30,12 @@ Die Digital-Werkstatt ist ein Lernprogramm für Schaltungen mit UND, ODER, NICHT
 
 Beide Fassungen lesen dieselben Dateien im Ordner `shared/` (Übungen, Beispiele, Sprachtexte, Referenzfälle). Die Simulation rechnet in beiden Fassungen bitgleich (siehe [Simulationsmodell](Simulationsmodell.md)).
 
-Das Programm hat vier Bereiche (Reiter):
+Das Programm hat fünf Bereiche (Reiter):
 
 | Bereich | Zweck |
 |---|---|
 | **Werkbank** | Einen einzelnen Baustein untersuchen: Parameter, Schaltzeichen, Tabelle, Zeitablaufdiagramm. |
+| **Schaltfunktion** | Aus einer Gleichung oder Wahrheitstabelle die Schaltung, die Normalform (DNF, disjunktive Normalform), die vereinfachte Gleichung und das Zeitablaufdiagramm erzeugen; die Tabelle Zeile für Zeile als Animation durchlaufen. |
 | **Schaltungs-Werkstatt** | Eigene Schaltungen als Funktionsplan zeichnen, prüfen und simulieren. |
 | **Übungen** | 34 Aufgaben in 5 Stufen mit automatischer Kontrolle, Tipps und Arbeitsblättern. |
 | **Export** | Protokoll, Arbeitsblatt, Lösung, Diagramm (PDF, PNG bzw. SVG), Rohdaten (CSV), TikZ und Schaltung (JSON). |
@@ -96,6 +97,18 @@ Wenn Sie den Link `#worksheet=…` oder `#solution=…` verteilen, öffnet sich 
 
 Die Reihenfolge ist ein Vorschlag. Jede Übung lässt sich einzeln aufrufen.
 
+### Schaltfunktionen: Gleichung, Tabelle und Animation
+
+Der Bereich **Schaltfunktion** verbindet die drei Darstellungen einer kombinatorischen Schaltung: Gleichung, Wahrheitstabelle und Schaltung, dazu das Zeitablaufdiagramm.
+
+- **Gleichung → Tabelle, Schaltung, Diagramm:** z. B. `Q = A ∧ ¬B ∨ C`. Erlaubt sind auch `& | ! * + '` und die Wörter UND/ODER/NICHT/XOR (französisch ET/OU/NON). Mehrere Ausgänge: eine Gleichung je Zeile. Höchstens 6 Eingänge.
+- **Tabelle → Gleichung, Schaltung, Diagramm:** 1 bis 5 Eingänge, 1 bis 3 Ausgänge; Ausgangswerte 0, 1 oder × (beliebig). Die Schaltung entsteht wahlweise aus der vereinfachten Gleichung (Verfahren nach Quine und McCluskey, kleinste Zahl von Termen, dann von Variablen) oder aus der Normalform (DNF).
+- **Animation:** `▶ Abspielen` läuft Zeile für Zeile durch die Tabelle. Tabelle, Schaltplan (Pegel in Farbe) und Diagramm zeigen dieselbe Zeile; ein Satz nennt die geänderten Eingänge und Ausgänge, `⚡` markiert eine Änderung am Ausgang. Mit der Reihenfolge **Gray-Code** ändert sich je Schritt nur ein Eingang – gut, um Ursache und Wirkung zu besprechen.
+- Aus der Werkstatt (`Als Schaltfunktion`) und der Werkbank (`Tabelle durchlaufen`) kommt die aktuelle Schaltung direkt in diesen Bereich; `In der Werkstatt öffnen` geht den umgekehrten Weg.
+- Direktlink in der Web-Version: `#logic=` und die Gleichung, z. B. `…/web/#logic=S%20%3D%20A%20%E2%8A%95%20B%3B%20C%20%3D%20A%20%E2%88%A7%20B` (Halbaddierer).
+
+Unterrichtsideen: eine Gleichung vorgeben und die Tabelle vorhersagen lassen, dann mit der Animation kontrollieren; eine Tabelle mit × eintragen und vergleichen, wie kurz die vereinfachte Gleichung gegenüber der Normalform wird; De Morgan prüfen, indem zwei Gleichungen als Q1 und Q2 eingegeben werden und die Ausgänge in jeder Zeile gleich sind.
+
 ### Selbstkontrolle und Leistungsnachweis
 
 - Die Schülerinnen und Schüler kontrollieren sich selbst: `Kontrolle` markiert falsche Schritte und nennt die Punkte; `Tipp` zeigt die Hinweise nacheinander; `Lösung zeigen` trägt die Lösung ein.
@@ -115,7 +128,7 @@ Die Reihenfolge ist ein Vorschlag. Jede Übung lässt sich einzeln aufrufen.
 
 1. Öffnen Sie MATLAB und wechseln Sie in den Ordner der Digital-Werkstatt (der Ordner mit der Datei `DigitalWerkstatt.m`).
 2. Geben Sie im Befehlsfenster ein: `DigitalWerkstatt`
-3. Die Funktion setzt den Suchpfad selbst. Es öffnet sich ein Fenster mit den vier Bereichen.
+3. Die Funktion setzt den Suchpfad selbst. Es öffnet sich ein Fenster mit den fünf Bereichen.
 
 Weitere Aufrufe:
 

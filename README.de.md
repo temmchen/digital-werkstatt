@@ -9,11 +9,12 @@ Die Digital-Werkstatt ist ein Lernprogramm für die Digitaltechnik im Unterricht
 
 Beide Fassungen nutzen dieselben Dateien in `shared/` (Übungen, Beispiele, Sprachen) und rechnen bitgleich; das prüfen die Referenzfälle R1–R6.
 
-## Die vier Bereiche
+## Die fünf Bereiche
 
 | Bereich | Inhalt |
 |---|---|
 | **Werkbank** | Ein Baustein (UND, ODER, NICHT, RS-Flipflop, Vorwärts-/Rückwärtszähler) mit Schaltzeichen, Wahrheits- bzw. Zustandstabelle, Gleichung und Zeitablaufdiagramm |
+| **Schaltfunktion** | Gleichung oder Wahrheitstabelle eingeben → Schaltung, Normalform (DNF, disjunktive Normalform), vereinfachte Gleichung und Zeitablaufdiagramm; die Tabelle läuft als Animation Zeile für Zeile durch (⚡ zeigt, wo ein Ausgang umschaltet) |
 | **Schaltungs-Werkstatt** | Schaltungen per Klick bauen, prüfen und simulieren; Wahrheitstabelle; Laden und Speichern |
 | **Übungen** | 34 Übungen in 5 Stufen: Verläufe zeichnen, Zählerstände eintragen, Wahrheitstabellen, Schaltungen bauen, Fehler finden – mit Tipps, Kontrolle und Lösung |
 | **Export** | Protokoll, Arbeitsblatt und Lösung als PDF (Portable Document Format) – eine DIN-A4-Seite, zu lange Blätter werden verkleinert –, Diagramm als SVG (Scalable Vector Graphics), PNG (Portable Network Graphics), CSV (kommagetrennte Werte) oder TikZ (für LaTeX) |

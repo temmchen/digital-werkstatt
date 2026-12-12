@@ -30,11 +30,12 @@ La Digital-Werkstatt est un programme d’apprentissage pour les circuits avec E
 
 Les deux versions lisent les mêmes fichiers du dossier `shared/` (exercices, exemples, textes des langues, cas de référence). La simulation calcule de façon identique au bit près dans les deux versions (voir [Modele_de_simulation.md](Modele_de_simulation.md)).
 
-Le programme comporte quatre zones (onglets) :
+Le programme comporte cinq zones (onglets) :
 
 | Zone | Utilité |
 |---|---|
 | **Établi** | Étudier un seul bloc : paramètres, symbole, table, chronogramme. |
+| **Fonction logique** | Créer à partir d’une équation ou d’une table de vérité le circuit, la forme normale (FND, forme normale disjonctive), l’équation simplifiée et le chronogramme ; parcourir la table ligne par ligne en animation. |
 | **Atelier de circuits** | Dessiner, vérifier et simuler ses propres circuits sous forme de logigramme. |
 | **Exercices** | 34 exercices en 5 niveaux avec contrôle automatique, indices et fiches de travail. |
 | **Export** | Compte rendu, fiche de travail, corrigé, chronogramme (PDF, PNG ou SVG), données brutes (CSV), TikZ et circuit (JSON). |
@@ -96,6 +97,18 @@ Si vous distribuez le lien `#worksheet=…` ou `#solution=…`, la boîte de dia
 
 L’ordre n’est qu’une proposition. Chaque exercice peut être appelé séparément.
 
+### Fonctions logiques : équation, table et animation
+
+La zone **Fonction logique** relie les trois représentations d’un circuit combinatoire : équation, table de vérité et logigramme, avec en plus le chronogramme.
+
+- **Équation → table, circuit, chronogramme :** p. ex. `Q = A ∧ ¬B ∨ C`. Sont aussi permis `& | ! * + '` et les mots ET/OU/NON/XOR (en allemand UND/ODER/NICHT). Plusieurs sorties : une équation par ligne. Au plus 6 entrées.
+- **Table → équation, circuit, chronogramme :** 1 à 5 entrées, 1 à 3 sorties ; valeurs de sortie 0, 1 ou × (indifférent). Le circuit est construit au choix à partir de l’équation simplifiée (méthode de Quine et McCluskey : le moins de termes, puis le moins de variables) ou de la forme normale (FND).
+- **Animation :** `▶ Lecture` parcourt la table ligne par ligne. Table, logigramme (niveaux en couleur) et chronogramme montrent la même ligne ; une phrase nomme les entrées et sorties qui ont changé, `⚡` marque un changement de sortie. Avec l’ordre **code Gray**, une seule entrée change à chaque pas – idéal pour discuter de la cause et de l’effet.
+- Depuis l’atelier (`Comme fonction logique`) et l’établi (`Parcourir la table`), le circuit actuel arrive directement dans cette zone ; `Ouvrir dans l’atelier` fait le chemin inverse.
+- Lien direct dans la version web : `#logic=` suivi de l’équation, p. ex. `…/web/?lang=fr#logic=S%20%3D%20A%20%E2%8A%95%20B%3B%20C%20%3D%20A%20%E2%88%A7%20B` (demi-additionneur).
+
+Idées pour la classe : donner une équation et faire prévoir la table, puis contrôler avec l’animation ; noter une table avec des × et comparer la longueur de l’équation simplifiée et de la forme normale ; vérifier De Morgan en saisissant deux équations Q1 et Q2 dont les sorties sont égales à chaque ligne.
+
 ### Autocontrôle et évaluation
 
 - Les élèves se contrôlent eux-mêmes : `Contrôle` marque les pas faux et indique les points ; `Indice` affiche les indices l’un après l’autre ; `Afficher le corrigé` inscrit la solution.
@@ -115,7 +128,7 @@ L’ordre n’est qu’une proposition. Chaque exercice peut être appelé sépa
 
 1. Ouvrez MATLAB et allez dans le dossier de la Digital-Werkstatt (le dossier qui contient le fichier `DigitalWerkstatt.m`).
 2. Tapez dans la fenêtre de commande : `DigitalWerkstatt`
-3. La fonction règle elle-même le chemin de recherche. Une fenêtre s’ouvre avec les quatre zones.
+3. La fonction règle elle-même le chemin de recherche. Une fenêtre s’ouvre avec les cinq zones.
 
 Autres appels :
 

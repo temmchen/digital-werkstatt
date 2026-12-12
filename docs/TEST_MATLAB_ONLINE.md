@@ -4,7 +4,7 @@ Diese Liste prüft die MATLAB-App in MATLAB Online (MATLAB im Browser). Haken Si
 
 Planen Sie genug Zeit ein, vor allem für die PDF-Dateien in Abschnitt 7 und für die Tests in Abschnitt 10.
 
-Abkürzungen: PDF = *Portable Document Format*, PNG = *Portable Network Graphics*, CSV = *comma-separated values* (hier mit Semikolon getrennte Werte), JSON = *JavaScript Object Notation*, TikZ = Zeichenpaket für LaTeX.
+Abkürzungen: DNF = disjunktive Normalform, PDF = *Portable Document Format*, PNG = *Portable Network Graphics*, CSV = *comma-separated values* (hier mit Semikolon getrennte Werte), JSON = *JavaScript Object Notation*, TikZ = Zeichenpaket für LaTeX.
 
 ## Vorbereitung
 
@@ -51,6 +51,21 @@ Abkürzungen: PDF = *Portable Document Format*, PNG = *Portable Network Graphics
 | 3.9 | Wählen Sie die Betriebsart `Plan`. Klicken Sie in die Spur eines Eingangs. | Der Pegel im angeklickten Schritt wechselt, die Ausgänge werden neu berechnet. `+ Schritte` verlängert den Verlauf um 8 Schritte. | ☐ |
 | 3.10 | Klicken Sie auf `Neu beginnen`. | Der Verlauf ist gelöscht, es beginnt wieder bei k = 0. | ☐ |
 | 3.11 | Wählen Sie in der Leiste über dem Diagramm bei der Auswahl `dez / bin / hex` nacheinander `bin` und `hex`. | Die Zahlen der Zählerspur erscheinen binär bzw. hexadezimal. | ☐ |
+| 3.12 | Wählen Sie `UND`. Stellen Sie bei Eingang `A` nacheinander `Taster (Schließer)`, `Schalter`, `Taktgeber` und wieder `Schalter` ein; klicken Sie dazwischen auf die Eingänge und scrollen Sie im Diagramm. | Keine Fehlermeldung im Befehlsfenster (früher: *Unrecognized property 'Value' for class 'matlab.ui.control.Button'*). Die Eingangsknöpfe passen jeweils zur Art. | ☐ |
+| 3.13 | Klicken Sie unter der Tabelle auf `Tabelle durchlaufen`. | Der Reiter `Schaltfunktion` öffnet sich mit der Tabelle des UND. | ☐ |
+
+## 3a. Schaltfunktion
+
+| Nr. | Schritt | erwartet | ok? |
+|---|---|---|---|
+| 3a.1 | Reiter `Schaltfunktion`. | Im Feld steht `Q = A ∧ ¬B ∨ C`; Wahrheitstabelle (8 Zeilen), Schaltplan und Gleichungen (eingegeben, Normalform, vereinfacht) sind zu sehen. | ☐ |
+| 3a.2 | Geben Sie zwei Zeilen ein: `S = A ⊕ B` und `C = A ∧ B` (Knöpfe ⊕ und ∧ benutzen). Klicken Sie auf `Schaltung erzeugen`. | Tabelle mit 4 Zeilen, S = 0 1 1 0, C = 0 0 0 1. Schaltplan ohne rot gestrichelte Leitung. | ☐ |
+| 3a.3 | Klicken Sie auf `▶ Abspielen`. | Die Zeilen werden nacheinander hervorgehoben, der Schaltplan zeigt die Pegel, das Diagramm wächst um je einen Schritt. Bei Zeilen, in denen sich ein Ausgang ändert, steht `◀ ⚡`. Der Text über dem Diagramm nennt die geänderten Eingänge und Ausgänge. | ☐ |
+| 3a.4 | Wählen Sie `Reihenfolge` `Gray-Code` und spielen Sie erneut ab. Probieren Sie `◀`, `▶`, `⏮`, `⏭` und `Tempo`. | Von Schritt zu Schritt ändert sich nur ein Eingang. Die Knöpfe springen wie beschriftet. | ☐ |
+| 3a.5 | Geben Sie `Q = A ∧` ein und klicken Sie auf `Schaltung erzeugen`. | Rote Meldung *Die Gleichung ist unvollständig.*; keine Fehlermeldung im Befehlsfenster. | ☐ |
+| 3a.6 | Wählen Sie `Wahrheitstabelle`, 3 Eingänge, 1 Ausgang. Setzen Sie Q in den Zeilen 2, 4, 6, 7, 8 auf 1 und in Zeile 1 auf ×. Klicken Sie auf `Schaltung erzeugen`. | Vereinfacht: `A ∧ B ∨ C`. Mit `Schaltung aus` `Normalform (DNF)` entsteht eine größere Schaltung. | ☐ |
+| 3a.7 | Klicken Sie auf `In der Werkstatt öffnen`. Klicken Sie dort auf `Als Schaltfunktion`. | Die Schaltung erscheint in der Werkstatt; danach wieder im Reiter `Schaltfunktion`, Spalte `aus der Schaltung`. | ☐ |
+| 3a.8 | Laden Sie in der Werkstatt `3_selbsthaltung.json` und klicken Sie auf `Als Schaltfunktion`. | Meldung: Eine Wahrheitstabelle gibt es nur für Schaltungen ohne Speicher … | ☐ |
 
 ## 4. Schaltungs-Werkstatt
 
