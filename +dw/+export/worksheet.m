@@ -124,7 +124,7 @@ if hasTraces || opt.Solution || isFind || ~tt.valid
 end
 
 if isFind
-    doc.heading(tr.t('exercise.findLabel'));
+    if opt.Solution, doc.heading(tr.t('pdf.equation')); else, doc.heading(tr.t('exercise.findLabel')); end
     if opt.Solution
         lines = strsplit(dw.exercise.findSolutionText(ex, result), newline);
         for i = 1:numel(lines)
