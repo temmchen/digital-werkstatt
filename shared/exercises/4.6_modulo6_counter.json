@@ -52,6 +52,7 @@
   "stimulus": { "I1": "010101010101010101010101" },
   "task": {
     "build": true,
+    "locked": ["modulo"],
     "blocks": [ "counter_up", "and", "or", "not" ],
     "test": { "I1": "0101010101010101010101010101010101010101" }
   }

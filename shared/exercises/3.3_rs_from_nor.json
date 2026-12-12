@@ -12,12 +12,12 @@
     "de": [
       "Baue zwei ODER-Gatter, hinter jedem ein NICHT-Gatter.",
       "Der Ausgang des oberen NICHT-Gatters (Q) geht in das untere ODER-Gatter, der Ausgang des unteren (¬Q) in das obere. R gehört oben, S unten.",
-      "Bei S = R = 1 sind Q und ¬Q beide 0. Lässt du nur einen Eingang los, gewinnt der andere. Lass nie beide gleichzeitig los."
+      "Bei S = R = 1 sind Q und ¬Q beide 0. Lässt du nur einen Eingang los, gewinnt der andere. Lass nie beide gleichzeitig los. Auch beim Start (alle Signale 0, S = R = 0) schwingt die Schaltung im Schritt k = 0 kurz – das zeigt die Schraffur „instabil“. Darum beginnen die Verläufe mit S = 1."
     ],
     "fr": [
       "Construis deux portes OU, chacune suivie d’une porte NON.",
       "La sortie de la porte NON du haut (Q) va dans la porte OU du bas, celle du bas (¬Q) dans la porte OU du haut. R va en haut, S en bas.",
-      "Pour S = R = 1, Q et ¬Q valent tous deux 0. Si tu relâches une seule entrée, l’autre l’emporte. Ne relâche jamais les deux en même temps."
+      "Pour S = R = 1, Q et ¬Q valent tous deux 0. Si tu relâches une seule entrée, l’autre l’emporte. Ne relâche jamais les deux en même temps. Au démarrage aussi (tous les signaux à 0, S = R = 0), le circuit oscille brièvement au pas k = 0 – les hachures « instable » le montrent. C’est pourquoi les chronogrammes commencent avec S = 1."
     ]
   },
   "practice": {

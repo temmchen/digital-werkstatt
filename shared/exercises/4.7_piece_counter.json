@@ -11,12 +11,12 @@
   "hints": {
     "de": [
       "Jedes Teil unterbricht die Lichtschranke kurz. Der Zähler zählt die steigenden Flanken von B1.",
-      "Binär ist 8 gleich 1000. Nur bei 8 bis 15 ist Q3 gleich 1. Q3 zeigt also „mindestens 8 Teile“.",
+      "Binär ist 8 gleich 1000. Nur bei 8 bis 15 ist Q3 gleich 1. Q3 zeigt also „mindestens 8 Teile“ – solange es nicht mehr als 15 sind: Beim 16. Teil springt der 4-Bit-Zähler auf 0.",
       "B1 geht an C, S1 an R, und Q3 führt zur Leuchte H1. Mehr brauchst du nicht."
     ],
     "fr": [
       "Chaque pièce interrompt brièvement la barrière lumineuse. Le compteur compte les fronts montants de B1.",
-      "En binaire, 8 vaut 1000. Q3 vaut 1 seulement pour les valeurs 8 à 15. Q3 indique donc « au moins 8 pièces ».",
+      "En binaire, 8 vaut 1000. Q3 vaut 1 seulement pour les valeurs 8 à 15. Q3 indique donc « au moins 8 pièces » – tant qu’il n’y en a pas plus de 15 : à la 16e pièce, le compteur 4 bits repasse à 0.",
       "B1 va à C, S1 à R et Q3 mène au voyant H1. Il ne te faut rien d’autre."
     ]
   },
