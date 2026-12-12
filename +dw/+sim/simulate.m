@@ -8,6 +8,7 @@ function result = simulate(circuit, stimulus, nSteps)
 %   result.sigNames   names of all signals ('I1', 'B1.Q', ...)
 %   result.matrix     N-by-nSig logical matrix of the stable values
 %   result.unstable   1-by-N logical
+%   result.unstableSig N-by-nSig logical: signals that did not settle
 %   result.forbidden  N-by-nB logical
 %   result.counters   N-by-nB (NaN for blocks that are no counters)
 %   result.traces     ordered traces for the timing diagram
@@ -39,6 +40,7 @@ end
 
 matrix = false(nSteps, net.nSig);
 unstable = false(1, nSteps);
+unstableSig = false(nSteps, net.nSig);
 forbidden = false(nSteps, net.nB);
 counters = nan(nSteps, net.nB);
 state = dw.sim.reset(net);
@@ -50,6 +52,7 @@ for k = 0:nSteps - 1
     [state, rec] = dw.sim.step(net, state, levels);
     matrix(k + 1, :) = rec.sig;
     unstable(k + 1) = rec.unstable;
+    unstableSig(k + 1, :) = rec.unstableSig;
     forbidden(k + 1, :) = rec.forbidden;
     counters(k + 1, :) = rec.count;
 end
@@ -59,9 +62,10 @@ result.steps = nSteps;
 result.sigNames = net.sigNames;
 result.matrix = matrix;
 result.unstable = unstable;
+result.unstableSig = unstableSig;
 result.forbidden = forbidden;
 result.counters = counters;
 result.net = net;
 result.state = state;
-result.traces = dw.sim.buildTraces(net, matrix, unstable, forbidden, counters);
+result.traces = dw.sim.buildTraces(net, matrix, unstableSig, forbidden, counters);
 end

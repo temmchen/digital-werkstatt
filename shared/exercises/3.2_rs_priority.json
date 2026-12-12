@@ -24,7 +24,7 @@
     "format": "digital-werkstatt/1",
     "title": { "de": "RS-Flipflop: Vorrang vergleichen", "fr": "Bascule RS : comparer les priorités" },
     "inputs":  [ { "id": "I1", "name": "S", "type": "switch", "x": 0, "y": 2 },
-                 { "id": "I2", "name": "R", "type": "switch", "x": 0, "y": 7 } ],
+                 { "id": "I2", "name": "R", "type": "switch", "x": 0, "y": 8 } ],
     "outputs": [ { "id": "Q1", "name": "Q1", "x": 14, "y": 2 },
                  { "id": "Q2", "name": "Q2", "x": 14, "y": 7 } ],
     "blocks":  [ { "id": "B1", "type": "rs", "priority": "reset", "x": 7, "y": 1 },

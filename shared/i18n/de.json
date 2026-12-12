@@ -1,0 +1,42 @@
+{
+  "language": { "code": "de", "name": "Deutsch" },
+  "app": { "title": "Digital-Werkstatt", "subtitle": "Digitaltechnik-Werkbank" },
+  "group": { "input": "Eingänge", "probe": "Messpunkte", "output": "Ausgänge" },
+  "block": {
+    "and": "UND", "or": "ODER", "not": "NICHT", "rs": "RS-Flipflop",
+    "counter_up": "Vorwärtszähler", "counter_down": "Rückwärtszähler"
+  },
+  "inputType": {
+    "switch": "Schalter", "pushbutton_no": "Taster (Schließer)", "pushbutton_nc": "Taster (Öffner)",
+    "clock": "Taktgeber", "const": "Konstante"
+  },
+  "param": {
+    "inputs": "Eingänge", "negated": "negiert", "priority": "Vorrang",
+    "priority_reset": "rücksetzdominant", "priority_set": "setzdominant", "priority_none": "ohne Vorrang",
+    "bits": "Bitbreite", "edge": "Flanke", "edge_rising": "steigend", "edge_falling": "fallend",
+    "start": "Startwert", "modulo": "Modulo", "threshold": "Schwelle",
+    "period": "Periode", "high": "davon 1", "colon": ": ", "bitsValue": "{1} Bit", "lamp": "Lampe", "steps": "Schritte", "none": "–"
+  },
+  "diagram": {
+    "title": "Zeitablaufdiagramm", "step": "k", "counterValue": "Zählerstand",
+    "unstable": "instabil: Die Schaltung findet in diesem Schritt keinen stabilen Zustand.",
+    "forbidden": "verbotener Zustand: S und R sind gleichzeitig 1.",
+    "hatchLegend": "Schraffiert: instabiler oder verbotener Zustand",
+    "continued": "Schritte {1} bis {2}"
+  },
+  "pdf": {
+    "protocol": "Protokoll", "worksheet": "Arbeitsblatt", "solution": "Lösung",
+    "exercise": "Übung {1}", "level": "Stufe {1}",
+    "school": "Schule", "class": "Klasse", "name": "Name", "date": "Datum",
+    "task": "Aufgabe", "circuit": "Schaltplan", "blockList": "Bausteinliste",
+    "truthTable": "Wahrheitstabelle", "equation": "Schaltfunktion",
+    "observations": "Beobachtungen", "practice": "Praxisbezug", "explanation": "Erläuterung",
+    "colId": "Nr.", "colType": "Baustein", "colParams": "Parameter", "colName": "Name",
+    "inputsOutputs": "Ein- und Ausgänge",
+    "drawHint": "Zeichne die fehlenden Verläufe ein. Ein Kästchen entspricht einem Schritt.",
+    "counterHint": "Trage in die Spur {1} den Zählerstand je Schritt ein.",
+    "page": "Seite {1} von {2}",
+    "savedTo": "Die Datei wurde gespeichert: {1}",
+    "onlineHint": "MATLAB Online: Datei im Bereich „Dateien“ mit der rechten Maustaste anklicken und „Herunterladen“ wählen."
+  }
+}

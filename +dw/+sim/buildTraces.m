@@ -1,4 +1,4 @@
-function traces = buildTraces(net, matrix, unstable, forbidden, counters)
+function traces = buildTraces(net, matrix, unstableSig, forbidden, counters)
 %BUILDTRACES Ordered traces for the timing diagram: inputs, probes, counter buses, outputs.
 %   Each trace: id, name, label, group ('input'|'probe'|'output'), kind
 %   ('bit'|'bus'), values (1-by-N), hatch (1-by-N logical: unstable or
@@ -39,7 +39,7 @@ end
     function h = hatchOf(src)
         h = false(1, nSteps);
         if src > net.nIn
-            h = unstable;
+            h = unstableSig(:, src).';
             if owner(src) > 0
                 h = h | forbidden(:, owner(src)).';
             end
@@ -61,7 +61,7 @@ for i = 1:numel(circuit.probes)
 end
 for b = 1:net.nB
     if strcmp(net.blocks(b).category, 'counter')
-        add(net.blocks(b).id, 'Z', 'probe', 'bus', counters(:, b), unstable, '', net.blocks(b).p.bits);
+        add(net.blocks(b).id, 'Z', 'probe', 'bus', counters(:, b), any(unstableSig(:, net.blocks(b).outIdx), 2), '', net.blocks(b).p.bits);
     end
 end
 for i = 1:numel(circuit.outputs)

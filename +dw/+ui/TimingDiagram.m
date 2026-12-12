@@ -26,6 +26,7 @@ classdef TimingDiagram < handle
         LabelMode = 'both'      % 'both' ("I1 · Start") or 'name'
         BusFormat = 'dec'       % 'dec' | 'bin' | 'hex'
         ShowArrows = true
+        ShowValue = true        % current level (or level at the cursor) at the right edge
         Blank = {}              % ids of traces drawn as an empty grid (worksheet)
         StepLabel = 'k'
         ClickedFcn = []
@@ -118,10 +119,25 @@ classdef TimingDiagram < handle
             every = dw.ui.TimingDiagram.niceStep(4 / pps);
             gk = k0:k1;
             gk = gk(mod(gk, every) == 0);
-            [gx, gy] = dw.ui.TimingDiagram.segments(xOf(gk), xOf(gk), ...
-                repmat(g.plotBottom, size(gk)), repmat(g.plotTop, size(gk)));
+            gx = [];
+            gy = [];
+            for t = 1:nT
+                % no grid behind the numbers of a bus trace
+                if strcmp(obj.Traces(t).kind, 'bus') && ~any(strcmp(obj.Traces(t).id, obj.Blank))
+                    continue
+                end
+                [sx, sy] = dw.ui.TimingDiagram.segments(xOf(gk), xOf(gk), ...
+                    repmat(g.rowBottom(t), size(gk)), repmat(g.rowBottom(t) + g.rowHeight, size(gk)));
+                gx = [gx, sx]; %#ok<AGROW>
+                gy = [gy, sy]; %#ok<AGROW>
+            end
+            if isempty(gx)
+                gx = NaN;
+                gy = NaN;
+            end
             set(obj.H.grid, 'XData', gx, 'YData', gy);
-            numEvery = dw.ui.TimingDiagram.niceStep(s.fontSize * 2.0 / pps);
+            digits = numel(sprintf('%d', max(k1 - 1, 0)));
+            numEvery = dw.ui.TimingDiagram.niceStep((digits * 0.6 + 0.7) * s.fontSize * 0.85 / pps);
             nk = k0:k1 - 1;
             nk = nk(mod(nk, numEvery) == 0);
             for i = 1:numel(obj.H.stepNum)
@@ -155,15 +171,15 @@ classdef TimingDiagram < handle
                         rising = strcmp(tr.arrow, 'rising');
                         d = diff(v);
                         ek = ks(find(d == (2 * rising - 1)) + 1);
-                        a = min(3.2, pps * 0.3);
-                        b = min(4, (hi - lo) * 0.28) * (2 * rising - 1);
+                        a = min(0.27 * s.fontSize, pps * 0.24);
+                        b = min(0.36 * s.fontSize, (hi - lo) * 0.28) * (2 * rising - 1);
                         mid = (lo + hi) / 2;
                         for e = ek
                             ax_ = [ax_, xOf(e) - a, xOf(e), xOf(e) + a, NaN]; %#ok<AGROW>
                             ay_ = [ay_, mid - b, mid + b, mid - b, NaN]; %#ok<AGROW>
                         end
                     end
-                    obj.H.value(t).String = obj.levelText(tr, valueStep, blank);
+                    obj.H.value(t).String = obj.levelText(tr, valueStep, blank || ~obj.ShowValue);
                 else
                     [x, y, runs] = obj.busPath(v, ks, xOf, lo, hi, pps, blank);
                     set(obj.H.trace(t), 'XData', x, 'YData', y);
@@ -176,7 +192,7 @@ classdef TimingDiagram < handle
                                 'Position', [xOf((runs(r, 1) + runs(r, 2)) / 2), (lo + hi) / 2, 0]);
                         end
                     end
-                    if blank || valueStep < 0 || valueStep >= obj.Steps
+                    if blank || ~obj.ShowValue || valueStep < 0 || valueStep >= obj.Steps
                         obj.H.value(t).String = '';
                     else
                         obj.H.value(t).String = obj.busText(tr.values(valueStep + 1), tr.bits);
@@ -303,7 +319,11 @@ classdef TimingDiagram < handle
             end
             g = struct();
             g.left = 9 + nameChars * s.fontSize * 0.60 + s.fontSize * 1.5;
-            g.right = W - (busChars * s.fontSize * 0.62 + 8);
+            if obj.ShowValue
+                g.right = W - (busChars * s.fontSize * 0.62 + 8);
+            else
+                g.right = W - 1;
+            end
             bottomH = s.fontSize * 1.7;
             topPad = 3;
             groups = {obj.Traces.group};

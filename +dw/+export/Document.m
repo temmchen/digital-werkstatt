@@ -1,0 +1,354 @@
+classdef Document < handle
+    %DOCUMENT Multi-page A4 PDF built from invisible classic figures.
+    %   Each page is one figure with a page axes in millimetres (origin top
+    %   left). Content is placed top-down with a cursor; finish(file) writes
+    %   all pages into one vector PDF with exportgraphics (Append).
+
+    properties (SetAccess = private)
+        Pages = gobjects(1, 0)      % figures
+        PageAxes = gobjects(1, 0)
+        Width
+        Height
+        Y = 0                       % cursor (mm from the top)
+        Diagrams = {}
+    end
+
+    properties
+        Translator
+        Config
+        Meta = struct('school', '', 'class', '', 'name', '', 'date', '')
+        Kind = ''                   % text shown in the header box, e.g. "Protokoll"
+        Title = ''
+        Margin = struct('left', 18, 'right', 18, 'top', 14, 'bottom', 16)
+        FontSize = 10
+        ShowFields = true           % name / class / date line on the first page
+    end
+
+    properties (Constant)
+        MM2PT = 72 / 25.4
+    end
+
+    methods
+        function obj = Document(translator, orientation)
+            obj.Translator = translator;
+            obj.Config = dw.config();
+            if nargin > 1 && strcmp(orientation, 'landscape')
+                obj.Width = 297;
+                obj.Height = 210;
+            else
+                obj.Width = 210;
+                obj.Height = 297;
+            end
+        end
+
+        function delete(obj)
+            delete(obj.Pages(isvalid(obj.Pages)));
+        end
+
+        function w = contentWidth(obj)
+            w = obj.Width - obj.Margin.left - obj.Margin.right;
+        end
+
+        function ax = page(obj)
+            ax = obj.PageAxes(end);
+        end
+
+        function newPage(obj)
+            % Before R2025a exportgraphics always adds 2 pt of padding per side.
+            pad = 0;
+            if isMATLABReleaseOlderThan('R2025a')
+                pad = 2;
+            end
+            fig = figure('Visible', 'off', 'Units', 'points', 'Color', 'w', 'MenuBar', 'none', ...
+                'ToolBar', 'none', 'Position', [0 0 obj.Width * obj.MM2PT - 2 * pad, obj.Height * obj.MM2PT - 2 * pad]);
+            if ~isMATLABReleaseOlderThan('R2025a')
+                theme(fig, 'light');
+            end
+            ax = axes(fig, 'Units', 'normalized', 'Position', [0 0 1 1], 'XLim', [0 obj.Width], ...
+                'YLim', [0 obj.Height], 'YDir', 'reverse', 'Visible', 'off', 'NextPlot', 'add');
+            patch(ax, [0 obj.Width obj.Width 0], [0 0 obj.Height obj.Height], 'w', 'EdgeColor', 'none');
+            obj.Pages(end + 1) = fig;
+            obj.PageAxes(end + 1) = ax;
+            obj.header();
+        end
+
+        function ensure(obj, height)
+            %ENSURE Start a new page if less than height mm are left.
+            if isempty(obj.Pages) || obj.Y + height > obj.Height - obj.Margin.bottom
+                obj.newPage();
+            end
+        end
+
+        function h = text(obj, x, y, str, varargin)
+            h = text(obj.page(), x, y, str, 'Interpreter', 'none', 'FontSize', obj.FontSize, ...
+                'Color', [0 0 0], 'VerticalAlignment', 'top', varargin{:});
+        end
+
+        function heading(obj, str)
+            obj.ensure(14);
+            obj.Y = obj.Y + 2;
+            obj.text(obj.Margin.left, obj.Y, str, 'FontSize', 11.5, 'FontWeight', 'bold', ...
+                'Color', obj.Config.accent);
+            obj.Y = obj.Y + 5.4;
+            line(obj.page(), [obj.Margin.left, obj.Width - obj.Margin.right], [obj.Y obj.Y], ...
+                'Color', obj.Config.accent, 'LineWidth', 0.5);
+            obj.Y = obj.Y + 2.2;
+        end
+
+        function paragraph(obj, str, varargin)
+            %PARAGRAPH Wrapped text over the content width (optional name-value text properties).
+            opt = struct('Indent', 0, 'Bullet', '');
+            props = {};
+            for i = 1:2:numel(varargin)
+                if isfield(opt, varargin{i})
+                    opt.(varargin{i}) = varargin{i + 1};
+                else
+                    props = [props, varargin(i:i + 1)]; %#ok<AGROW>
+                end
+            end
+            width = obj.contentWidth() - opt.Indent;
+            lines = obj.wrap(str, width, props);
+            lineH = obj.FontSize * 1.32 / obj.MM2PT;
+            for i = 1:numel(lines)
+                obj.ensure(lineH);
+                if i == 1 && ~isempty(opt.Bullet)
+                    obj.text(obj.Margin.left + opt.Indent - 4, obj.Y, opt.Bullet, props{:});
+                end
+                obj.text(obj.Margin.left + opt.Indent, obj.Y, lines{i}, props{:});
+                obj.Y = obj.Y + lineH;
+            end
+            obj.Y = obj.Y + 1.2;
+        end
+
+        function lines = wrap(obj, str, width, props)
+            %WRAP Break text into lines of at most width mm, measured with the real font.
+            words = strsplit(strtrim(char(str)), ' ');
+            probe = obj.text(0, 0, '', props{:}, 'Visible', 'off');
+            cleanup = onCleanup(@() delete(probe));
+            probe.String = 'n n';
+            both = probe.Extent(3);
+            probe.String = 'nn';
+            space = both - probe.Extent(3);
+            widths = zeros(1, numel(words));
+            for i = 1:numel(words)
+                probe.String = words{i};
+                widths(i) = probe.Extent(3);
+            end
+            lines = {};
+            current = '';
+            used = 0;
+            for i = 1:numel(words)
+                if isempty(current)
+                    current = words{i};
+                    used = widths(i);
+                elseif used + space + widths(i) <= width
+                    current = [current ' ' words{i}]; %#ok<AGROW>
+                    used = used + space + widths(i);
+                else
+                    lines{end + 1} = current; %#ok<AGROW>
+                    current = words{i};
+                    used = widths(i);
+                end
+            end
+            lines{end + 1} = current;
+        end
+
+        function ax = addAxes(obj, x, y, w, h)
+            %ADDAXES New axes on the current page; position in mm from the top left corner.
+            ax = axes(obj.Pages(end), 'Units', 'normalized', ...
+                'Position', [x / obj.Width, 1 - (y + h) / obj.Height, w / obj.Width, h / obj.Height]);
+        end
+
+        function addSchematic(obj, circuit, maxUnit)
+            %ADDSCHEMATIC Circuit diagram, centred, at most maxUnit mm per grid unit.
+            if nargin < 3
+                maxUnit = 5;
+            end
+            geo = dw.draw.layout(circuit);
+            ext = geo.extent;
+            unit = min(maxUnit, obj.contentWidth() / (ext(3) - ext(1)));
+            w = (ext(3) - ext(1)) * unit;
+            h = (ext(4) - ext(2)) * unit;
+            obj.ensure(h + 2);
+            ax = obj.addAxes(obj.Margin.left + (obj.contentWidth() - w) / 2, obj.Y, w, h);
+            dw.draw.schematic(ax, circuit, 'Unit', unit * obj.MM2PT, 'Accent', obj.Config.accent);
+            obj.Y = obj.Y + h + 3;
+        end
+
+        function addDiagram(obj, result, varargin)
+            %ADDDIAGRAM Timing diagram over the full width; long runs are wrapped into several rows.
+            opt = struct('Blank', {{}}, 'LabelMode', 'both', 'LevelNames', '01', 'MinStep', 4.2, ...
+                'BusFormat', 'dec', 'RowHeight', []);
+            for i = 1:2:numel(varargin)
+                opt.(varargin{i}) = varargin{i + 1};
+            end
+            style = dw.ui.TimingDiagram.style('print', obj.Config.accent);
+            if ~isempty(opt.RowHeight)
+                style.rowHeight = opt.RowHeight;
+            end
+            traces = result.traces;
+            height = dw.ui.TimingDiagram.preferredHeight(traces, style) / obj.MM2PT;
+            width = obj.contentWidth();
+            perRow = max(8, floor((width - 26) / opt.MinStep));
+            nRows = ceil(result.steps / perRow);
+            perRow = ceil(result.steps / nRows);
+            for r = 1:nRows
+                obj.ensure(height + 4);
+                if nRows > 1
+                    obj.text(obj.Margin.left, obj.Y, obj.Translator.t('diagram.continued', ...
+                        (r - 1) * perRow, min(r * perRow, result.steps) - 1), 'FontSize', 8, 'FontAngle', 'italic');
+                    obj.Y = obj.Y + 4;
+                end
+                ax = obj.addAxes(obj.Margin.left, obj.Y, width, height);
+                d = dw.ui.TimingDiagram(ax, 'Style', style, 'Blank', opt.Blank, 'LabelMode', opt.LabelMode, ...
+                    'LevelNames', opt.LevelNames, 'BusFormat', opt.BusFormat, 'ShowValue', false, ...
+                    'StepLabel', obj.Translator.t('diagram.step'));
+                d.setData(result);
+                d.setView((r - 1) * perRow, r * perRow);
+                obj.Diagrams{end + 1} = d;
+                obj.Y = obj.Y + height + 4;
+            end
+            hatched = any(arrayfun(@(t) any(t.hatch) && ~any(strcmp(t.id, opt.Blank)), traces));
+            if hatched
+                obj.text(obj.Margin.left, obj.Y - 2, obj.Translator.t('diagram.hatchLegend'), ...
+                    'FontSize', 8, 'FontAngle', 'italic');
+                obj.Y = obj.Y + 3;
+            end
+        end
+
+        function addTable(obj, header, rows, widths)
+            %ADDTABLE Table drawn as graphics. widths: relative column widths.
+            widths = widths / sum(widths) * obj.contentWidth();
+            x = obj.Margin.left + [0, cumsum(widths)];
+            rowH = 5.6;
+            ax = [];
+            for r = 0:size(rows, 1)
+                if r == 0 || obj.Y + rowH > obj.Height - obj.Margin.bottom
+                    obj.ensure(rowH * 2);
+                    ax = obj.page();
+                    patch(ax, [x(1) x(end) x(end) x(1)], obj.Y + [0 0 rowH rowH], [0.92 0.92 0.92], ...
+                        'EdgeColor', 'none');
+                    for c = 1:numel(header)
+                        obj.text(x(c) + 1.2, obj.Y + 1.2, header{c}, 'FontWeight', 'bold', 'FontSize', 9);
+                    end
+                    line(ax, x([1 end]), [obj.Y obj.Y], 'Color', 'k', 'LineWidth', 0.6);
+                    obj.Y = obj.Y + rowH;
+                    line(ax, x([1 end]), [obj.Y obj.Y], 'Color', 'k', 'LineWidth', 0.6);
+                end
+                if r > 0
+                    for c = 1:size(rows, 2)
+                        obj.text(x(c) + 1.2, obj.Y + 1.2, rows{r, c}, 'FontSize', 9);
+                    end
+                    obj.Y = obj.Y + rowH;
+                    line(ax, x([1 end]), [obj.Y obj.Y], 'Color', [0.4 0.4 0.4], 'LineWidth', 0.3);
+                end
+            end
+            obj.Y = obj.Y + 3;
+        end
+
+        function addLines(obj, count)
+            %ADDLINES Ruled lines for handwritten notes.
+            for i = 1:count
+                obj.ensure(8);
+                obj.Y = obj.Y + 8;
+                line(obj.page(), [obj.Margin.left, obj.Width - obj.Margin.right], [obj.Y obj.Y], ...
+                    'Color', [0.35 0.35 0.35], 'LineWidth', 0.3);
+            end
+            obj.Y = obj.Y + 3;
+        end
+
+        function file = finish(obj, file)
+            %FINISH Add footers with page numbers and write the PDF.
+            info = dw.version();
+            n = numel(obj.Pages);
+            for i = 1:n
+                ax = obj.PageAxes(i);
+                y = obj.Height - obj.Margin.bottom + 4;
+                line(ax, [obj.Margin.left, obj.Width - obj.Margin.right], [y y], 'Color', [0 0 0], 'LineWidth', 0.4);
+                text(ax, obj.Margin.left, y + 1.5, sprintf('%s %s', info.name, info.version), ...
+                    'Interpreter', 'none', 'FontSize', 8, 'VerticalAlignment', 'top', 'Color', [0 0 0]);
+                text(ax, obj.Width - obj.Margin.right, y + 1.5, obj.Translator.t('pdf.page', i, n), ...
+                    'Interpreter', 'none', 'FontSize', 8, 'VerticalAlignment', 'top', ...
+                    'HorizontalAlignment', 'right', 'Color', [0 0 0]);
+            end
+            if isfile(file)
+                delete(file);
+            end
+            for i = 1:n
+                args = {'ContentType', 'vector', 'Append', i > 1};
+                if ~isMATLABReleaseOlderThan('R2025a')
+                    args = [args, {'Padding', 'figure'}]; %#ok<AGROW>   % page = figure = A4
+                end
+                exportgraphics(obj.Pages(i), file, args{:});
+            end
+            delete(obj.Pages(isvalid(obj.Pages)));
+        end
+    end
+
+    methods (Access = private)
+        function header(obj)
+            ax = obj.page();
+            tr = obj.Translator;
+            m = obj.Margin;
+            right = obj.Width - m.right;
+            y = m.top;
+            first = numel(obj.Pages) == 1;
+            % kind box in the accent colour
+            kindText = text(ax, m.left + 2.5, y + 4, obj.Kind, 'Interpreter', 'none', 'FontSize', 11, ...
+                'FontWeight', 'bold', 'Color', 'w', 'VerticalAlignment', 'middle');
+            boxW = kindText.Extent(3) + 5;
+            box = patch(ax, m.left + [0 boxW boxW 0], y + [0 0 8 8], obj.Config.accent, 'EdgeColor', 'none');
+            uistack(box, 'bottom');
+            uistack(box, 'up');             % above the white page background
+            text(ax, m.left + boxW + 3, y + 4, obj.Title, 'Interpreter', 'none', 'FontSize', 13, ...
+                'FontWeight', 'bold', 'Color', [0 0 0], 'VerticalAlignment', 'middle');
+            school = obj.Meta.school;
+            if isempty(school)
+                school = obj.Config.school;
+            end
+            logoW = 0;
+            if ~isempty(obj.Config.logo)
+                logoFile = fullfile(dw.root(), obj.Config.logo);
+                if isfile(logoFile)
+                    [img, ~, alpha] = imread(logoFile);
+                    logoH = 8;
+                    logoW = logoH * size(img, 2) / size(img, 1);
+                    logoAx = obj.addAxes(right - logoW, y, logoW, logoH);
+                    hImg = image(logoAx, img);
+                    if ~isempty(alpha)
+                        hImg.AlphaData = alpha;
+                    end
+                    axis(logoAx, 'off', 'image');
+                    logoW = logoW + 3;
+                end
+            end
+            text(ax, right - logoW, y + 4, school, 'Interpreter', 'none', 'FontSize', 9, 'Color', [0 0 0], ...
+                'HorizontalAlignment', 'right', 'VerticalAlignment', 'middle');
+            y = y + 9.5;
+            line(ax, [m.left right], [y y], 'Color', obj.Config.accent, 'LineWidth', 1.0);
+            if first && obj.ShowFields
+                y = y + 3.5;
+                fields = {tr.t('pdf.name'), obj.Meta.name, 0.46; tr.t('pdf.class'), obj.Meta.class, 0.24; ...
+                    tr.t('pdf.date'), obj.Meta.date, 0.30};
+                x = m.left;
+                for i = 1:size(fields, 1)
+                    w = fields{i, 3} * obj.contentWidth();
+                    label = text(ax, x, y, [fields{i, 1} ':'], 'Interpreter', 'none', 'FontSize', 9, ...
+                        'Color', [0 0 0], 'VerticalAlignment', 'top');
+                    lx = x + label.Extent(3) + 1.5;
+                    if isempty(fields{i, 2})
+                        line(ax, [lx, x + w - 4], [y + 4 y + 4], 'Color', [0 0 0], 'LineWidth', 0.3);
+                    else
+                        text(ax, lx, y, fields{i, 2}, 'Interpreter', 'none', 'FontSize', 9, ...
+                            'Color', [0 0 0], 'VerticalAlignment', 'top');
+                    end
+                    x = x + w;
+                end
+                y = y + 7;
+            else
+                y = y + 3;
+            end
+            obj.Y = y;
+        end
+    end
+end

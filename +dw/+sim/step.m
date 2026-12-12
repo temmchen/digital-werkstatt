@@ -4,6 +4,7 @@ function [state, rec] = step(net, state, levels)
 %   levels  logical row, one level per circuit input (signal level, 0/1).
 %   rec     .sig        stable signal values after the step
 %           .unstable   true if no stable state was reached in 200 delta cycles
+%           .unstableSig signals that still changed in the last 8 delta cycles
 %           .forbidden  per block: forbidden state (RS without priority, S = R = 1)
 %           .count      per block: counter value (NaN for other blocks)
 %
@@ -14,6 +15,7 @@ function [state, rec] = step(net, state, levels)
 %   k = 0 no edge is detected. Negated inputs are hidden NOT blocks (see
 %   dw.sim.compile).
 MAX_DELTA = 200;
+WATCH = 8;
 state.k = state.k + 1;
 allowEdge = state.k > 0;
 
@@ -24,6 +26,7 @@ lastIn = state.lastIn;
 nB = net.nB;
 forbidden = false(1, nB);
 stable = false;
+moving = false(1, net.nSig);
 
 for delta = 1:MAX_DELTA
     newSig = sig;
@@ -41,6 +44,9 @@ for delta = 1:MAX_DELTA
         stable = true;
         break
     end
+    if delta > MAX_DELTA - WATCH
+        moving = moving | (newSig ~= sig);
+    end
     sig = newSig;
     mem = newMem;
 end
@@ -52,6 +58,7 @@ state.lastIn = lastIn;
 rec = struct();
 rec.sig = sig;
 rec.unstable = ~stable;
+rec.unstableSig = moving & ~stable;
 rec.forbidden = forbidden;
 rec.count = nan(1, nB);
 for b = 1:nB

@@ -1,0 +1,42 @@
+{
+  "language": { "code": "fr", "name": "Français" },
+  "app": { "title": "Digital-Werkstatt", "subtitle": "Établi de technique numérique" },
+  "group": { "input": "Entrées", "probe": "Points de mesure", "output": "Sorties" },
+  "block": {
+    "and": "ET", "or": "OU", "not": "NON", "rs": "Bascule RS",
+    "counter_up": "Compteur", "counter_down": "Décompteur"
+  },
+  "inputType": {
+    "switch": "Interrupteur", "pushbutton_no": "Bouton-poussoir (NO)", "pushbutton_nc": "Bouton-poussoir (NF)",
+    "clock": "Horloge", "const": "Constante"
+  },
+  "param": {
+    "inputs": "Entrées", "negated": "inversée", "priority": "Priorité",
+    "priority_reset": "à arrêt prioritaire", "priority_set": "à marche prioritaire", "priority_none": "sans priorité",
+    "bits": "Nombre de bits", "edge": "Front", "edge_rising": "montant", "edge_falling": "descendant",
+    "start": "Valeur initiale", "modulo": "Modulo", "threshold": "Seuil",
+    "period": "Période", "high": "dont à 1", "colon": " : ", "bitsValue": "{1} bits", "lamp": "Voyant", "steps": "pas", "none": "–"
+  },
+  "diagram": {
+    "title": "Chronogramme", "step": "k", "counterValue": "État du compteur",
+    "unstable": "instable : le circuit ne trouve pas d'état stable à ce pas.",
+    "forbidden": "état interdit : S et R valent 1 en même temps.",
+    "hatchLegend": "Hachuré : état instable ou interdit",
+    "continued": "Pas {1} à {2}"
+  },
+  "pdf": {
+    "protocol": "Compte rendu", "worksheet": "Fiche de travail", "solution": "Corrigé",
+    "exercise": "Exercice {1}", "level": "Niveau {1}",
+    "school": "École", "class": "Classe", "name": "Nom", "date": "Date",
+    "task": "Énoncé", "circuit": "Logigramme", "blockList": "Liste des blocs",
+    "truthTable": "Table de vérité", "equation": "Équation logique",
+    "observations": "Observations", "practice": "Lien avec la pratique", "explanation": "Explication",
+    "colId": "N°", "colType": "Bloc", "colParams": "Paramètres", "colName": "Nom",
+    "inputsOutputs": "Entrées et sorties",
+    "drawHint": "Trace les chronogrammes manquants. Une case correspond à un pas.",
+    "counterHint": "Note l'état du compteur à chaque pas dans la ligne {1}.",
+    "page": "Page {1} sur {2}",
+    "savedTo": "Le fichier a été enregistré : {1}",
+    "onlineHint": "MATLAB Online : dans le volet « Fichiers », clic droit sur le fichier, puis « Télécharger »."
+  }
+}
