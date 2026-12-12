@@ -319,6 +319,7 @@ export class Workshop {
     const text = res.passed ? t('exercise.correct', res.points, res.maxPoints) : t('exercise.points', res.points, res.maxPoints);
     const messages = [text];
     if (res.error) messages.push(t('exercise.cannotSimulate'));
+    for (const p of res.locked) messages.push(t('exercise.lockedParam', p));
     const names = ex.circuit.inputs.map((x) => x.name);
     const outName = (id) => ex.circuit.outputs.find((o) => o.id === id)?.name ?? id;
     for (const m of res.mismatch.slice(0, 4)) {
