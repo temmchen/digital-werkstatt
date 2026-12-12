@@ -542,18 +542,19 @@ classdef LiveSim < handle
                 'ColumnWidth', [{'fit'}, repmat({'fit'}, 1, nIn), {'1x', 'fit'}, repmat({'fit'}, 1, nOut)], ...
                 'Scrollable', 'on');
             uilabel(grid, 'Text', [app.t('group.input') ':'], 'FontSize', app.fs(12), 'FontWeight', 'bold');
-            obj.UI.inputs = gobjects(1, nIn);
+            obj.UI.inputs = cell(1, nIn);     % a cell, not a graphics array: the kinds differ (state button, button, label)
+            obj.UI.inputTypes = cellfun(@(x) x.type, obj.Net.inputs, 'UniformOutput', false);
             for i = 1:nIn
                 in = obj.Net.inputs{i};
                 switch in.type
                     case 'switch'
-                        obj.UI.inputs(i) = uibutton(grid, 'state', 'FontSize', app.fs(13), ...
+                        obj.UI.inputs{i} = uibutton(grid, 'state', 'FontSize', app.fs(13), ...
                             'Tooltip', app.t('inputType.switch'), 'ValueChangedFcn', @(~, ~) obj.toggleInput(i));
                     case {'pushbutton_no', 'pushbutton_nc'}
-                        obj.UI.inputs(i) = uibutton(grid, 'FontSize', app.fs(13), ...
+                        obj.UI.inputs{i} = uibutton(grid, 'FontSize', app.fs(13), ...
                             'Tooltip', app.t(['inputType.' in.type]), 'ButtonPushedFcn', @(~, ~) obj.pressInput(i));
                     otherwise
-                        obj.UI.inputs(i) = uilabel(grid, 'FontSize', app.fs(13), 'Tooltip', app.t(['inputType.' in.type]));
+                        obj.UI.inputs{i} = uilabel(grid, 'FontSize', app.fs(13), 'Tooltip', app.t(['inputType.' in.type]));
                 end
             end
             uilabel(grid, 'Text', '');
@@ -561,28 +562,33 @@ classdef LiveSim < handle
             obj.UI.lamps = gobjects(1, nOut);
             obj.UI.lampLabels = gobjects(1, nOut);
             for j = 1:nOut
-                cell = uigridlayout(grid, [1 2], 'ColumnWidth', {app.fs(20), 'fit'}, 'Padding', [0 0 0 0], 'ColumnSpacing', 3);
-                obj.UI.lamps(j) = uilamp(cell);
-                obj.UI.lampLabels(j) = uilabel(cell, 'FontSize', app.fs(13));
+                lampCell = uigridlayout(grid, [1 2], 'ColumnWidth', {app.fs(20), 'fit'}, 'Padding', [0 0 0 0], 'ColumnSpacing', 3);
+                obj.UI.lamps(j) = uilamp(lampCell);
+                obj.UI.lampLabels(j) = uilabel(lampCell, 'FontSize', app.fs(13));
             end
             obj.updateControls();
         end
 
         function updateControls(obj)
             if ~isfield(obj.UI, 'inputs') || isempty(obj.Net) || numel(obj.UI.inputs) ~= obj.Net.nIn ...
-                    || numel(obj.UI.lamps) ~= numel(obj.Circuit.outputs) || ~all(isvalid(obj.UI.inputs)) ...
+                    || numel(obj.UI.lamps) ~= numel(obj.Circuit.outputs) || ~iscell(obj.UI.inputs) || ~all(cellfun(@isvalid, obj.UI.inputs)) ...
                     || ~all(isvalid(obj.UI.lamps))
                 return          % controls of another circuit; buildControls follows
+            end
+            types = cellfun(@(x) x.type, obj.Net.inputs, 'UniformOutput', false);
+            if ~isfield(obj.UI, 'inputTypes') || ~isequal(obj.UI.inputTypes, types)
+                obj.buildControls();     % an input changed its kind (switch, push-button, clock)
+                return
             end
             names = obj.App.LevelNames;
             for i = 1:obj.Net.nIn
                 in = obj.Net.inputs{i};
                 level = obj.Levels(i);
-                h = obj.UI.inputs(i);
+                h = obj.UI.inputs{i};
                 switch in.type
                     case 'switch'
                         h.Text = sprintf('%s: %s', in.name, names(level + 1));
-                        h.Value = level;
+                        if isprop(h, 'Value'), h.Value = level; end
                     case {'pushbutton_no', 'pushbutton_nc'}
                         h.Text = sprintf('%s ⏷ (%s)', in.name, names(level + 1));
                     case 'clock'
