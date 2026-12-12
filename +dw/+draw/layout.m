@@ -1,7 +1,7 @@
 function geo = layout(circuit)
 %LAYOUT Geometry of a circuit diagram in grid units (x to the right, y downwards).
 %   geo.inputs / geo.outputs / geo.blocks   element boxes and pin positions
-%   geo.wires                               orthogonal polylines, one per wire
+%   geo.wires                               orthogonal polylines, one per wire (dw.draw.route)
 %   geo.dots                                junction dots (n-by-2)
 %   geo.extent                              [xmin ymin xmax ymax]
 %   Elements without x/y in the file are placed automatically (inputs left,
@@ -87,52 +87,10 @@ if isempty(xs)
     xs = [0 10];
     ys = [0 5];
 end
-bottom = max(ys);
 
-% channel slots: sources that start at the same x get their own vertical channel
+[wires, failed] = dw.draw.route(inputs, outputs, blocks, circuit.wires, pinOut, pinIn);
 sources = cellfun(@(w) w.from, circuit.wires, 'UniformOutput', false);
 [uniqueSources, ~, sourceOf] = unique(sources, 'stable');
-slot = zeros(1, numel(uniqueSources));
-startPos = zeros(numel(uniqueSources), 2);
-for s = 1:numel(uniqueSources)
-    if isKey(pinOut, uniqueSources{s})
-        startPos(s, :) = pinOut(uniqueSources{s});
-    end
-end
-for s = 1:numel(uniqueSources)
-    same = find(abs(startPos(:, 1) - startPos(s, 1)) < 0.01);
-    [~, order] = sort(startPos(same, 2));
-    slot(s) = find(same(order) == s) - 1;
-end
-
-wires = cell(1, numel(circuit.wires));
-lane = 0;
-for w = 1:numel(circuit.wires)
-    wire = circuit.wires{w};
-    if ~isKey(pinOut, wire.from) || ~isKey(pinIn, wire.to)
-        wires{w} = zeros(0, 2);
-        continue
-    end
-    a = pinOut(wire.from);
-    b = pinIn(wire.to);
-    s = sourceOf(w);
-    if b(1) >= a(1) + 0.5
-        if abs(a(2) - b(2)) < 0.01
-            path = [a; b];
-        else
-            xc = min(a(1) + 0.75 * (slot(s) + 1), b(1) - 0.25);
-            path = [a; xc, a(2); xc, b(2); b];
-        end
-    else
-        % feedback: around the bottom of the diagram
-        lane = lane + 1;
-        yl = bottom + 0.5 + 0.5 * lane;
-        xr = a(1) + 0.5 + 0.25 * lane;
-        xl = b(1) - 0.5 - 0.25 * lane;
-        path = [a; xr, a(2); xr, yl; xl, yl; xl, b(2); b];
-    end
-    wires{w} = path;
-end
 
 % junction dots: points of one net from which wire runs in three or more directions
 dots = zeros(0, 2);
@@ -175,6 +133,9 @@ geo.outputs = outputs;
 geo.blocks = blocks;
 geo.wires = wires;
 geo.dots = dots;
+geo.failed = failed;
+geo.pinOut = pinOut;
+geo.pinIn = pinIn;
 geo.extent = [min([xs, allWire(:, 1).']) - 0.3, min([ys, allWire(:, 2).']) - 0.3, ...
     max([xs, allWire(:, 1).']) + 0.3, max([ys, allWire(:, 2).']) + 0.4];
 end
