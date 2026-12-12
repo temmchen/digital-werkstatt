@@ -344,7 +344,7 @@ Im Bereich **Export** erzeugst du Dateien.
 
 ### Eine Seite
 
-Jedes Arbeitsblatt, jede Lösung und jedes Protokoll ist **genau eine DIN-A4-Seite** im Hochformat. Wenn der Inhalt zu lang ist, wird das ganze Blatt gleichmäßig verkleinert: Text, Schaltplan und Diagramm zusammen. Nichts wird abgeschnitten. Bei sehr langen Verläufen können die Blätter dadurch klein werden, aber nie kleiner als die halbe Größe. Passt eine sehr große eigene Schaltung auch dann nicht, geht sie auf einer zweiten Seite weiter. Kürze dann den Verlauf.
+Jedes Arbeitsblatt, jede Lösung und jedes Protokoll ist **eine DIN-A4-Seite** im Hochformat. Wenn der Inhalt zu lang ist, wird das ganze Blatt gleichmäßig verkleinert: Text, Schaltplan und Diagramm zusammen. Nichts wird abgeschnitten. Bei sehr langen Verläufen können die Blätter dadurch klein werden, aber nie kleiner als die halbe Größe. Passt eine sehr große eigene Schaltung auch dann nicht, geht sie auf einer zweiten Seite weiter. Kürze dann den Verlauf.
 
 ### In MATLAB
 

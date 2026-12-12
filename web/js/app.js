@@ -141,7 +141,12 @@ class App {
     try { localStorage.setItem(STORE, JSON.stringify(this.settings)); } catch { /* storage blocked: settings last for this visit */ }
   }
 
-  help() { this.alert(this.t(`help.${this.current}`), `${this.t('app.help')} – ${this.t(`tab.${this.current}`)}`); }
+  help() {
+    // a "…Web" text replaces the shared one where the browser works differently (downloads, print dialog)
+    const web = `help.${this.current}Web`;
+    const key = this.t(web) !== `[${web}]` ? web : `help.${this.current}`;
+    this.alert(this.t(key), `${this.t('app.help')} – ${this.t(`tab.${this.current}`)}`);
+  }
 
   alert(text, title = this.t('app.title')) {
     document.getElementById('dialog-title').textContent = title;
