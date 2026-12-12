@@ -6,7 +6,7 @@ classdef LogicView < handle
     properties (SetAccess = private)
         App
         Mode = 'equation'       % 'equation' | 'table'
-        Text = 'Q = A ∧ ¬B ∨ C'
+        Text = 'Q = A ∧ B̅ ∨ C'      % NOT as a bar, as written in class
         Kind = 'min'            % circuit from the simplified equation or the normal form
         Order = 'binary'        % 'binary' | 'gray'
         Speed = 1               % seconds per row
@@ -59,7 +59,7 @@ classdef LogicView < handle
                 'ValueChangedFcn', @(~, ~) obj.setMode('equation'));
             obj.UI.modeTable = uibutton(modeBar, 'state', 'Text', t('logic.modeTable'), 'FontSize', f(12), ...
                 'ValueChangedFcn', @(~, ~) obj.setMode('table'));
-            obj.UI.text = uitextarea(sg, 'Value', strsplit(obj.Text, newline), 'FontSize', f(15), 'FontName', 'Monospaced', ...
+            obj.UI.text = uitextarea(sg, 'Value', strsplit(obj.Text, newline), 'FontSize', f(15), 'FontName', dw.ui.barFont(), ...
                 'ValueChangedFcn', @(src, ~) obj.setText(strjoin(src.Value, newline)), ...
                 'ValueChangingFcn', @(~, ev) obj.showPreview(strjoin(cellstr(ev.Value), newline)));
             obj.UI.preview = dw.ui.richText(sg);     % the equation as written in class: NOT as a bar
@@ -68,7 +68,9 @@ classdef LogicView < handle
             opNames = {'not', 'and', 'or', 'xor', 'lpar', 'rpar'};
             for i = 1:numel(ops)
                 op = ops{i};
-                uibutton(obj.UI.ops, 'Text', op, 'FontSize', f(15), 'FontWeight', 'bold', 'Tooltip', t(['logic.op_' opNames{i}]), ...
+                label = op;
+                if i == 1, label = ['X' char(773)]; end     % NOT is a bar, as in class
+                uibutton(obj.UI.ops, 'Text', label, 'FontSize', f(15), 'FontWeight', 'bold', 'Tooltip', t(['logic.op_' opNames{i}]), ...
                     'ButtonPushedFcn', @(~, ~) obj.insert(op));
             end
             uilabel(obj.UI.ops, 'Text', t('logic.syntax'), 'FontSize', f(10), 'WordWrap', 'on');
@@ -164,6 +166,7 @@ classdef LogicView < handle
         end
 
         function setText(obj, text)
+            text = dw.logic.toBars(text);      % NOT typed as ¬ ! ~ ' becomes a bar
             obj.Text = text;
             if isfield(obj.UI, 'text') && isvalid(obj.UI.text)
                 obj.UI.text.Value = strsplit(text, newline);
@@ -186,7 +189,12 @@ classdef LogicView < handle
         end
 
         function insert(obj, op)
-            obj.setText([strjoin(obj.UI.text.Value, newline) op]);
+            current = strjoin(obj.UI.text.Value, newline);
+            if strcmp(op, '¬')
+                obj.setText(dw.logic.toBars(current, 'last'));   % bar over the name or bracket at the end
+            else
+                obj.setText([current op]);
+            end
             focus(obj.UI.text);
         end
 

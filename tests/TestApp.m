@@ -43,7 +43,7 @@ classdef TestApp < matlab.unittest.TestCase
             [p, m] = ex.check();
             tc.verifyEqual(p, m);
             ex.showSolution();
-            tc.verifyEqual(ex.FindText, 'Q = E ∧ ¬S');
+            tc.verifyEqual(ex.FindText, ['Q = E ∧ S' char(773)]);   % NOT shown as a bar in the field
         end
 
         function switchingFunction(tc)

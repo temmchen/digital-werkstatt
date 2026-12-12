@@ -1,5 +1,11 @@
 # Änderungen / Modifications
 
+## 0.3.1 – 12.12.2026
+
+- **Querstrich auch im Eingabefeld** / **barre aussi dans le champ de saisie** (MATLAB und Web): Das Zeichen ¬ ist für Lernende nicht mehr zu sehen. Der Knopf mit dem Querstrich setzt NICHT über den Buchstaben vor der Schreibmarke oder über den markierten Teil; getipptes `!B`, `¬B`, `B'` oder `!(A ∨ B)` wird sofort zu B̅ bzw. A̅∨̅B̅. MATLAB-Eingabefelder mit Menlo (Mac) bzw. Consolas (Windows), damit der Strich über dem Buchstaben steht. Intern bleibt `¬`.
+- Web, Schaltungs-Werkstatt: Die Bausteinnummer (B1, B2 …) steht wieder über dem Rahmen statt darauf.
+- Lösungsblatt Typ G: Überschrift „Schaltfunktion“ statt „Deine Gleichung“; Arbeitsblätter zu eigenen Schaltungen im Export laufen wieder (fehlendes Feld `find`).
+
 ## 0.3.0 – 12.12.2026
 
 - **NICHT als Querstrich** / **NON comme barre** (MATLAB und Web): Ā statt ¬A, ein Strich über der ganzen Klammer bei ¬(A ∧ B), gestapelte Striche bei doppelter Verneinung – in Gleichungen, Übungstexten, Tabellenköpfen, Schaltplan, Zeitablaufdiagramm, Arbeitsblättern (PDF und Druck) und TikZ (`\overline`). Getippt wird weiter `¬`, `!` oder `'`; Text mit Querstrich (A̅) wird ebenfalls verstanden. Vorschau in der Schreibweise des Unterrichts unter dem Eingabefeld.

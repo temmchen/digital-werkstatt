@@ -348,16 +348,19 @@ classdef Exercises < handle
                         lbl = uilabel(fg, 'Text', [app.t('exercise.findLabel') ' – ' app.t('exercise.findHint')], ...
                             'FontSize', app.fs(12), 'WordWrap', 'on');
                         lbl.Layout.Column = [1 2];
-                        obj.UI.findText = uitextarea(fg, 'Value', {obj.FindText}, 'FontSize', app.fs(15), 'FontName', 'Monospaced', ...
+                        obj.UI.findText = uitextarea(fg, 'Value', {obj.FindText}, 'FontSize', app.fs(15), 'FontName', dw.ui.barFont(), ...
                             'ValueChangedFcn', @(src, ~) obj.setFindText(strjoin(src.Value, newline)), ...
                             'ValueChangingFcn', @(~, ev) obj.setFindText(strjoin(cellstr(ev.Value), newline), true));
                         opsGrid = uigridlayout(fg, [2 3], 'ColumnWidth', repmat({app.fs(36)}, 1, 3), 'RowHeight', repmat({app.fs(26)}, 1, 2), ...
                             'Padding', [0 0 0 0], 'RowSpacing', 2, 'ColumnSpacing', 2);
                         ops = {'¬', '∧', '∨', '⊕', '(', ')'};
+                        opNames = {'not', 'and', 'or', 'xor', 'lpar', 'rpar'};
                         for i = 1:numel(ops)
                             op = ops{i};
-                            uibutton(opsGrid, 'Text', op, 'FontSize', app.fs(14), 'FontWeight', 'bold', ...
-                                'ButtonPushedFcn', @(~, ~) obj.setFindText([obj.FindText op]));
+                            label = op;
+                            if i == 1, label = ['X' char(773)]; end     % NOT is a bar, as in class
+                            uibutton(opsGrid, 'Text', label, 'FontSize', app.fs(14), 'FontWeight', 'bold', ...
+                                'Tooltip', app.t(['logic.op_' opNames{i}]), 'ButtonPushedFcn', @(~, ~) obj.pressOp(op));
                         end
                         obj.UI.findPreview = dw.ui.richText(fg);
                         obj.UI.findPreview.Layout.Column = [1 2];
@@ -392,8 +395,17 @@ classdef Exercises < handle
             obj.renderScore();
         end
 
+        function pressOp(obj, op)
+            if strcmp(op, '¬')
+                obj.setFindText(dw.logic.toBars(obj.FindText, 'last'));   % bar over the name or bracket at the end
+            else
+                obj.setFindText([obj.FindText op]);
+            end
+        end
+
         function setFindText(obj, text, typing)
             %SETFINDTEXT Equations of a task "find" (typing: only while the field is edited).
+            if nargin < 3 || ~typing, text = dw.logic.toBars(text); end   % NOT typed as ¬ ! ~ ' becomes a bar
             obj.FindText = char(text);
             obj.FindChecked = [];
             if (nargin < 3 || ~typing) && isfield(obj.UI, 'findText') && isvalid(obj.UI.findText)

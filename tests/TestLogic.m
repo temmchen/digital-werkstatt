@@ -78,6 +78,22 @@ classdef TestLogic < matlab.unittest.TestCase
         end
     end
 
+    methods (Test)
+        function barInput(tc)
+            % NOT typed as ¬ ! ' becomes a bar in the field; same results as web/test/logic.test.mjs
+            cases = {'Q = A ∧ ¬B ∨ C', 'Q = A ∧ ¬(B) ∨ C'; 'Q = !(A ∨ B)', 'Q = ¬(A∨B)'; ...
+                'Q = (A ∧ B'')''', 'Q = ¬(A∧¬(B))'; 'Q = ¬(¬A ∧ B)', 'Q = ¬(¬(A)∧B)'};
+            for i = 1:size(cases, 1)
+                t = dw.logic.toBars(cases{i, 1});
+                tc.verifyFalse(any(ismember(t, '¬!''')), t);
+                tc.verifyEqual(dw.logic.fromBars(t), cases{i, 2});
+            end
+            tc.verifyEqual(dw.logic.fromBars(dw.logic.toBars('Q = A ∨ B', 'last')), 'Q = A ∨ ¬(B)');
+            tc.verifyEqual(dw.logic.fromBars(dw.logic.toBars('Q = (A ∨ B)', 'last')), 'Q = ¬(A∨B)');
+        end
+
+    end
+
     methods (Static)
         function c = asCells(x)
             if iscell(x), c = reshape(x, 1, []); else, c = num2cell(reshape(x, 1, [])); end
