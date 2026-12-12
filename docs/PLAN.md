@@ -87,8 +87,8 @@ Klasse `dw.ui.TimingDiagram` auf einem einzigen Achsenobjekt (klassische Achse o
 | 6 | Übungsmodus, Katalog (34 Übungen DE/FR) | erledigt |
 | 7 | Export vollständig (Dialog, Logo, CSV, PNG, TikZ); jedes Blatt genau eine A4-Seite | erledigt |
 | 8 | Web-Version: Kern, Referenztests, Oberfläche | erledigt |
-| 9 | Doku DE/FR, CI, Repository privat auf GitHub | in Arbeit |
-| – | **Haltepunkt 2** | |
+| 9 | Doku DE/FR, CI, Repository privat auf GitHub | erledigt |
+| – | **Haltepunkt 2** | erreicht, Frage an Tom offen |
 | 10 | Unabhängige Zweitprüfung | offen |
 
 ## 5. Risiken

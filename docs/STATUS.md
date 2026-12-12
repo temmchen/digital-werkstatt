@@ -1,6 +1,6 @@
 # Status
 
-Stand: 12.12.2026 · Phasen 1–8 erledigt, Phase 9 (Doku, CI, GitHub privat) in Arbeit. Haltepunkt 1 freigegeben.
+Stand: 12.12.2026 · Phasen 1–9 erledigt, **Haltepunkt 2** erreicht. Repository privat: https://github.com/temmchen/digital-werkstatt
 
 ## Erledigt
 
@@ -13,6 +13,8 @@ Stand: 12.12.2026 · Phasen 1–8 erledigt, Phase 9 (Doku, CI, GitHub privat) in
 - **Tests:** MATLAB (`runtests('tests')`: Referenzfälle, Bausteine, Übungen, Export inkl. Einseiten-Prüfung aller Blätter, Sprachdateien, GUI-Rauchtest, Skripte) und Node.js (`cd web && npm test`: 51 Tests).
 - **GitHub-Abläufe** `.github/workflows/tests.yml` (Node.js; MATLAB R2023b und aktuell, im privaten Repository nur mit Lizenz-Token) und `pages.yml` (nur von Hand, erst nach Freigabe).
 - README (kurz, DE, FR), CHANGELOG, Bildschirmfotos in `docs/img`.
+- Doku DE/FR in `docs/de` und `docs/fr` (Schülerheft, Lehrerhandbuch, Simulationsmodell, Dateiformat), Französisch gegengelesen; Checkliste `docs/TEST_MATLAB_ONLINE.md`.
+- GitHub: Repository privat angelegt; Ablauf „Tests“ grün (Web); MATLAB-Ablauf läuft erst öffentlich oder mit Lizenz-Token.
 
 ## Abweichungen und Hinweise (keine stillen Abstriche)
 
@@ -24,7 +26,6 @@ Stand: 12.12.2026 · Phasen 1–8 erledigt, Phase 9 (Doku, CI, GitHub privat) in
 
 ## Offen
 
-- Phase 9: Doku DE/FR fertigstellen, Repository privat auf GitHub anlegen.
 - Haltepunkt 2: Abschlussbericht, Frage nach Veröffentlichung und Pages.
 - Phase 10: unabhängige Zweitprüfung.
 
