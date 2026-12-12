@@ -1,0 +1,65 @@
+# Digital-Werkstatt
+
+[![Open in MATLAB Online](https://www.mathworks.com/images/responsive/global/open-in-matlab-online.svg)](https://matlab.mathworks.com/open/github/v1?repo=temmchen/digital-werkstatt&file=DigitalWerkstatt.m)
+
+Die Digital-Werkstatt ist ein Lernprogramm für die Digitaltechnik im Unterricht eines Lycée technique. Alles geht per Klick: Eingänge umschalten, Schaltungen aufbauen, Zeitablaufdiagramme ablesen und zeichnen. Es gibt sie zweimal mit demselben Inhalt:
+
+- als **MATLAB-App** (ab R2023b und in MATLAB Online, nur Grund-MATLAB, keine Toolbox),
+- als **Web-Version** (HTML, CSS und JavaScript ohne Installation; offline nutzbar, keine Cookies, kein Tracking).
+
+Beide Fassungen nutzen dieselben Dateien in `shared/` (Übungen, Beispiele, Sprachen) und rechnen bitgleich; das prüfen die Referenzfälle R1–R6.
+
+## Die vier Bereiche
+
+| Bereich | Inhalt |
+|---|---|
+| **Werkbank** | Ein Baustein (UND, ODER, NICHT, RS-Flipflop, Vorwärts-/Rückwärtszähler) mit Schaltzeichen, Wahrheits- bzw. Zustandstabelle, Gleichung und Zeitablaufdiagramm |
+| **Schaltungs-Werkstatt** | Schaltungen per Klick bauen, prüfen und simulieren; Wahrheitstabelle; Laden und Speichern |
+| **Übungen** | 34 Übungen in 5 Stufen: Verläufe zeichnen, Zählerstände eintragen, Wahrheitstabellen, Schaltungen bauen, Fehler finden – mit Tipps, Kontrolle und Lösung |
+| **Export** | Protokoll, Arbeitsblatt und Lösung als PDF (Portable Document Format) – immer genau eine DIN-A4-Seite –, Diagramm als SVG (Scalable Vector Graphics), PNG (Portable Network Graphics), CSV (kommagetrennte Werte) oder TikZ (für LaTeX) |
+
+Einstellungen: Sprache Deutsch/Französisch, Pegel 0/1 oder L/H, Hilfe je Bereich, Präsentationsmodus (große Schrift für den Beamer), automatische Sicherung.
+
+![Werkbank](docs/img/werkbank.png)
+
+## Starten
+
+**MATLAB:** Ordner öffnen und eingeben
+
+    DigitalWerkstatt
+
+**MATLAB Online:** auf das Abzeichen oben klicken, dann `DigitalWerkstatt` ausführen.
+
+**Web-Version:** `web/index.html` über einen Webserver öffnen (die Seite lädt Dateien aus `shared/`). Lokal im Ordner des Repositorys:
+
+    python3 web/tools/serve.py
+
+dann <http://127.0.0.1:8742/web/> öffnen. Französisch: `?lang=fr`; Direktlinks: `#exercise=3.2`, `#worksheet=3.2`, `#solution=3.2`.
+
+## Skripte
+
+Drei Zeilen genügen:
+
+    c = dw.load('3_selbsthaltung');
+    r = dw.run(c, 'S', '0100011000', 'R', '0001001010');
+    dw.show(r)
+
+Beispiele je Stufe in `examples/de` und `examples/fr`; `dw.table(c)` gibt die Wahrheitstabelle aus.
+
+## Dokumentation
+
+- [Schülerheft](docs/de/Schuelerheft.md) · [Lehrerhandbuch](docs/de/Lehrerhandbuch.md)
+- [Simulationsmodell](docs/de/Simulationsmodell.md) · [Dateiformat](docs/de/Dateiformat.md)
+- [Checkliste MATLAB Online](docs/TEST_MATLAB_ONLINE.md)
+- [Änderungen](CHANGELOG.md)
+
+## Tests
+
+    matlab -batch "r = runtests('tests'); disp(table(r))"
+    cd web && npm test
+
+## Hinweise
+
+Die Digital-Werkstatt ist kein Produkt von Siemens und steht in keiner Verbindung zu Siemens. Es werden keine Schülerdaten gespeichert; ein Name auf dem Ergebnisblatt erscheint nur im Ausdruck.
+
+Lizenz: Programm unter MIT ([LICENSE](LICENSE)), Übungen und Texte unter CC BY-SA 4.0 (Creative Commons Namensnennung – Weitergabe unter gleichen Bedingungen) ([LICENSE-CONTENT.md](LICENSE-CONTENT.md)).

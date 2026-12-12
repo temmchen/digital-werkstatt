@@ -81,13 +81,13 @@ Klasse `dw.ui.TimingDiagram` auf einem einzigen Achsenobjekt (klassische Achse o
 | 1 | Erkundung, Plan | erledigt |
 | 2 | Simulationskern, Referenztests R1–R6 | erledigt |
 | 3 | Diagramm-Komponente, Muster-PDFs 3.2 und 4.1 | erledigt |
-| – | **Haltepunkt 1** | wartet auf Freigabe |
-| 4 | Werkbank | offen |
-| 5 | Schaltungs-Werkstatt (Editor, kollisionsfreies Verlegen der Leitungen) | offen |
-| 6 | Übungsmodus, Katalog (30 Übungen DE/FR) | offen |
-| 7 | Export vollständig (Dialog, Logo, CSV, PNG, TikZ als Kann-Ziel) | offen |
-| 8 | Web-Version: Kern, Referenztests, Oberfläche | offen |
-| 9 | Doku DE/FR, CI, Repository privat auf GitHub | offen |
+| – | **Haltepunkt 1** | freigegeben am 12.12.2026 (alle Vorschläge übernommen) |
+| 4 | Werkbank | erledigt |
+| 5 | Schaltungs-Werkstatt (Editor, kollisionsfreies Verlegen der Leitungen) | erledigt |
+| 6 | Übungsmodus, Katalog (34 Übungen DE/FR) | erledigt |
+| 7 | Export vollständig (Dialog, Logo, CSV, PNG, TikZ); jedes Blatt genau eine A4-Seite | erledigt |
+| 8 | Web-Version: Kern, Referenztests, Oberfläche | erledigt |
+| 9 | Doku DE/FR, CI, Repository privat auf GitHub | in Arbeit |
 | – | **Haltepunkt 2** | |
 | 10 | Unabhängige Zweitprüfung | offen |
 
@@ -100,7 +100,11 @@ Klasse `dw.ui.TimingDiagram` auf einem einzigen Achsenobjekt (klassische Achse o
 5. **Leitungsführung:** Der Schaltplan verlegt bisher einfach (Kanal je Quelle, Rückführungen unten herum). Für den Editor in Phase 5 kommt eine Verlegung, die Bausteinen ausweicht.
 6. **Dauer des PDF-Exports:** etwa 2–4 s je Seite (Figur aufbauen und vektoriell schreiben).
 
-## 6. Offene Fragen für Haltepunkt 1
+## 6. Fragen zu Haltepunkt 1 (entschieden)
+
+Antwort vom 12.12.2026: Freigabe, weiter ohne Rückfragen. Damit gelten alle Vorschläge unten so, wie sie umgesetzt sind: negierte Eingänge als eigene NICHT-Glieder; verdeckte Testverläufe ohne gleichzeitige Wechsel; R setzt auf den Startwert; Stimulus = Signalpegel; Vorrang mit „1“ am dominanten Eingang (IEC); Lösungsblatt ohne Aufgabentext; Lizenz MIT bzw. CC BY-SA 4.0; Glossar wie angegeben; Schule und Logo bleiben leer und werden in `config/dw-config.json` eingetragen.
+
+Nachtrag 12.12.2026: Jedes Druckblatt (Arbeitsblatt, Lösung, Protokoll, Ergebnis) passt auf genau eine DIN-A4-Seite im Hochformat; zu lange Blätter werden gleichmäßig verkleinert.
 
 1. **Modell, negierte Eingänge.** Mit dem Modell wörtlich nach Abschnitt 4 wird R3 (Selbsthaltung) im Schritt 7 „instabil“, wenn ¬R als negierter Eingang des UND-Glieds gezeichnet ist: S und R fallen gleichzeitig, ODER und UND tauschen dann endlos ihre Werte. Mit eigenem NICHT-Glied tritt das nicht auf. Vorschlag (umgesetzt): Ein negierter Eingang ist intern ein eigenes NICHT-Glied mit eigenem Delta-Zyklus. Beide Zeichenweisen verhalten sich dann gleich, R1–R6 bestehen, das Modell bleibt deterministisch und von der Reihenfolge unabhängig.
 2. **Echte Wettläufe bleiben sichtbar.** Beispiel 3.4 „Ein dominant“ Q = S1 ∨ (Q ∧ ¬S0): Werden S1 und S0 im selben Schritt von 1 auf 0 losgelassen, fällt Q ab (der Haltepfad ist zwei Glieder lang) – anders als beim setzdominanten Flipflop-Baustein. Das ist physikalisch richtig. Im Schrittmodus (eine Änderung je Schritt) tritt es nicht auf. Sollen die verdeckten Testverläufe der Bau-Übungen gleichzeitige Wechsel vermeiden? (Vorschlag: ja.)

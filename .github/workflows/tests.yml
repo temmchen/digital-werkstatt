@@ -1,0 +1,51 @@
+# Automatic tests on every push and pull request.
+# MATLAB on GitHub-hosted runners needs no licence for public repositories;
+# for a private repository the MATLAB job needs a batch licensing token
+# (secret MLM_LICENSE_TOKEN) and is skipped without it.
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  web:
+    name: Web (Node.js)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Catalogue up to date
+        run: node web/tools/catalog.mjs && git diff --exit-code shared/catalog.json
+      - name: Tests
+        working-directory: web
+        run: npm test
+
+  matlab:
+    name: MATLAB ${{ matrix.release }}
+    runs-on: ubuntu-latest
+    if: ${{ !github.event.repository.private || vars.MATLAB_IN_PRIVATE == 'true' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        release: [R2023b, latest]
+    env:
+      MLM_LICENSE_TOKEN: ${{ secrets.MLM_LICENSE_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: matlab-actions/setup-matlab@v3
+        with:
+          release: ${{ matrix.release }}
+      - uses: matlab-actions/run-tests@v3
+        with:
+          source-folder: .
+          select-by-folder: tests
+          test-results-junit: test-results/results.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results-${{ matrix.release }}
+          path: test-results/

@@ -1,0 +1,37 @@
+# Publishes the web version on GitHub Pages.
+# Started only by hand (Actions > Pages > Run workflow) once the repository
+# is public and Pages is set to "GitHub Actions" in the repository settings.
+name: Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble site (web, shared, config)
+        run: |
+          mkdir -p site
+          cp -R web shared config site/
+          rm -rf site/web/test site/web/tools
+          printf '<!DOCTYPE html><meta charset="utf-8"><title>Digital-Werkstatt</title><meta http-equiv="refresh" content="0; url=web/"><a href="web/">Digital-Werkstatt</a>\n' > site/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
