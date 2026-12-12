@@ -6,19 +6,19 @@
   "title": { "de": "Vorwärtszähler 4 Bit als Frequenzteiler", "fr": "Compteur 4 bits comme diviseur de fréquence" },
   "text": {
     "de": "Ein 4-Bit-Vorwärtszähler zählt die steigenden Flanken des Taktes C. Zeichne die Verläufe von Q0 bis Q3 und trage den Zählerstand ein. Vergleiche danach die Periodendauern: Welche Frequenz hat Q0, welche Q3?",
-    "fr": "Un compteur 4 bits compte les fronts montants de l'horloge C. Trace les chronogrammes de Q0 à Q3 et note l'état du compteur. Compare ensuite les périodes : quelle est la fréquence de Q0, et celle de Q3 ?"
+    "fr": "Un compteur 4 bits compte les fronts montants de l’horloge C. Trace les chronogrammes de Q0 à Q3 et note la valeur du compteur. Compare ensuite les périodes : quelle est la fréquence de Q0, et celle de Q3 ?"
   },
   "hints": {
     "de": [ "Der Zähler ändert sich nur bei einer steigenden Flanke von C (Wechsel von 0 auf 1).",
             "Q0 wechselt bei jeder steigenden Flanke. Q1 wechselt immer dann, wenn Q0 von 1 auf 0 fällt.",
             "Schreibe den Zählerstand als Dualzahl: Q3 Q2 Q1 Q0. Nach 15 (1111) folgt 0 (0000)." ],
-    "fr": [ "Le compteur ne change qu'à un front montant de C (passage de 0 à 1).",
+    "fr": [ "Le compteur ne change qu’à un front montant de C (passage de 0 à 1).",
             "Q0 change à chaque front montant. Q1 change chaque fois que Q0 retombe de 1 à 0.",
-            "Écris l'état du compteur en binaire : Q3 Q2 Q1 Q0. Après 15 (1111) vient 0 (0000)." ]
+            "Écris la valeur du compteur en binaire : Q3 Q2 Q1 Q0. Après 15 (1111) vient 0 (0000)." ]
   },
   "practice": {
     "de": "Jede Stufe halbiert die Frequenz: Q0 liefert f/2, Q1 f/4, Q2 f/8 und Q3 f/16. So entsteht in einer Quarzuhr aus 32 768 Hz der Sekundentakt.",
-    "fr": "Chaque étage divise la fréquence par deux : Q0 fournit f/2, Q1 f/4, Q2 f/8 et Q3 f/16. C'est ainsi qu'une montre à quartz obtient la seconde à partir de 32 768 Hz."
+    "fr": "Chaque étage divise la fréquence par deux : Q0 fournit f/2, Q1 f/4, Q2 f/8 et Q3 f/16. C’est ainsi qu’une montre à quartz obtient une impulsion par seconde à partir de 32 768 Hz."
   },
   "circuit": {
     "format": "digital-werkstatt/1",
