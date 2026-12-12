@@ -14,7 +14,7 @@ Dieses Handbuch richtet sich an Lehrkräfte, die die Digital-Werkstatt im Unterr
 6. [Datenschutz](#6-datenschutz)
 7. [Eigene Übungen anlegen](#7-eigene-übungen-anlegen)
 8. [Die Skript-Schnittstelle](#8-die-skript-schnittstelle)
-9. [Übersicht der 34 Übungen](#9-übersicht-der-34-übungen)
+9. [Übersicht der 37 Übungen](#9-übersicht-der-37-übungen)
 10. [Tests und Lizenz](#10-tests-und-lizenz)
 
 ---
@@ -37,7 +37,7 @@ Das Programm hat fünf Bereiche (Reiter):
 | **Werkbank** | Einen einzelnen Baustein untersuchen: Parameter, Schaltzeichen, Tabelle, Zeitablaufdiagramm. |
 | **Schaltfunktion** | Aus einer Gleichung oder Wahrheitstabelle die Schaltung, die Normalform (DNF, disjunktive Normalform), die vereinfachte Gleichung und das Zeitablaufdiagramm erzeugen; die Tabelle Zeile für Zeile als Animation durchlaufen. |
 | **Schaltungs-Werkstatt** | Eigene Schaltungen als Funktionsplan zeichnen, prüfen und simulieren. |
-| **Übungen** | 34 Aufgaben in 5 Stufen mit automatischer Kontrolle, Tipps und Arbeitsblättern. |
+| **Übungen** | 37 Aufgaben in 5 Stufen mit automatischer Kontrolle, Tipps und Arbeitsblättern. |
 | **Export** | Protokoll, Arbeitsblatt, Lösung, Diagramm (PDF, PNG bzw. SVG), Rohdaten (CSV), TikZ und Schaltung (JSON). |
 
 Sprachen: Deutsch und Französisch. Die Umschaltung wirkt sofort auf Oberfläche, Übungstexte und PDF-Dateien.
@@ -65,7 +65,7 @@ Sprachen: Deutsch und Französisch. Die Umschaltung wirkt sofort auf Oberfläche
 
 **Zu einer eigenen Schaltung** (Bereich Export, Quelle `Schaltung aus der Werkstatt`): `Arbeitsblatt (PDF)` und `Lösung (PDF)` erzeugen aus beliebigen Schaltungen ein Blatt. Alle Ausgänge sind zu zeichnen, ein Zähler zum Eintragen der Zählerstände, und bei Schaltungen ohne Speicher gibt es zusätzlich eine leere Wahrheitstabelle. Die Verläufe stammen aus der letzten Simulation in der Werkstatt. Damit können Sie eigene Aufgaben in wenigen Minuten erstellen: Schaltung in der Werkstatt zeichnen, simulieren und die Eingangsverläufe festlegen (Betriebsart Plan), dann im Bereich Export das Blatt erzeugen.
 
-**Jedes Blatt ist genau eine DIN-A4-Seite** (Hochformat). Ist der Inhalt länger, wird das ganze Blatt gleichmäßig verkleinert (Text, Schaltplan und Diagramm zusammen). Bei sehr langen Eingangsverläufen werden die Blätter dadurch klein, höchstens bis auf die halbe Größe; nur sehr große eigene Schaltungen (etwa 6 Eingänge mit 64 Tabellenzeilen) gehen dann auf eine zweite Seite. Alle 34 Übungen passen auf eine Seite. Halten Sie die Verläufe daher möglichst bei etwa 16 bis 32 Schritten.
+**Jedes Blatt ist genau eine DIN-A4-Seite** (Hochformat). Ist der Inhalt länger, wird das ganze Blatt gleichmäßig verkleinert (Text, Schaltplan und Diagramm zusammen). Bei sehr langen Eingangsverläufen werden die Blätter dadurch klein, höchstens bis auf die halbe Größe; nur sehr große eigene Schaltungen (etwa 6 Eingänge mit 64 Tabellenzeilen) gehen dann auf eine zweite Seite. Alle 37 Übungen passen auf eine Seite. Halten Sie die Verläufe daher möglichst bei etwa 16 bis 32 Schritten.
 
 Das Protokoll (`Protokoll (PDF)`) enthält den Schaltplan, die Bausteinliste, bei Schaltungen ohne Speicher die Schaltfunktion und die Wahrheitstabelle, das Zeitablaufdiagramm und fünf freie Zeilen für Beobachtungen.
 
@@ -106,6 +106,9 @@ Der Bereich **Schaltfunktion** verbindet die drei Darstellungen einer kombinator
 - **Animation:** `▶ Abspielen` läuft Zeile für Zeile durch die Tabelle. Tabelle, Schaltplan (Pegel in Farbe) und Diagramm zeigen dieselbe Zeile; ein Satz nennt die geänderten Eingänge und Ausgänge, `⚡` markiert eine Änderung am Ausgang. Mit der Reihenfolge **Gray-Code** ändert sich je Schritt nur ein Eingang – gut, um Ursache und Wirkung zu besprechen.
 - Aus der Werkstatt (`Als Schaltfunktion`) und der Werkbank (`Tabelle durchlaufen`) kommt die aktuelle Schaltung direkt in diesen Bereich; `In der Werkstatt öffnen` geht den umgekehrten Weg.
 - Direktlink in der Web-Version: `#logic=` und die Gleichung, z. B. `…/web/#logic=S%20%3D%20A%20%E2%8A%95%20B%3B%20C%20%3D%20A%20%E2%88%A7%20B` (Halbaddierer).
+
+- **Schreibweise:** NICHT erscheint überall als Querstrich über dem Buchstaben oder über der ganzen Klammer (B̄, Ā ∧ B̄ mit einem Strich über der Klammer) – in Gleichungen, Tabellenköpfen, Schaltplan, Zeitablaufdiagramm, Arbeitsblättern und TikZ-Ausgabe (`\overline`). Getippt wird weiterhin `¬`, `!` oder `'`; Text mit Querstrich (A̅) wird ebenfalls verstanden. Unter dem Eingabefeld steht die Gleichung in der Schreibweise des Unterrichts.
+- **Übungen vom Typ G (Gleichung finden):** Das Zeitablaufdiagramm ist ganz vorgegeben, die Schaltung bleibt verborgen (auch auf dem Arbeitsblatt). Die Lernenden lesen die Wahrheitstabelle aus dem Diagramm ab und schreiben die Gleichung. Die Kontrolle rechnet die Gleichung in jedem Schritt nach; jede passende Gleichung zählt, nicht nur die Musterlösung. Die Spur Q\* zeigt den Verlauf der eigenen Gleichung, falsche Schritte sind schraffiert. Kommen nicht alle Eingangskombinationen im Diagramm vor, sind die fehlenden frei (×); die Musterlösung nutzt sie zur Vereinfachung. Eigene Aufgaben dieser Art: in der Übungsdatei `"task": { "find": ["Q1"] }` (siehe Dateiformat).
 
 Unterrichtsideen: eine Gleichung vorgeben und die Tabelle vorhersagen lassen, dann mit der Animation kontrollieren; eine Tabelle mit × eintragen und vergleichen, wie kurz die vereinfachte Gleichung gegenüber der Normalform wird; De Morgan prüfen, indem zwei Gleichungen als Q1 und Q2 eingegeben werden und die Ausgänge in jeder Zeile gleich sind.
 
@@ -473,9 +476,9 @@ Die CSV-Datei beginnt mit der Zeile `k;…` und enthält je Schritt eine Zeile. 
 
 ---
 
-## 9. Übersicht der 34 Übungen
+## 9. Übersicht der 37 Übungen
 
-Typ: **Z** = Verläufe zeichnen, **W** = Wahrheitstabelle, **B** = Schaltung bauen, **F** = Fehler finden, **D** = Vorführung oder freie Aufgabe.
+Typ: **Z** = Verläufe zeichnen, **W** = Wahrheitstabelle, **B** = Schaltung bauen, **F** = Fehler finden, **G** = Gleichung aus dem Zeitablaufdiagramm finden, **D** = Vorführung oder freie Aufgabe.
 
 | Nr. | Titel | Typ | Aufgabentyp |
 |---|---|---|---|
@@ -486,6 +489,7 @@ Typ: **Z** = Verläufe zeichnen, **W** = Wahrheitstabelle, **B** = Schaltung bau
 | 1.5 | UND mit drei Eingängen: Wahrheitstabelle | W | Wahrheitstabelle |
 | 1.6 | Zweihandbedienung einer Presse | B | Schaltung bauen |
 | 1.7 | Türklingel für zwei Türen | B | Schaltung bauen |
+| 1.8 | Welches Gatter ist das? | G | Gleichung finden |
 | 2.1 | NAND und NOR aus Grundgattern | Z | Verläufe zeichnen |
 | 2.2 | Schaltfunktion Q = (A ∧ B) ∨ ¬C | Z | Verläufe zeichnen, Wahrheitstabelle |
 | 2.3 | Exklusiv-ODER: Wechselschaltung im Treppenhaus | B | Schaltung bauen |
@@ -494,6 +498,8 @@ Typ: **Z** = Verläufe zeichnen, **W** = Wahrheitstabelle, **B** = Schaltung bau
 | 2.6 | Alarmanlage | B | Schaltung bauen |
 | 2.7 | Halbaddierer | B | Schaltung bauen |
 | 2.8 | Fehlersuche: die Schaltung passt nicht zur Tabelle | F | Fehler finden |
+| 2.9 | Verknüpfung finden: Freigabe mit Störung | G | Gleichung finden |
+| 2.10 | Verknüpfung finden: Datenwahl | G | Gleichung finden, Wahrheitstabelle |
 | 3.1 | RS-Flipflop: Zeitablaufdiagramm | Z | Verläufe zeichnen |
 | 3.2 | RS-Flipflop: Vorrang vergleichen | Z | Verläufe zeichnen |
 | 3.3 | RS-Flipflop aus zwei NOR-Gattern | B | Schaltung bauen |

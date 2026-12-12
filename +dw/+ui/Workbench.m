@@ -57,8 +57,8 @@ classdef Workbench < handle
             obj.UI.ax = uiaxes(mg);
             obj.UI.ax.Toolbar.Visible = 'off';
             disableDefaultInteractivity(obj.UI.ax);
-            obj.UI.equation = uilabel(mg, 'Text', '', 'FontSize', app.fs(15), 'FontWeight', 'bold', ...
-                'HorizontalAlignment', 'center', 'FontColor', app.Config.accent);
+            mg.RowHeight = {'1x', app.fs(30)};
+            obj.UI.equation = dw.ui.richText(mg);     % NOT as a bar over the letter
 
             right = uipanel(grid, 'Title', '', 'FontSize', app.fs(12), 'FontWeight', 'bold');
             obj.UI.tablePanel = right;
@@ -144,7 +144,7 @@ classdef Workbench < handle
             circuit.outputs = cell(1, numel(outPins));
             for j = 1:numel(outPins)
                 name = outPins{j};
-                if strcmp(name, 'NQ'), name = '¬Q'; end
+                if strcmp(name, 'NQ'), name = dw.logic.barName('Q'); end
                 if strcmp(name, 'GE'), name = sprintf('Z≥%d', p.threshold); end
                 circuit.outputs{j} = struct('id', sprintf('Q%d', j), 'name', name, 'x', 14, 'y', 1 + j);
                 circuit.wires{end + 1} = struct('from', ['B1.' outPins{j}], 'to', sprintf('Q%d', j));
@@ -195,6 +195,12 @@ classdef Workbench < handle
             obj.simChanged();
         end
 
+        function setEquation(obj, str)
+            app = obj.App;
+            dw.ui.richText(obj.UI.equation, str, 'FontSize', app.fs(17), 'Bold', true, 'Align', 'center', ...
+                'Color', app.Config.accent, 'Scroll', false);
+        end
+
         function toLogic(obj)
             %TOLOGIC Run through the truth table of the block in the tab "Schaltfunktion".
             if obj.App.Logic.showCircuit(obj.Circuit)
@@ -223,7 +229,7 @@ classdef Workbench < handle
                             inNames{i} = ['¬' inNames{i}];
                         end
                     end
-                    obj.UI.equation.Text = ['Q = ' def.expression(p, inNames)];
+                    obj.setEquation(['Q = ' def.expression(p, inNames)]);
                 case 'flipflop'
                     next = {app.t('workbench.keep'), names(1), names(2), ''};
                     switch p.priority
@@ -238,9 +244,9 @@ classdef Workbench < handle
                     tbl.ColumnName = {'S', 'R', 'Q', ' '};
                     obj.UI.tablePanel.Title = app.t('workbench.stateTable');
                     switch p.priority
-                        case 'reset', obj.UI.equation.Text = 'Q := (S ∨ Q) ∧ ¬R';
-                        case 'set', obj.UI.equation.Text = 'Q := S ∨ (Q ∧ ¬R)';
-                        otherwise, obj.UI.equation.Text = ['S = R = 1: ' app.t('workbench.forbidden')];
+                        case 'reset', obj.setEquation('Q := (S ∨ Q) ∧ ¬R');
+                        case 'set', obj.setEquation('Q := S ∨ (Q ∧ ¬R)');
+                        otherwise, obj.setEquation(['S = R = 1: ' app.t('workbench.forbidden')]);
                     end
                 otherwise
                     values = (0:p.modulo - 1).';
@@ -250,7 +256,7 @@ classdef Workbench < handle
                     tbl.ColumnName = [{'Z'}, arrayfun(@(i) sprintf('Q%d', i), p.bits - 1:-1:0, 'UniformOutput', false), {' '}];
                     obj.UI.tablePanel.Title = app.t('workbench.countTable');
                     if def.direction > 0, sign = '+'; else, sign = '−'; end
-                    obj.UI.equation.Text = sprintf('Z := (Z %s 1) mod %d', sign, p.modulo);
+                    obj.setEquation(sprintf('Z := (Z %s 1) mod %d', sign, p.modulo));
             end
             tbl.Data = data;
             tbl.ColumnWidth = [repmat({'1x'}, 1, size(data, 2) - 1), {app.fs(28)}];

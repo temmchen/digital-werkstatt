@@ -51,7 +51,7 @@ classdef LogicView < handle
 
             % --- input -----------------------------------------------------------------
             src = uipanel(grid, 'Title', t('logic.input'), 'FontSize', f(12), 'FontWeight', 'bold');
-            sg = uigridlayout(src, [7 1], 'RowHeight', {'fit', f(54), 'fit', 'fit', 'fit', 'fit', '1x'}, ...
+            sg = uigridlayout(src, [8 1], 'RowHeight', {'fit', f(54), f(30), 'fit', 'fit', 'fit', 'fit', '1x'}, ...
                 'Padding', [6 6 6 6], 'RowSpacing', 4);
             obj.UI.source = sg;
             modeBar = uigridlayout(sg, [1 2], 'ColumnWidth', {'fit', 'fit'}, 'Padding', [0 0 0 0]);
@@ -60,7 +60,9 @@ classdef LogicView < handle
             obj.UI.modeTable = uibutton(modeBar, 'state', 'Text', t('logic.modeTable'), 'FontSize', f(12), ...
                 'ValueChangedFcn', @(~, ~) obj.setMode('table'));
             obj.UI.text = uitextarea(sg, 'Value', strsplit(obj.Text, newline), 'FontSize', f(15), 'FontName', 'Monospaced', ...
-                'ValueChangedFcn', @(src, ~) obj.setText(strjoin(src.Value, newline)));
+                'ValueChangedFcn', @(src, ~) obj.setText(strjoin(src.Value, newline)), ...
+                'ValueChangingFcn', @(~, ev) obj.showPreview(strjoin(cellstr(ev.Value), newline)));
+            obj.UI.preview = dw.ui.richText(sg);     % the equation as written in class: NOT as a bar
             obj.UI.ops = uigridlayout(sg, [1 7], 'ColumnWidth', [repmat({f(36)}, 1, 6), {'1x'}], 'Padding', [0 0 0 0], 'ColumnSpacing', 3);
             ops = {'¬', '∧', '∨', '⊕', '(', ')'};
             opNames = {'not', 'and', 'or', 'xor', 'lpar', 'rpar'};
@@ -97,7 +99,7 @@ classdef LogicView < handle
             obj.UI.message = uilabel(sg, 'Text', '', 'FontSize', f(12), 'FontColor', [0.70 0.10 0.10], 'WordWrap', 'on');
             obj.UI.lower = uigridlayout(sg, [1 1], 'Padding', [0 0 0 0]);
             obj.UI.editTable = uitable(obj.UI.lower, 'FontSize', f(13), 'RowName', {}, 'CellEditCallback', @(~, evt) obj.cellEdited(evt));
-            obj.UI.equations = uitable(obj.UI.lower, 'FontSize', f(12), 'RowName', {}, 'ColumnEditable', false);
+            obj.UI.equations = dw.ui.richText(obj.UI.lower);      % NOT as a bar, also over brackets
             % both tables share the one cell; only one of them is visible
             obj.UI.equations.Layout.Row = 1;
             obj.UI.equations.Layout.Column = 1;
@@ -166,6 +168,17 @@ classdef LogicView < handle
             if isfield(obj.UI, 'text') && isvalid(obj.UI.text)
                 obj.UI.text.Value = strsplit(text, newline);
             end
+            obj.showPreview(text);
+        end
+
+        function showPreview(obj, text)
+            %SHOWPREVIEW The typed equations with NOT as a bar (also A̅ typed with a bar).
+            if ~isfield(obj.UI, 'preview') || ~isvalid(obj.UI.preview), return, end
+            lines = strtrim(strsplit(strrep(dw.logic.fromBars(text), ';', newline), newline));
+            lines = lines(~cellfun(@isempty, lines));
+            if isempty(lines), lines = {''}; end
+            dw.ui.richText(obj.UI.preview, strjoin(lines, '   ·   '), 'FontSize', obj.App.fs(15), ...
+                'Color', obj.App.Config.accent, 'Scroll', false);
         end
 
         function setKind(obj, kind)
@@ -349,6 +362,7 @@ classdef LogicView < handle
             obj.UI.modeEq.Value = eq;
             obj.UI.modeTable.Value = ~eq;
             obj.UI.text.Visible = eq;
+            obj.UI.preview.Visible = eq;
             obj.UI.ops.Visible = eq;
             obj.UI.tableBar.Visible = ~eq;
             obj.UI.kind.Visible = ~eq;
@@ -359,10 +373,10 @@ classdef LogicView < handle
             f = @(n) obj.App.fs(n);
             if eq
                 obj.UI.actions.ColumnWidth = {'fit', 0, 0};
-                obj.UI.source.RowHeight = {'fit', f(54), 'fit', 0, 'fit', 'fit', '1x'};
+                obj.UI.source.RowHeight = {'fit', f(54), f(30), 'fit', 0, 'fit', 'fit', '1x'};
             else
                 obj.UI.actions.ColumnWidth = {'fit', 'fit', 'fit'};
-                obj.UI.source.RowHeight = {'fit', 0, 0, 'fit', 'fit', 'fit', '1x'};
+                obj.UI.source.RowHeight = {'fit', 0, 0, 0, 'fit', 'fit', 'fit', '1x'};
             end
         end
 
@@ -475,9 +489,7 @@ classdef LogicView < handle
                 head = {'', g, app.t('logic.dnf'), app.t('logic.min')};
                 data = [{lines.name}.', {lines.given}.', {lines.dnf}.', {lines.min}.'];
             end
-            obj.UI.equations.ColumnName = head;
-            obj.UI.equations.Data = data;
-            obj.UI.equations.ColumnWidth = [{app.fs(44)}, repmat({'1x'}, 1, numel(head) - 1)];
+            dw.ui.richText(obj.UI.equations, struct('header', {head}, 'rows', {data}), 'FontSize', app.fs(13));
             rows = size(tb.in, 1);
             data = cell(rows, numel(tb.inputs) + numel(tb.outputs) + 1);
             for r = 1:rows

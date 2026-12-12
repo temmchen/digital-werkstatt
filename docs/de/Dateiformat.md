@@ -215,7 +215,7 @@ Eine Übungsdatei trägt die Kennung `digital-werkstatt-exercise/1` und enthält
 | `format` | `"digital-werkstatt-exercise/1"`; jeder andere Wert ergibt den Fehler `dw:exercise:badFormat` |
 | `id` | Nummer `"Stufe.Nummer"`, zum Beispiel `"3.2"` |
 | `level` | Stufe 1 bis 5 |
-| `type` | `"Z"`, `"W"`, `"B"`, `"F"` oder `"D"`; Anzeigebuchstabe in der Liste. Das Verhalten ergibt sich aus `task`. |
+| `type` | `"Z"`, `"W"`, `"B"`, `"F"`, `"G"` oder `"D"`; Anzeigebuchstabe in der Liste. Das Verhalten ergibt sich aus `task`. |
 | `title`, `text`, `practice` | Titel, Aufgabentext und Praxisbezug, je `{ "de": "…", "fr": "…" }` |
 | `hints` | Tipps, je Sprache eine Liste von Zeichenketten. Mindestens zwei, in beiden Sprachen gleich viele. |
 | `circuit` | Musterschaltung im Format `digital-werkstatt/1` |
@@ -230,6 +230,7 @@ Die Datei heißt `<id>_<kurzer_name>.json`, zum Beispiel `3.2_rs_priority.json`.
 |---|---|---|
 | `draw` | Liste | Kennungen von Ausgängen (oder Eingängen, Messpunkten), deren Verlauf gezeichnet wird, zum Beispiel `["Q1", "Q2"]` |
 | `counters` | Liste | Kennungen von Zählerbausteinen, deren Zählerstände eingetragen werden, zum Beispiel `["B1"]` |
+| `find` | Liste | Kennungen von Ausgängen, deren Gleichung aus dem vollständig gezeigten Zeitablaufdiagramm gefunden wird, zum Beispiel `["Q1"]` (Typ G). Die Schaltung wird dabei nicht gezeigt. Die Kontrolle rechnet die eingegebene Gleichung in jedem Schritt nach; die Musterlösung ist die kürzeste Gleichung, die zum Diagramm passt. |
 | `table` | `true` | Wahrheitstabelle ausfüllen |
 | `build` | `true` | Schaltung bauen; die Musterschaltung dient zur Kontrolle |
 | `blocks` | Liste | erlaubte Bausteine bei Bauaufgaben, zum Beispiel `["and", "or", "not"]` |
@@ -238,7 +239,7 @@ Die Datei heißt `<id>_<kurzer_name>.json`, zum Beispiel `3.2_rs_priority.json`.
 | `faulty` | Schaltung | fehlerhafte Schaltung bei einer Fehlersuche, im Format `digital-werkstatt/1` |
 | `free` | `true` | freie Aufgabe ohne Kontrolle |
 
-Ohne `task` (oder mit `{}`) ist die Übung eine Vorführung. Die **Lösung** steht nicht in der Datei. Das Programm berechnet sie durch Simulation der Musterschaltung. Die Listen `draw`, `counters` und `blocks` dürfen auch als einzelne Zeichenkette geschrieben sein.
+Ohne `task` (oder mit `{}`) ist die Übung eine Vorführung. Die **Lösung** steht nicht in der Datei. Das Programm berechnet sie durch Simulation der Musterschaltung. Die Listen `draw`, `counters`, `find` und `blocks` dürfen auch als einzelne Zeichenkette geschrieben sein.
 
 ### Beispiel: Übung 3.2 (aus `shared/exercises/3.2_rs_priority.json`)
 

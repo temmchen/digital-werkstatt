@@ -14,7 +14,7 @@ Ce manuel s’adresse aux enseignants qui utilisent la Digital-Werkstatt (l’at
 6. [Protection des données](#6-protection-des-données)
 7. [Créer ses propres exercices](#7-créer-ses-propres-exercices)
 8. [L’interface de script](#8-linterface-de-script)
-9. [Aperçu des 34 exercices](#9-aperçu-des-34-exercices)
+9. [Aperçu des 37 exercices](#9-aperçu-des-37-exercices)
 10. [Tests et licence](#10-tests-et-licence)
 
 ---
@@ -37,7 +37,7 @@ Le programme comporte cinq zones (onglets) :
 | **Établi** | Étudier un seul bloc : paramètres, symbole, table, chronogramme. |
 | **Fonction logique** | Créer à partir d’une équation ou d’une table de vérité le circuit, la forme normale (FND, forme normale disjonctive), l’équation simplifiée et le chronogramme ; parcourir la table ligne par ligne en animation. |
 | **Atelier de circuits** | Dessiner, vérifier et simuler ses propres circuits sous forme de logigramme. |
-| **Exercices** | 34 exercices en 5 niveaux avec contrôle automatique, indices et fiches de travail. |
+| **Exercices** | 37 exercices en 5 niveaux avec contrôle automatique, indices et fiches de travail. |
 | **Export** | Compte rendu, fiche de travail, corrigé, chronogramme (PDF, PNG ou SVG), données brutes (CSV), TikZ et circuit (JSON). |
 
 Langues : allemand et français. Le changement agit tout de suite sur l’interface, les textes des exercices et les fichiers PDF.
@@ -65,7 +65,7 @@ Langues : allemand et français. Le changement agit tout de suite sur l’interf
 
 **Pour un circuit personnel** (zone Export, source `Circuit de l’atelier`) : `Fiche de travail (PDF)` et `Corrigé (PDF)` créent une feuille à partir de n’importe quel circuit. Toutes les sorties sont à tracer, un compteur à compléter avec ses valeurs, et pour les circuits sans mémoire il y a en plus une table de vérité vide. Les tracés viennent de la dernière simulation faite dans l’atelier. Vous pouvez ainsi créer vos propres exercices en quelques minutes : dessiner le circuit dans l’atelier, le simuler et fixer l’évolution des entrées (mode Plan), puis créer la feuille dans la zone Export.
 
-**Chaque feuille tient sur exactement une page A4** (format portrait). Si le contenu est trop long, toute la feuille est réduite de façon régulière (texte, logigramme et chronogramme ensemble). Pour de très longs tracés d’entrée, les feuilles deviennent donc petites, au plus jusqu’à la moitié de leur taille ; seuls de très grands circuits personnels (par exemple 6 entrées et une table de 64 lignes) continuent alors sur une deuxième page. Les 34 exercices tiennent tous sur une page. Gardez de préférence les tracés entre 16 et 32 pas environ.
+**Chaque feuille tient sur exactement une page A4** (format portrait). Si le contenu est trop long, toute la feuille est réduite de façon régulière (texte, logigramme et chronogramme ensemble). Pour de très longs tracés d’entrée, les feuilles deviennent donc petites, au plus jusqu’à la moitié de leur taille ; seuls de très grands circuits personnels (par exemple 6 entrées et une table de 64 lignes) continuent alors sur une deuxième page. Les 37 exercices tiennent tous sur une page. Gardez de préférence les tracés entre 16 et 32 pas environ.
 
 Le compte rendu (`Compte rendu (PDF)`) contient le logigramme, la liste des blocs, pour les circuits sans mémoire l’équation logique et la table de vérité, le chronogramme et cinq lignes libres pour les observations.
 
@@ -106,6 +106,9 @@ La zone **Fonction logique** relie les trois représentations d’un circuit com
 - **Animation :** `▶ Lecture` parcourt la table ligne par ligne. Table, logigramme (niveaux en couleur) et chronogramme montrent la même ligne ; une phrase nomme les entrées et sorties qui ont changé, `⚡` marque un changement de sortie. Avec l’ordre **code Gray**, une seule entrée change à chaque pas – idéal pour discuter de la cause et de l’effet.
 - Depuis l’atelier (`Comme fonction logique`) et l’établi (`Parcourir la table`), le circuit actuel arrive directement dans cette zone ; `Ouvrir dans l’atelier` fait le chemin inverse.
 - Lien direct dans la version web : `#logic=` suivi de l’équation, p. ex. `…/web/?lang=fr#logic=S%20%3D%20A%20%E2%8A%95%20B%3B%20C%20%3D%20A%20%E2%88%A7%20B` (demi-additionneur).
+
+- **Notation :** NON apparaît partout comme une barre au-dessus de la lettre ou de toute la parenthèse (B̄, une seule barre au-dessus de A ∧ B) – dans les équations, les en-têtes de table, le logigramme, le chronogramme, les fiches et la sortie TikZ (`\overline`). On tape toujours `¬`, `!` ou `'` ; un texte avec barre (A̅) est compris aussi. Sous le champ de saisie, l’équation s’affiche dans la notation de la classe.
+- **Exercices du genre G (trouver l’équation) :** le chronogramme est entièrement donné, le circuit reste caché (aussi sur la fiche). Les élèves relèvent la table de vérité sur le chronogramme et écrivent l’équation. Le contrôle recalcule l’équation à chaque pas ; toute équation qui convient compte, pas seulement le corrigé. La trace Q\* montre le chronogramme de sa propre équation, les pas faux sont hachurés. Si certaines combinaisons d’entrée n’apparaissent pas, elles sont libres (×) ; le corrigé les utilise pour simplifier. Exercices personnels de ce genre : dans le fichier d’exercice `"task": { "find": ["Q1"] }` (voir le format de fichier).
 
 Idées pour la classe : donner une équation et faire prévoir la table, puis contrôler avec l’animation ; noter une table avec des × et comparer la longueur de l’équation simplifiée et de la forme normale ; vérifier De Morgan en saisissant deux équations Q1 et Q2 dont les sorties sont égales à chaque ligne.
 
@@ -473,9 +476,9 @@ Le fichier CSV commence par la ligne `k;…` et contient une ligne par pas. Les 
 
 ---
 
-## 9. Aperçu des 34 exercices
+## 9. Aperçu des 37 exercices
 
-Genre : **Z** = tracer les chronogrammes, **W** = table de vérité, **B** = construire un circuit, **F** = trouver un défaut, **D** = démonstration ou exercice libre.
+Genre : **Z** = tracer les chronogrammes, **W** = table de vérité, **B** = construire un circuit, **F** = trouver un défaut, **G** = trouver l’équation à partir du chronogramme, **D** = démonstration ou exercice libre.
 
 | N° | Titre | Genre | Type de tâche |
 |---|---|---|---|
@@ -486,6 +489,7 @@ Genre : **Z** = tracer les chronogrammes, **W** = table de vérité, **B** = con
 | 1.5 | ET à trois entrées : table de vérité | W | table de vérité |
 | 1.6 | Commande bimanuelle d’une presse | B | construire le circuit |
 | 1.7 | Sonnette pour deux portes | B | construire le circuit |
+| 1.8 | Quelle est cette porte ? | G | trouver l’équation |
 | 2.1 | NON-ET et NON-OU à partir de portes de base | Z | tracer les chronogrammes |
 | 2.2 | Équation logique Q = (A ∧ B) ∨ ¬C | Z | tracer les chronogrammes, table de vérité |
 | 2.3 | OU exclusif : va-et-vient dans la cage d’escalier | B | construire le circuit |
@@ -494,6 +498,8 @@ Genre : **Z** = tracer les chronogrammes, **W** = table de vérité, **B** = con
 | 2.6 | Système d’alarme | B | construire le circuit |
 | 2.7 | Demi-additionneur | B | construire le circuit |
 | 2.8 | Recherche de défaut : le logigramme ne correspond pas à la table | F | trouver le défaut |
+| 2.9 | Trouver la fonction : validation avec défaut | G | trouver l’équation |
+| 2.10 | Trouver la fonction : sélecteur de données | G | trouver l’équation, table de vérité |
 | 3.1 | Bascule RS : chronogramme | Z | tracer les chronogrammes |
 | 3.2 | Bascule RS : comparer les priorités | Z | tracer les chronogrammes |
 | 3.3 | Bascule RS à partir de deux portes NON-OU | B | construire le circuit |

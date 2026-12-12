@@ -237,4 +237,5 @@ for i = 1:numel(probes)
 end
 geo.handles = handles;
 geo.style = struct('Color', col, 'Accent', opt.Accent, 'LineWidth', lw);
+dw.ui.barTexts(ax);      % NOT as a bar over the name
 end

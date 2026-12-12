@@ -59,7 +59,8 @@ if isResult && isfield(opt.Answer, 'points') && ~isempty(opt.Answer.points)
     doc.paragraph(tr.t('exercise.points', opt.Answer.points(1), opt.Answer.points(2)), 'FontWeight', 'bold');
 end
 
-showCircuit = opt.Solution || ~(task.build && isempty(task.faulty));
+isFind = isfield(task, 'find') && ~isempty(task.find);      % the circuit would give the answer away
+showCircuit = opt.Solution || ~(task.build && isempty(task.faulty) || isFind);
 if showCircuit
     doc.heading(tr.t('pdf.circuit'));
     if ~opt.Solution && ~isempty(task.faulty)
@@ -67,7 +68,7 @@ if showCircuit
     else
         doc.addSchematic(circuit);
     end
-elseif ~isResult
+elseif ~isResult && ~isFind
     % build task: only inputs and outputs are given, room to draw
     doc.heading(tr.t('pdf.circuit'));
     doc.paragraph(tr.t('pdf.buildHint'), 'FontAngle', 'italic');
@@ -92,10 +93,16 @@ if tt.valid && (task.table || task.build || ~isempty(task.faulty))
 end
 
 hasTraces = ~isempty(task.draw) || ~isempty(task.counters);
-if hasTraces || opt.Solution || ~tt.valid
+if hasTraces || opt.Solution || isFind || ~tt.valid
     if result.steps > 0 && (hasTraces || ~isempty(fieldnames(ex.stimulus)))
         doc.heading(tr.t('diagram.title'));
-        if opt.Solution || ~hasTraces
+        if isResult && isFind && isfield(opt.Answer, 'find') && ~isempty(strtrim(opt.Answer.find))
+            check = dw.exercise.checkEquation(ex, opt.Answer.find);
+            shown = result;
+            [shown.traces, wrong] = dw.exercise.findTraces(result.traces, check, @(n) tr.t('exercise.findYours', n));
+            doc.addDiagram(shown, 'LabelMode', 'name', 'LevelNames', opt.LevelNames, 'Wrong', wrong);
+            doc.paragraph(tr.t('pdf.wrongLegend'), 'FontSize', 8, 'FontAngle', 'italic');
+        elseif opt.Solution || ~hasTraces
             doc.addDiagram(result, 'LabelMode', 'name', 'LevelNames', opt.LevelNames);
         elseif isResult
             check = dw.exercise.checkTraces(ex, opt.Answer.traces);
@@ -112,6 +119,37 @@ if hasTraces || opt.Solution || ~tt.valid
             doc.paragraph(hint, 'FontAngle', 'italic');
             doc.addDiagram(result, 'Blank', [task.draw, task.counters], 'LabelMode', 'name', ...
                 'LevelNames', opt.LevelNames, 'RowHeight', 27);
+        end
+    end
+end
+
+if isFind
+    doc.heading(tr.t('exercise.findLabel'));
+    if opt.Solution
+        lines = strsplit(dw.exercise.findSolutionText(ex, result), newline);
+        for i = 1:numel(lines)
+            doc.paragraph(lines{i}, 'FontSize', 12, 'FontWeight', 'bold');
+        end
+    elseif isResult && isfield(opt.Answer, 'find') && ~isempty(strtrim(opt.Answer.find))
+        check = dw.exercise.checkEquation(ex, opt.Answer.find);
+        lines = strtrim(strsplit(strrep(opt.Answer.find, ';', newline), newline));
+        lines = lines(~cellfun(@isempty, lines));
+        for i = 1:numel(lines)
+            doc.paragraph(lines{i}, 'FontSize', 12, 'FontWeight', 'bold');
+        end
+        if ~isempty(check.error)
+            doc.paragraph(tr.t(check.error.key, check.error.args{:}), 'FontAngle', 'italic');
+        else
+            doc.paragraph(tr.t('exercise.points', check.points, check.maxPoints), 'FontAngle', 'italic');
+        end
+    else
+        for i = 1:numel(task.find)
+            for j = 1:numel(circuit.outputs)
+                if strcmp(circuit.outputs{j}.id, task.find{i})
+                    doc.paragraph([circuit.outputs{j}.name ' = '], 'FontSize', 12, 'FontWeight', 'bold');
+                end
+            end
+            doc.addLines(1);
         end
     end
 end

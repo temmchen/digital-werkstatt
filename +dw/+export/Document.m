@@ -105,8 +105,39 @@ classdef Document < handle
             if ~isempty(k)
                 varargin{2 * k} = obj.pt(varargin{2 * k});
             end
-            h = text(obj.page(), x, y, str, 'Interpreter', 'none', 'FontSize', obj.pt(obj.FontSize), ...
+            % NOT is printed as a bar over the letter or the bracket: the text is drawn
+            % without "¬" and the bars are lines over the measured characters
+            [shown, spans] = dw.logic.barSpans(char(str));
+            h = text(obj.page(), x, y, shown, 'Interpreter', 'none', 'FontSize', obj.pt(obj.FontSize), ...
                 'Color', [0 0 0], 'VerticalAlignment', 'top', varargin{:});
+            if ~isempty(spans)
+                obj.drawBars(h, shown, spans);
+            end
+        end
+
+        function drawBars(obj, h, shown, spans)
+            %DRAWBARS Lines over the characters of a NOT (page y axis points down).
+            ax = h.Parent;
+            probe = text(ax, 0, 0, '', 'Interpreter', 'none', 'FontSize', h.FontSize, 'FontName', h.FontName, ...
+                'FontWeight', h.FontWeight, 'Visible', 'off');
+            cleanup = onCleanup(@() delete(probe));
+            ext = h.Extent;
+            left = ext(1);
+            top = ext(2) - ext(4);                         % Extent(2) is the lower edge (y down)
+            em = h.FontSize / obj.Scale / obj.MM2PT;          % font size in page units
+            % each measured width holds the text margin twice: m = (2·w(n) − w(nn)) / 2
+            probe.String = 'n';
+            wn = probe.Extent(3);
+            probe.String = 'nn';
+            m = (2 * wn - probe.Extent(3)) / 2;
+            at = @(i) left + m + (i > 0) * (measure(probe, shown(1:max(i, 1))) - 2 * m);
+            for k = 1:size(spans, 1)
+                x1 = at(spans(k, 1) - 1);
+                x2 = at(spans(k, 2));
+                yBar = top + em * (0.03 - 0.15 * (spans(k, 3) - 1));
+                line(ax, [x1 + 0.04 * em, x2 - 0.07 * em], [yBar yBar], 'Color', h.Color, ...
+                    'LineWidth', max(0.4, h.FontSize / 16));
+            end
         end
 
         function heading(obj, str)
@@ -151,7 +182,19 @@ classdef Document < handle
 
         function lines = wrap(obj, str, width, props)
             %WRAP Break text into lines of at most width mm, measured with the real font.
-            words = strsplit(strtrim(char(str)), ' ');
+            % a bar over a bracket must not break across lines: spaces inside "¬(…)" do not break
+            str = char(str);
+            depth = 0;
+            for c = 1:numel(str)
+                if c > 1 && str(c) == '(' && (str(c - 1) == '¬' || depth > 0)
+                    depth = depth + 1;
+                elseif str(c) == ')' && depth > 0
+                    depth = depth - 1;
+                elseif str(c) == ' ' && depth > 0
+                    str(c) = char(160);
+                end
+            end
+            words = strsplit(strtrim(str), ' ');
             probe = obj.text(0, 0, '', props{:}, 'Visible', 'off');
             cleanup = onCleanup(@() delete(probe));
             probe.String = 'n n';
@@ -389,7 +432,7 @@ classdef Document < handle
             box = patch(ax, m.left + [0 boxW boxW 0], y + [0 0 8 8], obj.Config.accent, 'EdgeColor', 'none');
             uistack(box, 'bottom');
             uistack(box, 'up');             % above the white page background
-            titleText = text(ax, m.left + boxW + 3, y + 4, obj.Title, 'Interpreter', 'none', 'FontSize', obj.pt(13), ...
+            titleText = text(ax, m.left + boxW + 3, y + 4, dw.logic.toUnicode(obj.Title), 'Interpreter', 'none', 'FontSize', obj.pt(13), ...
                 'FontWeight', 'bold', 'Color', [0 0 0], 'VerticalAlignment', 'middle');
             school = obj.Meta.school;
             if isempty(school)
@@ -455,4 +498,9 @@ classdef Document < handle
             obj.Y = y;
         end
     end
+end
+
+function w = measure(probe, str)
+probe.String = str;
+w = probe.Extent(3);
 end

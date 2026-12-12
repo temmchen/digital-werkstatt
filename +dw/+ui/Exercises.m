@@ -12,6 +12,8 @@ classdef Exercises < handle
         HintsShown = 0
         Checked = []            % result of the last trace check
         TableChecked = []
+        FindText = ''           % equations written for a task "find"
+        FindChecked = []        % result of the last equation check
         Results                 % containers.Map id -> [points maxPoints] (this session only)
         SelectedCell = [0 NaN]  % [trace index, step] of the counter cell being edited
     end
@@ -47,7 +49,7 @@ classdef Exercises < handle
 
             right = uigridlayout(grid, [5 1], 'RowHeight', {'fit', f(86), 'fit', 'fit', '1x'}, 'Padding', [0 0 0 0], 'RowSpacing', 5);
             obj.UI.title = uilabel(right, 'Text', '', 'FontSize', f(16), 'FontWeight', 'bold', 'FontColor', app.Config.accent);
-            obj.UI.text = uitextarea(right, 'Editable', 'off', 'FontSize', f(13));
+            obj.UI.text = dw.ui.richText(right);     % shows NOT as a bar over the letter
             bar = uigridlayout(right, [1 9], 'ColumnWidth', {'fit', 'fit', 'fit', 'fit', 'fit', 'fit', 'fit', 'fit', '1x'}, ...
                 'Padding', [0 0 0 0], 'ColumnSpacing', 5);
             obj.UI.hintButton = uibutton(bar, 'Text', app.t('exercise.hint'), 'FontSize', f(12), 'ButtonPushedFcn', @(~, ~) obj.showHint());
@@ -112,6 +114,8 @@ classdef Exercises < handle
             end
             obj.Checked = [];
             obj.TableChecked = [];
+            obj.FindText = '';
+            obj.FindChecked = [];
             obj.SelectedCell = [0 NaN];
             obj.render();
         end
@@ -153,6 +157,12 @@ classdef Exercises < handle
                 points = points + obj.Checked.points;
                 maxPoints = maxPoints + obj.Checked.maxPoints;
             end
+            if ~isempty(ex.task.find)
+                obj.FindChecked = dw.exercise.checkEquation(ex, obj.FindText);
+                points = points + obj.FindChecked.points;
+                maxPoints = maxPoints + obj.FindChecked.maxPoints;
+                obj.renderFind();
+            end
             if ex.task.table
                 obj.TableChecked = dw.exercise.checkTable(ex, obj.TableAnswer);
                 points = points + obj.TableChecked.points;
@@ -179,6 +189,9 @@ classdef Exercises < handle
                 tt = dw.exercise.truthTable(ex.circuit);
                 obj.TableAnswer = tt.out;
             end
+            if ~isempty(ex.task.find)
+                obj.setFindText(dw.exercise.findSolutionText(ex, obj.Solution));
+            end
             obj.Checked = [];
             obj.TableChecked = [];
             obj.updateDiagram();
@@ -202,6 +215,11 @@ classdef Exercises < handle
             obj.App.selectTab('workshop');
         end
 
+        function enterEquation(obj, text)
+            %ENTEREQUATION Write the equations of a task "find" (as typed in the field).
+            obj.setFindText(text);
+        end
+
         function reportResult(obj, id, points, maxPoints)
             obj.Results(id) = [points maxPoints];
             obj.fillList();
@@ -222,7 +240,7 @@ classdef Exercises < handle
                 case 'solution'
                     dw.export.worksheet(ex, file, args{:}, 'Solution', true);
                 case 'result'
-                    answer = struct('traces', obj.Answer, 'table', obj.TableAnswer);
+                    answer = struct('traces', obj.Answer, 'table', obj.TableAnswer, 'find', obj.FindText);
                     if isKey(obj.Results, ex.id)
                         answer.points = obj.Results(ex.id);
                     end
@@ -251,7 +269,7 @@ classdef Exercises < handle
                 labels{i} = sprintf('%s (%s) %s%s', items(i).id, items(i).type, obj.App.T.pick(items(i).title), mark);
             end
             obj.UI.level.Value = obj.Level;
-            obj.UI.list.Items = labels;
+            obj.UI.list.Items = cellfun(@dw.logic.toUnicode, labels, 'UniformOutput', false);
             obj.UI.list.ItemsData = {items.id};
             if ~isempty(obj.Current) && any(strcmp({items.id}, obj.Current.id))
                 obj.UI.list.Value = obj.Current.id;
@@ -265,30 +283,33 @@ classdef Exercises < handle
             app = obj.App;
             ex = obj.Current;
             obj.fillList();
-            obj.UI.title.Text = sprintf('%s – %s', app.t('pdf.exercise', ex.id), app.T.pick(ex.title));
-            obj.UI.text.Value = {app.T.pick(ex.text), '', [app.t('pdf.practice') ': ' app.T.pick(ex.practice)]};
+            obj.UI.title.Text = dw.logic.toUnicode(sprintf('%s – %s', app.t('pdf.exercise', ex.id), app.T.pick(ex.title)));
+            dw.ui.richText(obj.UI.text, {app.T.pick(ex.text), [app.t('pdf.practice') ': ' app.T.pick(ex.practice)]}, 'FontSize', app.fs(13));
             obj.renderHints();
+            isFind = ~isempty(ex.task.find);
             hasTraces = ~isempty(ex.task.draw) || ~isempty(ex.task.counters);
-            inWorkshop = ex.task.build || ~isempty(ex.task.faulty) || ex.task.free || ~(hasTraces || ex.task.table);
+            checkable = hasTraces || ex.task.table || isFind;
+            inWorkshop = ex.task.build || ~isempty(ex.task.faulty) || ex.task.free || ~checkable;
             onOff = @(tf) matlab.lang.OnOffSwitchState(tf);
-            obj.UI.checkButton.Enable = onOff(hasTraces || ex.task.table);
-            obj.UI.solutionButton.Enable = onOff(hasTraces || ex.task.table);
-            obj.UI.resetButton.Enable = onOff(hasTraces || ex.task.table);
+            obj.UI.checkButton.Enable = onOff(checkable);
+            obj.UI.solutionButton.Enable = onOff(checkable);
+            obj.UI.resetButton.Enable = onOff(checkable);
             obj.UI.openButton.Enable = onOff(inWorkshop);
 
             delete(obj.UI.task.Children);
             obj.Diagram = [];
             obj.UI.table = [];
             rows = {};
-            checkable = hasTraces || ex.task.table;
-            if checkable && ~(ex.task.build && isempty(ex.task.faulty))
+            if checkable && ~isFind && ~(ex.task.build && isempty(ex.task.faulty))
                 rows{end + 1} = 'circuit';    % the circuit belongs to the task, as on the worksheet
             end
-            if hasTraces, rows{end + 1} = 'traces'; end
+            if hasTraces || isFind, rows{end + 1} = 'traces'; end
+            if isFind, rows{end + 1} = 'find'; end
             if ex.task.table, rows{end + 1} = 'table'; end
             if isempty(rows), rows = {'info'}; end
             heights = repmat({'1x'}, 1, numel(rows));
             heights(strcmp(rows, 'circuit')) = {app.fs(190)};
+            heights(strcmp(rows, 'find')) = {app.fs(150)};
             obj.UI.task.RowHeight = heights;
             obj.UI.task.ColumnWidth = {'1x'};
             for r = 1:numel(rows)
@@ -306,7 +327,9 @@ classdef Exercises < handle
                     case 'traces'
                         box = uigridlayout(obj.UI.task, [2 1], 'RowHeight', {'fit', '1x'}, 'Padding', [0 0 0 0], 'RowSpacing', 3);
                         top = uigridlayout(box, [1 4], 'ColumnWidth', {'1x', 'fit', app.fs(90), 'fit'}, 'Padding', [0 0 0 0]);
-                        uilabel(top, 'Text', app.t('exercise.drawHint'), 'FontSize', app.fs(12), 'WordWrap', 'on');
+                        hint = app.t('exercise.drawHint');
+                        if isFind, hint = ''; end
+                        uilabel(top, 'Text', hint, 'FontSize', app.fs(12), 'WordWrap', 'on');
                         obj.UI.counterLabel = uilabel(top, 'Text', '', 'FontSize', app.fs(12));
                         obj.UI.counterValue = uispinner(top, 'Limits', [0 255], 'Value', 0, 'FontSize', app.fs(12), ...
                             'RoundFractionalValues', 'on', 'Visible', onOff(~isempty(ex.task.counters)));
@@ -318,6 +341,28 @@ classdef Exercises < handle
                             'LabelMode', 'name', 'ShowValue', false, 'StepLabel', app.t('diagram.step'), ...
                             'Guides', ex.task.draw);
                         obj.Diagram.ClickedFcn = @(k, trace, upper) obj.diagramClicked(k, trace, upper);
+                    case 'find'
+                        % the diagram is given completely; the student writes the equation
+                        fg = uigridlayout(obj.UI.task, [4 2], 'ColumnWidth', {'1x', 'fit'}, ...
+                            'RowHeight', {'fit', app.fs(56), app.fs(28), 'fit'}, 'Padding', [0 0 0 0], 'RowSpacing', 3);
+                        lbl = uilabel(fg, 'Text', [app.t('exercise.findLabel') ' – ' app.t('exercise.findHint')], ...
+                            'FontSize', app.fs(12), 'WordWrap', 'on');
+                        lbl.Layout.Column = [1 2];
+                        obj.UI.findText = uitextarea(fg, 'Value', {obj.FindText}, 'FontSize', app.fs(15), 'FontName', 'Monospaced', ...
+                            'ValueChangedFcn', @(src, ~) obj.setFindText(strjoin(src.Value, newline)), ...
+                            'ValueChangingFcn', @(~, ev) obj.setFindText(strjoin(cellstr(ev.Value), newline), true));
+                        opsGrid = uigridlayout(fg, [2 3], 'ColumnWidth', repmat({app.fs(36)}, 1, 3), 'RowHeight', repmat({app.fs(26)}, 1, 2), ...
+                            'Padding', [0 0 0 0], 'RowSpacing', 2, 'ColumnSpacing', 2);
+                        ops = {'¬', '∧', '∨', '⊕', '(', ')'};
+                        for i = 1:numel(ops)
+                            op = ops{i};
+                            uibutton(opsGrid, 'Text', op, 'FontSize', app.fs(14), 'FontWeight', 'bold', ...
+                                'ButtonPushedFcn', @(~, ~) obj.setFindText([obj.FindText op]));
+                        end
+                        obj.UI.findPreview = dw.ui.richText(fg);
+                        obj.UI.findPreview.Layout.Column = [1 2];
+                        obj.UI.findMessage = uilabel(fg, 'Text', '', 'FontSize', app.fs(12), 'WordWrap', 'on');
+                        obj.UI.findMessage.Layout.Column = [1 2];
                     case 'table'
                         tt = dw.exercise.truthTable(ex.circuit);
                         obj.UI.table = uitable(obj.UI.task, 'FontSize', app.fs(13), 'RowName', {}, ...
@@ -341,9 +386,54 @@ classdef Exercises < handle
                 end
             end
             drawnow
+            obj.renderFind();
             obj.updateDiagram();
             obj.updateTable();
             obj.renderScore();
+        end
+
+        function setFindText(obj, text, typing)
+            %SETFINDTEXT Equations of a task "find" (typing: only while the field is edited).
+            obj.FindText = char(text);
+            obj.FindChecked = [];
+            if (nargin < 3 || ~typing) && isfield(obj.UI, 'findText') && isvalid(obj.UI.findText)
+                obj.UI.findText.Value = strsplit(obj.FindText, newline);
+            end
+            obj.renderFind();
+            obj.updateDiagram();
+        end
+
+        function renderFind(obj)
+            if ~isfield(obj.UI, 'findPreview') || isempty(obj.UI.findPreview) || ~isvalid(obj.UI.findPreview)
+                return
+            end
+            app = obj.App;
+            lines = strtrim(strsplit(strrep(dw.logic.fromBars(obj.FindText), ';', newline), newline));
+            lines = lines(~cellfun(@isempty, lines));
+            if isempty(lines), lines = {''}; end
+            dw.ui.richText(obj.UI.findPreview, strjoin(lines, '   ·   '), 'FontSize', app.fs(15), ...
+                'Color', app.Config.accent, 'Scroll', false);
+            c = obj.FindChecked;
+            msg = '';
+            color = [0 0 0];
+            if ~isempty(c)
+                if ~isempty(c.error)
+                    msg = app.t(c.error.key, c.error.args{:});
+                    color = [0.75 0.1 0.1];
+                else
+                    key = 'exercise.points';
+                    if c.passed, key = 'exercise.correct'; else, color = [0.75 0.1 0.1]; end
+                    name = '';
+                    for i = 1:numel(obj.Current.circuit.outputs)
+                        if strcmp(obj.Current.circuit.outputs{i}.id, obj.Current.task.find{1})
+                            name = obj.Current.circuit.outputs{i}.name;
+                        end
+                    end
+                    msg = [app.t(key, c.points, c.maxPoints) ' · ' app.t('exercise.findLegend', name)];
+                end
+            end
+            obj.UI.findMessage.Text = msg;
+            obj.UI.findMessage.FontColor = color;
         end
 
         function renderHints(obj)
@@ -353,7 +443,7 @@ classdef Exercises < handle
             hints = obj.App.T.pick(obj.Current.hints);
             lines = cell(1, obj.HintsShown);
             for i = 1:obj.HintsShown
-                lines{i} = sprintf('%s %d: %s', obj.App.t('exercise.hint'), i, hints{i});
+                lines{i} = dw.logic.toUnicode(sprintf('%s %d: %s', obj.App.t('exercise.hint'), i, hints{i}));
             end
             if isempty(lines)
                 lines = '';
@@ -386,6 +476,13 @@ classdef Exercises < handle
             wrong = struct();
             if ~isempty(obj.Checked)
                 wrong = obj.Checked.wrong;
+            end
+            if ~isempty(obj.FindChecked)
+                % under each given output: the course of the student's equation
+                [traces, mine] = dw.exercise.findTraces(traces, obj.FindChecked, @(n) obj.App.t('exercise.findYours', n));
+                for f = reshape(fieldnames(mine), 1, [])
+                    wrong.(f{1}) = mine.(f{1});
+                end
             end
             obj.Diagram.Wrong = wrong;
             cursor = NaN;

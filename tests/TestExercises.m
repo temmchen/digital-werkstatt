@@ -49,7 +49,7 @@ classdef TestExercises < matlab.unittest.TestCase
 
         function exercise(testCase, exerciseFile)
             ex = dw.exercise.load(fullfile(dw.root(), 'shared', 'exercises', exerciseFile));
-            testCase.verifyTrue(any(strcmp(ex.type, {'Z', 'W', 'B', 'F', 'D'})));
+            testCase.verifyTrue(any(strcmp(ex.type, {'Z', 'W', 'B', 'F', 'D', 'G'})));
             testCase.verifyTrue(startsWith(exerciseFile, [ex.id '_']), 'file name starts with the id');
             for field = {'title', 'text', 'practice'}
                 for lang = {'de', 'fr'}
@@ -70,7 +70,14 @@ classdef TestExercises < matlab.unittest.TestCase
             testCase.verifyFalse(any(result.unstable), 'model circuit is stable for the exercise stimulus');
 
             task = ex.task;
-            hasTask = ~isempty(task.draw) || task.table || task.build || ~isempty(task.faulty) || task.free;
+            hasTask = ~isempty(task.draw) || task.table || task.build || ~isempty(task.faulty) || task.free || ~isempty(task.find);
+            if ~isempty(task.find)
+                % the shortest equation fits the diagram (same text as in JavaScript); a constant does not
+                text = dw.exercise.findSolutionText(ex, result);
+                testCase.verifyTrue(dw.exercise.checkEquation(ex, text).passed, 'solution of the diagram passes');
+                testCase.verifyFalse(dw.exercise.checkEquation(ex, 'Q = 0').passed);
+                testCase.verifyEqual(dw.exercise.checkEquation(ex, 'Q = ').error.key, 'logic.errEnd');
+            end
             testCase.verifyTrue(hasTask || strcmp(ex.type, 'D'), 'exercise has a task');
             if ~isempty(task.draw) || ~isempty(task.counters)
                 answer = struct();

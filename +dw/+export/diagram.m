@@ -84,8 +84,12 @@ for t = 1:numel(traces)
             parts{r} = sprintf('%dL', lengths(r));
         end
     end
-    label = strrep(strrep(labels{t}, '·', '$\cdot$'), '¬', '$\lnot$');
-    label = strrep(label, '_', '\_');
+    label = labels{t};
+    if any(label == '¬') || any(label == char(773))
+        label = ['$' dw.logic.toLatex(label) '$'];      % NOT as \overline
+    else
+        label = strrep(strrep(label, '·', '$\cdot$'), '_', '\_');
+    end
     lines{end + 1} = sprintf('  %s & %s \\\\', label, strjoin(parts, ' ')); %#ok<AGROW>
 end
 lines{end + 1} = '\extracode';

@@ -1,6 +1,6 @@
 function tokens = tokenize(text)
 %TOKENIZE Tokens of a switching equation (see dw.logic.parse). pos counts from 0.
-text = strrep(char(text), char(13), '');
+text = dw.logic.fromBars(strrep(char(text), char(13), ''));   % A̅ (bar) is NOT as well
 words = struct('AND', 'and', 'UND', 'and', 'ET', 'and', 'OR', 'or', 'ODER', 'or', 'OU', 'or', ...
     'NOT', 'not', 'NICHT', 'not', 'NON', 'not', 'XOR', 'xor');
 symbols = containers.Map( ...

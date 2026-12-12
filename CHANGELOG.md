@@ -1,5 +1,10 @@
 # Änderungen / Modifications
 
+## 0.3.0 – 12.12.2026
+
+- **NICHT als Querstrich** / **NON comme barre** (MATLAB und Web): Ā statt ¬A, ein Strich über der ganzen Klammer bei ¬(A ∧ B), gestapelte Striche bei doppelter Verneinung – in Gleichungen, Übungstexten, Tabellenköpfen, Schaltplan, Zeitablaufdiagramm, Arbeitsblättern (PDF und Druck) und TikZ (`\overline`). Getippt wird weiter `¬`, `!` oder `'`; Text mit Querstrich (A̅) wird ebenfalls verstanden. Vorschau in der Schreibweise des Unterrichts unter dem Eingabefeld.
+- Neuer Übungstyp **G – Gleichung finden** / nouveau genre **G – trouver l’équation**: Das Zeitablaufdiagramm ist vorgegeben, die Lernenden schreiben die Verknüpfung. Kontrolle Schritt für Schritt mit dem Verlauf der eigenen Gleichung (Q*), Lösung als kürzeste passende Gleichung, Arbeitsblatt ohne Schaltplan. Neue Übungen 1.8, 2.9 und 2.10 (insgesamt 37).
+
 ## 0.2.0 – 12.12.2026
 
 - Neuer Bereich **Schaltfunktion** / nouvelle zone **Fonction logique** (MATLAB und Web): Gleichung oder Wahrheitstabelle (mit × für beliebig) → Schaltung, Wahrheitstabelle, Normalform (DNF), vereinfachte Gleichung (Quine-McCluskey) und Zeitablaufdiagramm. Animation „Tabelle durchlaufen“: Zeile für Zeile, binär oder im Gray-Code, mit Pegeln im Schaltplan, wachsendem Diagramm und ⚡ bei jeder Änderung eines Ausgangs. Übergabe aus Werkstatt und Werkbank, Direktlink `#logic=` (Web).

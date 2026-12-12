@@ -2,6 +2,7 @@ function ex = load(idOrFile)
 %LOAD Read one exercise by id ('3.2') or file name and normalise it.
 %   ex.circuit   model circuit (normalised)
 %   ex.task      .draw (output ids to draw), .counters (bus traces to fill in),
+%                .find (output ids: read the diagram, write the equation),
 %                .table (true: fill in the truth table), .build (true: build the circuit),
 %                .test (hidden stimulus for sequential build tasks),
 %                .faulty (circuit with one wrong block, fault finding), .free (true: free task)
@@ -25,13 +26,13 @@ if ~isfield(ex, 'stimulus') || isempty(ex.stimulus)
     ex.stimulus = struct();
 end
 ex.circuit.stimulus = ex.stimulus;
-task = struct('draw', {{}}, 'counters', {{}}, 'table', false, 'build', false, ...
+task = struct('draw', {{}}, 'counters', {{}}, 'find', {{}}, 'table', false, 'build', false, ...
     'test', struct(), 'faulty', [], 'free', false, 'blocks', {{}}, 'locked', {{}});
 if isfield(ex, 'task') && ~isempty(ex.task)
     names = fieldnames(ex.task);
     for i = 1:numel(names)
         value = ex.task.(names{i});
-        if any(strcmp(names{i}, {'draw', 'counters', 'blocks', 'locked'}))
+        if any(strcmp(names{i}, {'draw', 'counters', 'find', 'blocks', 'locked'}))
             value = reshape(cellstr(value), 1, []);
         end
         task.(names{i}) = value;

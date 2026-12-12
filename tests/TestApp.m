@@ -27,6 +27,25 @@ classdef TestApp < matlab.unittest.TestCase
             end
         end
 
+        function findEquation(tc)
+            % task "find": the diagram is given, the equation is checked step by step
+            ex = tc.App.Exercises;
+            tc.App.selectTab('exercises');
+            ex.select('2.9');
+            drawnow
+            ex.enterEquation('Q = E ∧ S');
+            [p, m] = ex.check();
+            tc.verifyLessThan(p, m);
+            ex.enterEquation('Q = E ∧ !S');
+            [p, m] = ex.check();
+            tc.verifyEqual(p, m);
+            ex.enterEquation(['Q = E ∧ S' char(773)]);      % S with a bar is NOT S as well
+            [p, m] = ex.check();
+            tc.verifyEqual(p, m);
+            ex.showSolution();
+            tc.verifyEqual(ex.FindText, 'Q = E ∧ ¬S');
+        end
+
         function switchingFunction(tc)
             lv = tc.App.Logic;
             tc.App.selectTab('logic');

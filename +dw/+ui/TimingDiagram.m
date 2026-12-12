@@ -404,7 +404,7 @@ classdef TimingDiagram < handle
             end
             for t = 1:nT
                 mid = (g.low(t) + g.high(t)) / 2;
-                set(h.name(t), 'Position', [8, mid, 0], 'String', labels{t});
+                set(h.name(t), 'Position', [8, mid, 0], 'String', dw.logic.toUnicode(labels{t}));
                 set(h.value(t), 'Position', [g.right + 5, mid, 0]);
                 if strcmp(obj.Traces(t).kind, 'bit')
                     set(h.lvl0(t), 'Position', [g.left - 3, g.low(t), 0], 'String', obj.LevelNames(1));

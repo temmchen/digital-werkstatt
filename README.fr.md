@@ -16,7 +16,7 @@ Les deux versions utilisent les mêmes fichiers dans `shared/` (exercices, exemp
 | **Établi** | Un bloc (ET, OU, NON, bascule RS, compteur/décompteur) avec symbole, table de vérité ou d’états, équation et chronogramme |
 | **Fonction logique** | Saisir une équation ou une table de vérité → circuit, forme normale (FND, forme normale disjonctive), équation simplifiée et chronogramme ; la table est parcourue ligne par ligne en animation (⚡ montre où une sortie bascule) |
 | **Atelier de circuits** | Monter, vérifier et simuler des logigrammes par clic ; table de vérité ; ouvrir et enregistrer |
-| **Exercices** | 34 exercices en 5 niveaux : tracer des chronogrammes, noter des valeurs du compteur, tables de vérité, monter des circuits, trouver des erreurs – avec indices, correction et solution |
+| **Exercices** | 37 exercices en 5 niveaux : tracer des chronogrammes, trouver l’équation à partir du chronogramme, noter des valeurs du compteur, tables de vérité, monter des circuits, trouver des erreurs – avec indices, correction et solution |
 | **Export** | Compte rendu, fiche de travail et corrigé en PDF (Portable Document Format) – une page A4, les feuilles trop longues sont réduites –, chronogramme en SVG (graphique vectoriel), PNG (image), CSV (valeurs séparées par des virgules) ou TikZ (pour LaTeX) |
 
 Réglages : langue allemand/français, niveaux 0/1 ou L/H, aide par espace, mode présentation (grands caractères pour le vidéoprojecteur), sauvegarde automatique.

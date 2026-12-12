@@ -215,7 +215,7 @@ Un fichier d’exercice porte l’identifiant `digital-werkstatt-exercise/1` et 
 | `format` | `"digital-werkstatt-exercise/1"` ; toute autre valeur donne l’erreur `dw:exercise:badFormat` |
 | `id` | numéro `"niveau.numéro"`, par exemple `"3.2"` |
 | `level` | niveau 1 à 5 |
-| `type` | `"Z"`, `"W"`, `"B"`, `"F"` ou `"D"` ; lettre affichée dans la liste. Le comportement résulte de `task`. |
+| `type` | `"Z"`, `"W"`, `"B"`, `"F"`, `"G"` ou `"D"` ; lettre affichée dans la liste. Le comportement résulte de `task`. |
 | `title`, `text`, `practice` | titre, énoncé et lien avec la pratique, chacun `{ "de": "…", "fr": "…" }` |
 | `hints` | indices, une liste de chaînes par langue. Au moins deux, en nombre égal dans les deux langues. |
 | `circuit` | circuit de référence au format `digital-werkstatt/1` |
@@ -230,6 +230,7 @@ Le fichier s’appelle `<id>_<nom_court>.json`, par exemple `3.2_rs_priority.jso
 |---|---|---|
 | `draw` | liste | identifiants de sorties (ou d’entrées, de points de mesure) dont le tracé est à dessiner, par exemple `["Q1", "Q2"]` |
 | `counters` | liste | identifiants de blocs compteurs dont on note les valeurs, par exemple `["B1"]` |
+| `find` | liste | identifiants des sorties dont l’équation est à trouver à partir du chronogramme entièrement affiché, par exemple `["Q1"]` (genre G). Le circuit n’est pas montré. Le contrôle recalcule l’équation saisie à chaque pas ; le corrigé est l’équation la plus courte qui convient au chronogramme. |
 | `table` | `true` | compléter la table de vérité |
 | `build` | `true` | construire le circuit ; le circuit de référence sert au contrôle |
 | `blocks` | liste | blocs permis pour les exercices de construction, par exemple `["and", "or", "not"]` |
@@ -238,7 +239,7 @@ Le fichier s’appelle `<id>_<nom_court>.json`, par exemple `3.2_rs_priority.jso
 | `faulty` | circuit | circuit défectueux pour une recherche de défaut, au format `digital-werkstatt/1` |
 | `free` | `true` | exercice libre sans contrôle |
 
-Sans `task` (ou avec `{}`), l’exercice est une démonstration. Le **corrigé** ne figure pas dans le fichier. Le programme le calcule en simulant le circuit de référence. Les listes `draw`, `counters` et `blocks` peuvent aussi s’écrire comme une simple chaîne.
+Sans `task` (ou avec `{}`), l’exercice est une démonstration. Le **corrigé** ne figure pas dans le fichier. Le programme le calcule en simulant le circuit de référence. Les listes `draw`, `counters`, `find` et `blocks` peuvent aussi s’écrire comme une simple chaîne.
 
 ### Exemple : exercice 3.2 (de `shared/exercises/3.2_rs_priority.json`)
 
