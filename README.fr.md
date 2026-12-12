@@ -31,6 +31,15 @@ Réglages : langue allemand/français, niveaux 0/1 ou L/H, aide par espace, mode
 
 **MATLAB Online :** cliquer sur le badge ci-dessus, puis exécuter `DigitalWerkstatt`.
 
+**Comme fichier (MATLAB ou MATLAB Online) :**
+
+- Toolbox [`DigitalWerkstatt.mltbx`](https://github.com/temmchen/digital-werkstatt/releases/latest/download/DigitalWerkstatt.mltbx) : télécharger et double-cliquer (dans MATLAB Online : l’ouvrir dans le volet des fichiers) ; MATLAB l’installe comme module complémentaire (add-on). Ensuite, `DigitalWerkstatt` partout.
+- Dossier en [`DigitalWerkstatt.zip`](https://github.com/temmchen/digital-werkstatt/releases/latest/download/DigitalWerkstatt.zip) : décompresser, se placer dans le dossier, `DigitalWerkstatt`. Ou en une ligne :
+
+      unzip('https://github.com/temmchen/digital-werkstatt/releases/latest/download/DigitalWerkstatt.zip'); cd DigitalWerkstatt; DigitalWerkstatt
+
+Les fichiers correspondent à la [version](https://github.com/temmchen/digital-werkstatt/releases) la plus récente et ne contiennent que l’application MATLAB (sans version web ni tests). Construire : `addpath tools; packageApp` (écrit dans `dist/`).
+
 **Version web :** ouvrir `web/index.html` via un serveur web (la page charge des fichiers de `shared/`). En local, dans le dossier du dépôt :
 
     python3 web/tools/serve.py

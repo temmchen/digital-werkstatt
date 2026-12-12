@@ -6,6 +6,7 @@
 - MATLAB und Web erzeugen dieselben Schaltungen; Referenzfälle in `shared/logic/reference.json`.
 - MATLAB: Fehler „Unrecognized property 'Value' for class 'matlab.ui.control.Button'“ beim Wechsel der Eingangsart in der Werkbank behoben.
 - Web: Direktlink auf eine Übung zeigt wieder die richtige Übung (nicht 1.1).
+- MATLAB-App auch als Datei: Toolbox `DigitalWerkstatt.mltbx` und `DigitalWerkstatt.zip` in den GitHub-Versionen (`tools/packageApp.m`); Start in MATLAB Online auch mit `unzip(…)` in einer Zeile.
 - Schülerfassung ohne MATLAB als eigenes öffentliches Repository (`web/tools/schuelerfassung.mjs`).
 
 ## 0.1.0 – 12.12.2026

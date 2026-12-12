@@ -8,6 +8,20 @@ Les bases du numérique en quelques clics : portes logiques, bascules et compteu
 
 ![Schaltungs-Werkstatt](docs/img/werkstatt.png)
 
+## MATLAB: online oder als Datei · en ligne ou comme fichier
+
+| Weg · Voie | Deutsch | Français |
+|---|---|---|
+| **MATLAB Online** | Abzeichen oben anklicken, dann `DigitalWerkstatt` | Cliquer sur le badge ci-dessus, puis `DigitalWerkstatt` |
+| **Toolbox** [`DigitalWerkstatt.mltbx`](https://github.com/temmchen/digital-werkstatt/releases/latest/download/DigitalWerkstatt.mltbx) | Herunterladen, doppelklicken (in MATLAB Online im Dateibereich öffnen) → installiert; dann `DigitalWerkstatt` | Télécharger, double-cliquer (dans MATLAB Online : l’ouvrir dans le volet des fichiers) → installé ; puis `DigitalWerkstatt` |
+| **ZIP** [`DigitalWerkstatt.zip`](https://github.com/temmchen/digital-werkstatt/releases/latest/download/DigitalWerkstatt.zip) | Entpacken, Ordner öffnen, `DigitalWerkstatt` | Décompresser, ouvrir le dossier, `DigitalWerkstatt` |
+
+In MATLAB oder MATLAB Online geht es auch mit einer Zeile · Dans MATLAB ou MATLAB Online, une seule ligne suffit :
+
+```matlab
+unzip('https://github.com/temmchen/digital-werkstatt/releases/latest/download/DigitalWerkstatt.zip'); cd DigitalWerkstatt; DigitalWerkstatt
+```
+
 - **Deutsch:** [README.de.md](README.de.md)
 - **Français :** [README.fr.md](README.fr.md)
 

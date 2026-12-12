@@ -31,6 +31,15 @@ Einstellungen: Sprache Deutsch/Französisch, Pegel 0/1 oder L/H, Hilfe je Bereic
 
 **MATLAB Online:** auf das Abzeichen oben klicken, dann `DigitalWerkstatt` ausführen.
 
+**Als Datei (MATLAB oder MATLAB Online):**
+
+- Toolbox [`DigitalWerkstatt.mltbx`](https://github.com/temmchen/digital-werkstatt/releases/latest/download/DigitalWerkstatt.mltbx): herunterladen und doppelklicken (in MATLAB Online im Dateibereich öffnen); MATLAB installiert sie als Add-On. Danach überall `DigitalWerkstatt`.
+- Ordner als [`DigitalWerkstatt.zip`](https://github.com/temmchen/digital-werkstatt/releases/latest/download/DigitalWerkstatt.zip): entpacken, in den Ordner wechseln, `DigitalWerkstatt`. Oder in einer Zeile:
+
+      unzip('https://github.com/temmchen/digital-werkstatt/releases/latest/download/DigitalWerkstatt.zip'); cd DigitalWerkstatt; DigitalWerkstatt
+
+Die Dateien gehören zur jeweils neuesten [Version](https://github.com/temmchen/digital-werkstatt/releases) und enthalten nur die MATLAB-App (ohne Web-Version und Tests). Bauen: `addpath tools; packageApp` (schreibt nach `dist/`).
+
 **Web-Version:** `web/index.html` über einen Webserver öffnen (die Seite lädt Dateien aus `shared/`). Lokal im Ordner des Repositorys:
 
     python3 web/tools/serve.py

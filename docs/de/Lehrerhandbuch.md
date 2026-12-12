@@ -139,6 +139,23 @@ DigitalWerkstatt('Visible', false)               % Fenster zunächst unsichtbar 
 DigitalWerkstatt('DataFolder', pwd)              % Ordner für Einstellungen und Sicherung
 ```
 
+### Als Datei: Toolbox oder ZIP
+
+Ohne Git und ohne Repository geht es mit einer der beiden Dateien der neuesten [Version](https://github.com/temmchen/digital-werkstatt/releases) (nur die MATLAB-App, ohne Web-Version und Tests):
+
+| Datei | So geht es |
+|---|---|
+| [`DigitalWerkstatt.mltbx`](https://github.com/temmchen/digital-werkstatt/releases/latest/download/DigitalWerkstatt.mltbx) (Toolbox) | Doppelklick bzw. in MATLAB öffnen → MATLAB installiert sie als Add-On (Verwaltung unter **Add-Ons**). Danach in jedem Ordner `DigitalWerkstatt`. Gut für die Rechner im Fachraum. |
+| [`DigitalWerkstatt.zip`](https://github.com/temmchen/digital-werkstatt/releases/latest/download/DigitalWerkstatt.zip) (Ordner) | Entpacken, in den Ordner wechseln, `DigitalWerkstatt`. Nichts wird installiert. |
+
+In MATLAB und in MATLAB Online lädt diese eine Zeile die neueste Fassung und startet sie:
+
+```matlab
+unzip('https://github.com/temmchen/digital-werkstatt/releases/latest/download/DigitalWerkstatt.zip'); cd DigitalWerkstatt; DigitalWerkstatt
+```
+
+In MATLAB Online kann man die Datei `DigitalWerkstatt.mltbx` auch in den Dateibereich hochladen und dort mit Doppelklick installieren.
+
 ### MATLAB Online
 
 MATLAB Online ist MATLAB im Browser. Sie brauchen ein MathWorks-Konto mit Zugang zu MATLAB Online.
