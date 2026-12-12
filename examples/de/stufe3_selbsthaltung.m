@@ -6,5 +6,5 @@ c = dw.load('3_selbsthaltung');
 r = dw.run(c, 'S', '0100011000', 'R', '0001001010');
 dw.show(r)
 
-% Was passiert, wenn S und R gleichzeitig 1 sind? (Schritt 5)
+% Was passiert, wenn S und R gleichzeitig 1 sind? (Schritt k = 6)
 disp(dw.sim.signalString(r, 'Q1'))

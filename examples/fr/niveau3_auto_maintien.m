@@ -6,5 +6,5 @@ c = dw.load('3_selbsthaltung');
 r = dw.run(c, 'S', '0100011000', 'R', '0001001010');
 dw.show(r, 'Language', 'fr')
 
-% Que se passe-t-il quand S et R valent 1 en même temps ? (pas 5)
+% Que se passe-t-il quand S et R valent 1 en même temps ? (pas k = 6)
 disp(dw.sim.signalString(r, 'Q1'))
