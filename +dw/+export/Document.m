@@ -75,13 +75,13 @@ classdef Document < handle
         end
 
         function newPage(obj)
-            % Before R2025a exportgraphics always adds 2 pt of padding per side.
-            pad = 0;
-            if isMATLABReleaseOlderThan('R2025a')
-                pad = 2;
-            end
+            % Page size in points on paper. The paper settings are used by print
+            % (releases before R2025a, see finish); exportgraphics uses the figure size.
+            pagePt = [obj.Width, obj.Height] * obj.Scale * obj.MM2PT;
             fig = figure('Visible', 'off', 'Units', 'points', 'Color', 'w', 'MenuBar', 'none', ...
-                'ToolBar', 'none', 'Position', [0 0 obj.Width * obj.Scale * obj.MM2PT - 2 * pad, obj.Height * obj.Scale * obj.MM2PT - 2 * pad]);
+                'ToolBar', 'none', 'Position', [0 0 pagePt], 'PaperUnits', 'points', ...
+                'PaperSize', pagePt, 'PaperPositionMode', 'manual', 'PaperPosition', [0 0 pagePt], ...
+                'InvertHardcopy', 'off');
             if ~isMATLABReleaseOlderThan('R2025a')
                 theme(fig, 'light');
             end
@@ -356,12 +356,19 @@ classdef Document < handle
             if isfile(file)
                 delete(file);
             end
-            for i = 1:n
-                args = {'ContentType', 'vector', 'Append', i > 1};
-                if ~isMATLABReleaseOlderThan('R2025a')
-                    args = [args, {'Padding', 'figure'}]; %#ok<AGROW>   % page = figure = A4
+            if ~isMATLABReleaseOlderThan('R2025a')
+                for i = 1:n          % page = figure = A4, no padding
+                    exportgraphics(obj.Pages(i), file, 'ContentType', 'vector', 'Append', i > 1, 'Padding', 'figure');
                 end
-                exportgraphics(obj.Pages(i), file, args{:});
+            elseif n == 1
+                % Before R2025a exportgraphics adds a margin of its own and the page
+                % size is not exact; print uses the paper settings (exactly A4).
+                print(obj.Pages(1), file, '-dpdf', '-painters');
+            else
+                % several pages: only exportgraphics can append (page size may differ slightly)
+                for i = 1:n
+                    exportgraphics(obj.Pages(i), file, 'ContentType', 'vector', 'Append', i > 1);
+                end
             end
             delete(obj.Pages(isvalid(obj.Pages)));
         end

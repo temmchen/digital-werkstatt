@@ -19,7 +19,7 @@ Stand: 12.12.2026 · Phasen 1–9 erledigt, **Haltepunkt 2** erreicht. Repositor
 ## Abweichungen und Hinweise (keine stillen Abstriche)
 
 - Negierte Eingänge sind intern eigene NICHT-Glieder (PLAN.md, Frage 1).
-- A4-Export für R2023b–R2024b über einen ungeprüften Behelf (PLAN.md, Risiko 2).
+- A4-Export für R2023b–R2024b über `print` mit A4-Papierformat (PLAN.md, Risiko 2), geprüft durch den GitHub-Lauf mit R2023b.
 - MATLAB Online ist hier nicht prüfbar: Checkliste `docs/TEST_MATLAB_ONLINE.md`.
 - Sehr lange Blätter (z. B. Protokoll mit 200 Schritten) werden stark verkleinert, bleiben aber eine Seite.
 - Ordner `build/` (Probeskripte, Probebilder, PDFs) ist von Git ausgenommen.
