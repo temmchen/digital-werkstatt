@@ -21,6 +21,32 @@ classdef TestExercises < matlab.unittest.TestCase
     end
 
     methods (Test)
+        function lockedParameter(testCase)
+            % 4.5: a counter set to modulo 10 must not count as the built reset
+            ex = dw.exercise.load('4.5');
+            testCase.verifyTrue(dw.exercise.checkCircuit(ex, ex.circuit).passed);
+            cheat = ex.circuit;
+            keep = cellfun(@(b) ~strcmp(b.type, 'and'), cheat.blocks);
+            cheat.blocks = cheat.blocks(keep);
+            for i = 1:numel(cheat.blocks)
+                if strcmp(cheat.blocks{i}.type, 'counter_up')
+                    cheat.blocks{i}.modulo = 10;
+                end
+            end
+            ids = cellfun(@(b) b.id, cheat.blocks, 'UniformOutput', false);
+            cheat.wires = cheat.wires(cellfun(@(w) ~startsWith(w.to, 'B') || any(startsWith(w.to, ids)), cheat.wires));
+            res = dw.exercise.checkCircuit(ex, cheat);
+            testCase.verifyFalse(res.passed);
+            testCase.verifyEqual(res.locked, {'B1.modulo'});
+        end
+
+        function emptyStimulus(testCase)
+            % as in JavaScript: an empty struct means the circuit's own patterns
+            ref = jsondecode(fileread(fullfile(dw.root(), 'shared', 'reference', 'R3_latch.json')));
+            c = dw.io.normalizeCircuit(ref.circuit);
+            testCase.verifyEqual(dw.sim.simulate(c, struct()).matrix, dw.sim.simulate(c).matrix);
+        end
+
         function exercise(testCase, exerciseFile)
             ex = dw.exercise.load(fullfile(dw.root(), 'shared', 'exercises', exerciseFile));
             testCase.verifyTrue(any(strcmp(ex.type, {'Z', 'W', 'B', 'F', 'D'})));

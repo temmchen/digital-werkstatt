@@ -71,3 +71,23 @@ test('circuit file round trip', () => {
   const text = circuitToJson(ref.circuit);
   assert.equal(circuitToJson(parseCircuit(text)), text);
 });
+
+test('locked parameter: counter with modulo does not solve 4.5', () => {
+  const file = readdirSync(shared('exercises')).find((f) => f.startsWith('4.5'));
+  const ex = normalizeExercise(JSON.parse(readFileSync(shared('exercises', file), 'utf8')), file);
+  assert.equal(checkCircuit(ex, ex.circuit).passed, true);
+  const cheat = structuredClone(ex.circuit);
+  cheat.blocks = cheat.blocks.filter((b) => b.type !== 'and').map((b) => (b.type === 'counter_up' ? { ...b, modulo: 10 } : b));
+  cheat.wires = cheat.wires.filter((w) => cheat.blocks.some((b) => w.to.startsWith(`${b.id}.`) || w.to === b.id) || !w.to.startsWith('B'));
+  const res = checkCircuit(ex, cheat);
+  assert.equal(res.passed, false);
+  assert.deepEqual(res.locked, ['B1.modulo']);
+});
+
+test('empty stimulus means the circuit\'s own patterns; empty parameter means the default', () => {
+  const ref = JSON.parse(readFileSync(shared('reference', 'R3_latch.json'), 'utf8'));
+  assert.deepEqual(simulate(ref.circuit, {}).matrix, simulate(ref.circuit).matrix);
+  const c = structuredClone(JSON.parse(readFileSync(shared('reference', 'R2_rs_flipflop.json'), 'utf8')).circuit);
+  for (const b of c.blocks) if (b.type === 'rs') b.priority = '';
+  assert.doesNotThrow(() => simulate(c));
+});

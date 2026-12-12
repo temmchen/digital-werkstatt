@@ -1,5 +1,5 @@
 // Simulation core: compile, step, simulate. Bit-identical to +dw/+sim in MATLAB.
-// Model (docs/SIMULATION.md): time steps k = 0, 1, 2, ...; in each step the
+// Model (docs/de/Simulationsmodell.md): time steps k = 0, 1, 2, ...; in each step the
 // inputs are applied and delta cycles run, all blocks evaluated at the same
 // time from the previous delta cycle. 200 cycles without a stable state mark
 // the step as unstable; signals that changed in the last 8 cycles are hatched.

@@ -26,12 +26,12 @@ if ~isfield(ex, 'stimulus') || isempty(ex.stimulus)
 end
 ex.circuit.stimulus = ex.stimulus;
 task = struct('draw', {{}}, 'counters', {{}}, 'table', false, 'build', false, ...
-    'test', struct(), 'faulty', [], 'free', false, 'blocks', {{}});
+    'test', struct(), 'faulty', [], 'free', false, 'blocks', {{}}, 'locked', {{}});
 if isfield(ex, 'task') && ~isempty(ex.task)
     names = fieldnames(ex.task);
     for i = 1:numel(names)
         value = ex.task.(names{i});
-        if any(strcmp(names{i}, {'draw', 'counters', 'blocks'}))
+        if any(strcmp(names{i}, {'draw', 'counters', 'blocks', 'locked'}))
             value = reshape(cellstr(value), 1, []);
         end
         task.(names{i}) = value;

@@ -521,6 +521,9 @@ classdef Workshop < handle
                 if ~isempty(res.error)
                     messages{end + 1} = app.t('exercise.cannotSimulate');
                 end
+                for i = 1:numel(res.locked)
+                    messages{end + 1} = app.t('exercise.lockedParam', res.locked{i}); %#ok<AGROW>
+                end
                 names = cellfun(@(s) s.name, ex.circuit.inputs, 'UniformOutput', false);
                 outNames = containers.Map(cellfun(@(s) s.id, ex.circuit.outputs, 'UniformOutput', false), ...
                     cellfun(@(s) s.name, ex.circuit.outputs, 'UniformOutput', false));

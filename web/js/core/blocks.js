@@ -1,4 +1,4 @@
-// Block definitions. Same behaviour as +dw/+blocks in MATLAB (see docs/SIMULATION.md).
+// Block definitions. Same behaviour as +dw/+blocks in MATLAB (see docs/de/Simulationsmodell.md).
 // A definition: type, category ('gate' | 'flipflop' | 'counter'), symbol, params,
 // pins(p) -> {in, out}, init(p), evaluate(p, state, inputs, previous, allowEdge)
 // -> {out, state, forbidden}, optional normalize(p) and expression(p, names).
@@ -104,7 +104,8 @@ export function blockParams(def, block) {
   for (const spec of def.params) {
     let value = spec.default;
     const given = block[spec.name];
-    if (given !== undefined && given !== null && !(Array.isArray(given) && given.length === 0)) value = given;
+    // empty values ([] or "") mean the default, as isempty in MATLAB
+    if (given !== undefined && given !== null && given !== '' && !(Array.isArray(given) && given.length === 0)) value = given;
     switch (spec.kind) {
       case 'int':
       case 'optint':

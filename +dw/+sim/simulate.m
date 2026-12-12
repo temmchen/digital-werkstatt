@@ -15,7 +15,8 @@ function result = simulate(circuit, stimulus, nSteps)
 %   result.net        compiled net
 net = dw.sim.compile(circuit);
 circuit = net.circuit;
-if nargin < 2 || isempty(stimulus)
+if nargin < 2 || isempty(stimulus) || (isstruct(stimulus) && isempty(fieldnames(stimulus)))
+    % no patterns given (also an empty struct, as {} in JavaScript): use the circuit's own
     stimulus = circuit.stimulus;
 end
 patterns = cell(1, net.nIn);

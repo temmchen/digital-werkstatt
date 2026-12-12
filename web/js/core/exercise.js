@@ -50,8 +50,8 @@ export function normalizeExercise(raw, file = '') {
   ex.circuit = normalizeCircuit(ex.circuit);
   if (!ex.stimulus) ex.stimulus = {};
   ex.circuit.stimulus = ex.stimulus;
-  const task = { draw: [], counters: [], table: false, build: false, test: {}, faulty: null, free: false, blocks: [] };
-  for (const [k, v] of Object.entries(ex.task ?? {})) task[k] = ['draw', 'counters', 'blocks'].includes(k) ? [].concat(v) : v;
+  const task = { draw: [], counters: [], table: false, build: false, test: {}, faulty: null, free: false, blocks: [], locked: [] };
+  for (const [k, v] of Object.entries(ex.task ?? {})) task[k] = ['draw', 'counters', 'blocks', 'locked'].includes(k) ? [].concat(v) : v;
   if (task.faulty) task.faulty = normalizeCircuit(task.faulty);
   ex.task = task;
   if (!ex.hints) ex.hints = { de: [], fr: [] };
@@ -92,7 +92,15 @@ export function checkTable(ex, answer) {
 }
 
 export function checkCircuit(ex, student) {
-  const res = { passed: false, points: 0, maxPoints: 0, error: '', unstable: [], combinational: false, mismatch: [] };
+  const res = { passed: false, points: 0, maxPoints: 0, error: '', unstable: [], combinational: false, mismatch: [], locked: [] };
+  // parameters the task wants left at their default (e.g. no modulo when the reset is to be built)
+  res.locked = [];
+  for (const b of student.blocks ?? []) {
+    for (const name of ex.task.locked ?? []) {
+      const v = b[name];
+      if (v !== undefined && v !== null && v !== '' && !(Array.isArray(v) && v.length === 0)) res.locked.push(`${b.id}.${name}`);
+    }
+  }
   const model = ex.circuit;
   const tt = truthTable(model);
   let stim;
@@ -126,6 +134,7 @@ export function checkCircuit(ex, student) {
         inputs: inputIds.map((id) => signalString(expected, id)[k]).join('') });
     }
   }
+  if (res.locked.length) res.points = 0;
   res.passed = res.maxPoints > 0 && res.points === res.maxPoints;
   return res;
 }

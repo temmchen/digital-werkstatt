@@ -7,8 +7,21 @@ function res = checkCircuit(ex, student)
 %   res.mismatch  struct array: output, step, expected, got, inputs (levels at that step)
 %   res.unstable  steps in which the student's circuit did not settle
 %   res.error     message id if the circuit cannot be simulated ('' otherwise)
+%   res.locked    'B1.modulo' etc.: parameters the task wants left at their default
+%                 (task.locked) but the student has set; the check then fails
 res = struct('passed', false, 'points', 0, 'maxPoints', 0, 'error', '', 'unstable', [], 'combinational', false, ...
+    'locked', {{}}, ...
     'mismatch', struct('output', {}, 'step', {}, 'expected', {}, 'got', {}, 'inputs', {}));
+% parameters the task wants left at their default (e.g. no modulo when the reset is to be built)
+for i = 1:numel(student.blocks)
+    b = student.blocks{i};
+    for j = 1:numel(ex.task.locked)
+        name = ex.task.locked{j};
+        if isfield(b, name) && ~isempty(b.(name))
+            res.locked{end + 1} = [b.id '.' name];
+        end
+    end
+end
 model = ex.circuit;
 tt = dw.exercise.truthTable(model);
 if tt.valid
@@ -50,6 +63,9 @@ for i = 1:numel(model.outputs)
         res.mismatch(end + 1) = struct('output', id, 'step', k - 1, 'expected', e(k), 'got', g(k), ...
             'inputs', cellfun(@(s) s(k), levels)); %#ok<AGROW>
     end
+end
+if ~isempty(res.locked)
+    res.points = 0;
 end
 res.passed = res.maxPoints > 0 && res.points == res.maxPoints;
 end
