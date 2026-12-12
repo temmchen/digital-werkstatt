@@ -1,8 +1,12 @@
 classdef Document < handle
-    %DOCUMENT Multi-page A4 PDF built from invisible classic figures.
+    %DOCUMENT A4 PDF built from invisible classic figures.
     %   Each page is one figure with a page axes in millimetres (origin top
     %   left). Content is placed top-down with a cursor; finish(file) writes
     %   all pages into one vector PDF with exportgraphics (Append).
+    %   Scale < 1 shrinks everything (text, graphics, spacing) so that more
+    %   fits on a page: the page is laid out in virtual millimetres
+    %   (A4 / Scale) and printed on a real A4 sheet. dw.export.onePage uses
+    %   it to fit a document on exactly one page.
 
     properties (SetAccess = private)
         Pages = gobjects(1, 0)      % figures
@@ -11,6 +15,7 @@ classdef Document < handle
         Height
         Y = 0                       % cursor (mm from the top)
         Diagrams = {}
+        Scale = 1                   % 1 = natural size, < 1 = shrunk to fit
     end
 
     properties
@@ -29,16 +34,32 @@ classdef Document < handle
     end
 
     methods
-        function obj = Document(translator, orientation)
+        function obj = Document(translator, orientation, scale)
             obj.Translator = translator;
             obj.Config = dw.config();
-            if nargin > 1 && strcmp(orientation, 'landscape')
-                obj.Width = 297;
-                obj.Height = 210;
-            else
-                obj.Width = 210;
-                obj.Height = 297;
+            if nargin > 2 && ~isempty(scale)
+                obj.Scale = scale;
             end
+            if nargin > 1 && strcmp(orientation, 'landscape')
+                obj.Width = 297 / obj.Scale;
+                obj.Height = 210 / obj.Scale;
+            else
+                obj.Width = 210 / obj.Scale;
+                obj.Height = 297 / obj.Scale;
+            end
+            % margins stay the same on paper
+            obj.Margin = structfun(@(v) v / obj.Scale, obj.Margin, 'UniformOutput', false);
+        end
+
+        function p = pt(obj, size)
+            %PT Font size or line width in points on paper for a natural size.
+            p = size * obj.Scale;
+        end
+
+        function h = used(obj)
+            %USED Content height in mm on paper used so far (all pages).
+            perPage = obj.Height - obj.Margin.top - obj.Margin.bottom;
+            h = ((numel(obj.Pages) - 1) * perPage + obj.Y - obj.Margin.top) * obj.Scale;
         end
 
         function delete(obj)
@@ -60,7 +81,7 @@ classdef Document < handle
                 pad = 2;
             end
             fig = figure('Visible', 'off', 'Units', 'points', 'Color', 'w', 'MenuBar', 'none', ...
-                'ToolBar', 'none', 'Position', [0 0 obj.Width * obj.MM2PT - 2 * pad, obj.Height * obj.MM2PT - 2 * pad]);
+                'ToolBar', 'none', 'Position', [0 0 obj.Width * obj.Scale * obj.MM2PT - 2 * pad, obj.Height * obj.Scale * obj.MM2PT - 2 * pad]);
             if ~isMATLABReleaseOlderThan('R2025a')
                 theme(fig, 'light');
             end
@@ -80,7 +101,11 @@ classdef Document < handle
         end
 
         function h = text(obj, x, y, str, varargin)
-            h = text(obj.page(), x, y, str, 'Interpreter', 'none', 'FontSize', obj.FontSize, ...
+            k = find(strcmp(varargin(1:2:end), 'FontSize'), 1);
+            if ~isempty(k)
+                varargin{2 * k} = obj.pt(varargin{2 * k});
+            end
+            h = text(obj.page(), x, y, str, 'Interpreter', 'none', 'FontSize', obj.pt(obj.FontSize), ...
                 'Color', [0 0 0], 'VerticalAlignment', 'top', varargin{:});
         end
 
@@ -108,7 +133,11 @@ classdef Document < handle
             end
             width = obj.contentWidth() - opt.Indent;
             lines = obj.wrap(str, width, props);
-            lineH = obj.FontSize * 1.32 / obj.MM2PT;
+            lineH = obj.FontSize * 1.32 / obj.MM2PT;     % virtual mm (font scales with the page)
+            k = find(strcmp(props(1:2:end), 'FontSize'), 1);
+            if ~isempty(k)
+                lineH = props{2 * k} * 1.32 / obj.MM2PT;
+            end
             for i = 1:numel(lines)
                 obj.ensure(lineH);
                 if i == 1 && ~isempty(opt.Bullet)
@@ -171,14 +200,14 @@ classdef Document < handle
             h = (ext(4) - ext(2)) * unit;
             obj.ensure(h + 2);
             ax = obj.addAxes(obj.Margin.left + (obj.contentWidth() - w) / 2, obj.Y, w, h);
-            dw.draw.schematic(ax, circuit, 'Unit', unit * obj.MM2PT, 'Accent', obj.Config.accent);
+            dw.draw.schematic(ax, circuit, 'Unit', obj.pt(unit * obj.MM2PT), 'Accent', obj.Config.accent);
             obj.Y = obj.Y + h + 3;
         end
 
         function addDiagram(obj, result, varargin)
             %ADDDIAGRAM Timing diagram over the full width; long runs are wrapped into several rows.
             opt = struct('Blank', {{}}, 'LabelMode', 'both', 'LevelNames', '01', 'MinStep', 4.2, ...
-                'BusFormat', 'dec', 'RowHeight', []);
+                'BusFormat', 'dec', 'RowHeight', [], 'Guides', {{}}, 'Wrong', struct());
             for i = 1:2:numel(varargin)
                 opt.(varargin{i}) = varargin{i + 1};
             end
@@ -187,7 +216,10 @@ classdef Document < handle
                 style.rowHeight = opt.RowHeight;
             end
             traces = result.traces;
-            height = dw.ui.TimingDiagram.preferredHeight(traces, style) / obj.MM2PT;
+            height = dw.ui.TimingDiagram.preferredHeight(traces, style) / obj.MM2PT;   % virtual mm
+            for f = ["fontSize", "traceWidth", "gridWidth", "frameWidth", "rowHeight", "groupGap"]
+                style.(f) = obj.pt(style.(f));
+            end
             width = obj.contentWidth();
             perRow = max(8, floor((width - 26) / opt.MinStep));
             nRows = ceil(result.steps / perRow);
@@ -202,6 +234,7 @@ classdef Document < handle
                 ax = obj.addAxes(obj.Margin.left, obj.Y, width, height);
                 d = dw.ui.TimingDiagram(ax, 'Style', style, 'Blank', opt.Blank, 'LabelMode', opt.LabelMode, ...
                     'LevelNames', opt.LevelNames, 'BusFormat', opt.BusFormat, 'ShowValue', false, ...
+                    'Guides', opt.Guides, 'Wrong', opt.Wrong, ...
                     'StepLabel', obj.Translator.t('diagram.step'));
                 d.setData(result);
                 d.setView((r - 1) * perRow, r * perRow);
@@ -209,7 +242,7 @@ classdef Document < handle
                 obj.Y = obj.Y + height + 4;
             end
             hatched = any(arrayfun(@(t) any(t.hatch) && ~any(strcmp(t.id, opt.Blank)), traces));
-            if hatched
+            if hatched && isempty(fieldnames(opt.Wrong))
                 obj.text(obj.Margin.left, obj.Y - 2, obj.Translator.t('diagram.hatchLegend'), ...
                     'FontSize', 8, 'FontAngle', 'italic');
                 obj.Y = obj.Y + 3;
@@ -246,6 +279,55 @@ classdef Document < handle
             obj.Y = obj.Y + 3;
         end
 
+        function addTruthTable(obj, tt, values, levelNames, wrong)
+            %ADDTRUTHTABLE Truth table as graphics. values: 2^n-by-m with NaN for cells left empty.
+            if nargin < 5
+                wrong = false(size(values));
+            end
+            nIn = size(tt.in, 2);
+            nCol = nIn + size(values, 2);
+            names = [tt.inputNames, tt.outputNames];
+            colW = min(16, obj.contentWidth() / nCol);
+            rowH = 5.4;
+            x0 = obj.Margin.left + (obj.contentWidth() - colW * nCol) / 2;
+            ax = [];
+            for r = 0:size(tt.in, 1)
+                if r == 0 || obj.Y + rowH > obj.Height - obj.Margin.bottom
+                    obj.ensure(rowH * 3);
+                    ax = obj.page();
+                    patch(ax, x0 + [0 nCol nCol 0] * colW, obj.Y + [0 0 rowH rowH], [0.92 0.92 0.92], 'EdgeColor', 'none');
+                    for c = 1:nCol
+                        obj.text(x0 + (c - 0.5) * colW, obj.Y + 1.1, names{c}, 'FontWeight', 'bold', 'FontSize', 9, ...
+                            'HorizontalAlignment', 'center');
+                    end
+                    top = obj.Y;
+                    line(ax, x0 + [0 nCol] * colW, [obj.Y obj.Y], 'Color', 'k', 'LineWidth', 0.6);
+                    obj.Y = obj.Y + rowH;
+                    line(ax, x0 + [0 nCol] * colW, [obj.Y obj.Y], 'Color', 'k', 'LineWidth', 0.6);
+                end
+                if r > 0
+                    row = [tt.in(r, :), values(r, :)];
+                    for c = 1:nCol
+                        if ~isnan(row(c))
+                            obj.text(x0 + (c - 0.5) * colW, obj.Y + 1.1, levelNames(row(c) + 1), 'FontSize', 9, ...
+                                'HorizontalAlignment', 'center');
+                        end
+                        if c > nIn && wrong(r, c - nIn)
+                            line(ax, x0 + (c - [0.85 0.15]) * colW, obj.Y + [0.8 rowH - 0.8], 'Color', 'k', 'LineWidth', 0.5);
+                            line(ax, x0 + (c - [0.15 0.85]) * colW, obj.Y + [0.8 rowH - 0.8], 'Color', 'k', 'LineWidth', 0.5);
+                        end
+                    end
+                    obj.Y = obj.Y + rowH;
+                    line(ax, x0 + [0 nCol] * colW, [obj.Y obj.Y], 'Color', [0.4 0.4 0.4], 'LineWidth', 0.3);
+                end
+                line(ax, x0 + [nIn nIn] * colW, [top obj.Y], 'Color', 'k', 'LineWidth', 0.6);
+                for c = [0:nIn - 1, nIn + 1:nCol]
+                    line(ax, x0 + [c c] * colW, [obj.Y - rowH, obj.Y], 'Color', [0.4 0.4 0.4], 'LineWidth', 0.3);
+                end
+            end
+            obj.Y = obj.Y + 3;
+        end
+
         function addLines(obj, count)
             %ADDLINES Ruled lines for handwritten notes.
             for i = 1:count
@@ -263,11 +345,11 @@ classdef Document < handle
             n = numel(obj.Pages);
             for i = 1:n
                 ax = obj.PageAxes(i);
-                y = obj.Height - obj.Margin.bottom + 4;
+                y = obj.Height - obj.Margin.bottom + 4 / obj.Scale;   % footer keeps its size on paper
                 line(ax, [obj.Margin.left, obj.Width - obj.Margin.right], [y y], 'Color', [0 0 0], 'LineWidth', 0.4);
-                text(ax, obj.Margin.left, y + 1.5, sprintf('%s %s', info.name, info.version), ...
+                text(ax, obj.Margin.left, y + 1.5 / obj.Scale, sprintf('%s %s', info.name, info.version), ...
                     'Interpreter', 'none', 'FontSize', 8, 'VerticalAlignment', 'top', 'Color', [0 0 0]);
-                text(ax, obj.Width - obj.Margin.right, y + 1.5, obj.Translator.t('pdf.page', i, n), ...
+                text(ax, obj.Width - obj.Margin.right, y + 1.5 / obj.Scale, obj.Translator.t('pdf.page', i, n), ...
                     'Interpreter', 'none', 'FontSize', 8, 'VerticalAlignment', 'top', ...
                     'HorizontalAlignment', 'right', 'Color', [0 0 0]);
             end
@@ -294,13 +376,13 @@ classdef Document < handle
             y = m.top;
             first = numel(obj.Pages) == 1;
             % kind box in the accent colour
-            kindText = text(ax, m.left + 2.5, y + 4, obj.Kind, 'Interpreter', 'none', 'FontSize', 11, ...
+            kindText = text(ax, m.left + 2.5, y + 4, obj.Kind, 'Interpreter', 'none', 'FontSize', obj.pt(11), ...
                 'FontWeight', 'bold', 'Color', 'w', 'VerticalAlignment', 'middle');
             boxW = kindText.Extent(3) + 5;
             box = patch(ax, m.left + [0 boxW boxW 0], y + [0 0 8 8], obj.Config.accent, 'EdgeColor', 'none');
             uistack(box, 'bottom');
             uistack(box, 'up');             % above the white page background
-            text(ax, m.left + boxW + 3, y + 4, obj.Title, 'Interpreter', 'none', 'FontSize', 13, ...
+            text(ax, m.left + boxW + 3, y + 4, obj.Title, 'Interpreter', 'none', 'FontSize', obj.pt(13), ...
                 'FontWeight', 'bold', 'Color', [0 0 0], 'VerticalAlignment', 'middle');
             school = obj.Meta.school;
             if isempty(school)
@@ -322,7 +404,7 @@ classdef Document < handle
                     logoW = logoW + 3;
                 end
             end
-            text(ax, right - logoW, y + 4, school, 'Interpreter', 'none', 'FontSize', 9, 'Color', [0 0 0], ...
+            text(ax, right - logoW, y + 4, school, 'Interpreter', 'none', 'FontSize', obj.pt(9), 'Color', [0 0 0], ...
                 'HorizontalAlignment', 'right', 'VerticalAlignment', 'middle');
             y = y + 9.5;
             line(ax, [m.left right], [y y], 'Color', obj.Config.accent, 'LineWidth', 1.0);
@@ -333,13 +415,13 @@ classdef Document < handle
                 x = m.left;
                 for i = 1:size(fields, 1)
                     w = fields{i, 3} * obj.contentWidth();
-                    label = text(ax, x, y, [fields{i, 1} ':'], 'Interpreter', 'none', 'FontSize', 9, ...
+                    label = text(ax, x, y, [fields{i, 1} ':'], 'Interpreter', 'none', 'FontSize', obj.pt(9), ...
                         'Color', [0 0 0], 'VerticalAlignment', 'top');
                     lx = x + label.Extent(3) + 1.5;
                     if isempty(fields{i, 2})
                         line(ax, [lx, x + w - 4], [y + 4 y + 4], 'Color', [0 0 0], 'LineWidth', 0.3);
                     else
-                        text(ax, lx, y, fields{i, 2}, 'Interpreter', 'none', 'FontSize', 9, ...
+                        text(ax, lx, y, fields{i, 2}, 'Interpreter', 'none', 'FontSize', obj.pt(9), ...
                             'Color', [0 0 0], 'VerticalAlignment', 'top');
                     end
                     x = x + w;

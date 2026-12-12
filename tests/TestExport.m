@@ -33,6 +33,47 @@ classdef TestExport < matlab.unittest.TestCase
             result = dw.sim.simulate(circuit, struct(), 200);
             file = dw.export.protocol(circuit, fullfile(folder, 'long.pdf'), 'Result', result);
             testCase.verifyTrue(isfile(file));
+            testCase.verifyEqual(TestExport.pageSizes(file), [595 842], 'one A4 page even for 200 steps');
+        end
+
+        function everySheetOnePage(testCase)
+            % every worksheet, solution and protocol is exactly one A4 page (portrait)
+            folder = testCase.applyFixture(matlab.unittest.fixtures.TemporaryFolderFixture).Folder;
+            files = dir(fullfile(dw.root(), 'shared', 'exercises', '*.json'));
+            for i = 1:numel(files)
+                ex = dw.exercise.load(fullfile(files(i).folder, files(i).name));
+                for solution = [false true]
+                    f = dw.export.worksheet(ex, fullfile(folder, sprintf('%s_%d.pdf', ex.id, solution)), ...
+                        'Solution', solution, 'Language', 'fr');
+                    testCase.verifyEqual(TestExport.pageSizes(f), [595 842], sprintf('%s solution=%d', ex.id, solution));
+                end
+            end
+            examples = dir(fullfile(dw.root(), 'shared', 'examples', '*.json'));
+            for i = 1:numel(examples)
+                c = dw.io.loadCircuit(fullfile(examples(i).folder, examples(i).name));
+                f = dw.export.protocol(c, fullfile(folder, ['p_' examples(i).name '.pdf']));
+                testCase.verifyEqual(TestExport.pageSizes(f), [595 842], examples(i).name);
+            end
+            testCase.verifyEmpty(findall(groot, 'Type', 'figure'), 'no figures left behind');
+        end
+    end
+
+    methods (Static)
+        function sz = pageSizes(file)
+            %PAGESIZES One row [width height] in points (rounded) per page of a PDF.
+            fid = fopen(file, 'r');
+            raw = char(fread(fid, Inf, 'uint8=>uint8')');
+            fclose(fid);
+            boxes = regexp(raw, '/MediaBox\s*\[\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*\]', 'tokens');
+            nPages = numel(regexp(raw, '/Type\s*/Page(?![s\w])', 'match'));
+            sz = zeros(0, 2);
+            for i = 1:min(numel(boxes), max(nPages, 1))
+                b = str2double(boxes{i});
+                sz(end + 1, :) = round([b(3) - b(1), b(4) - b(2)]); %#ok<AGROW>
+            end
+            if nPages ~= size(sz, 1)
+                sz = zeros(nPages, 2);      % compressed or unexpected structure: report the page count
+            end
         end
 
         function noToolboxNeeded(testCase)

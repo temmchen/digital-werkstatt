@@ -11,14 +11,18 @@ tr = dw.i18n.Translator(opt.Language);
 if isempty(opt.Result)
     opt.Result = dw.sim.simulate(circuit);
 end
-orientation = 'portrait';
-if opt.Result.steps > 70
-    orientation = 'landscape';
+% always one A4 page (portrait); a long protocol is shrunk as a whole
+file = dw.export.onePage(@(scale) build(circuit, opt, tr, scale), file);
 end
-doc = dw.export.Document(tr, orientation);
+
+function doc = build(circuit, opt, tr, scale)
+doc = dw.export.Document(tr, 'portrait', scale);
 doc.Meta = mergeMeta(doc.Meta, opt.Meta);
 doc.Kind = tr.t('pdf.protocol');
 doc.Title = tr.pick(circuit.title);
+if isfield(opt.Meta, 'title') && ~isempty(opt.Meta.title)
+    doc.Title = opt.Meta.title;
+end
 doc.newPage();
 
 doc.heading(tr.t('pdf.circuit'));
@@ -26,11 +30,22 @@ doc.addSchematic(circuit);
 doc.heading(tr.t('pdf.blockList'));
 doc.addTable({tr.t('pdf.colId'), tr.t('pdf.colName'), tr.t('pdf.colParams')}, ...
     dw.export.blockRows(circuit, tr), [1 3 8]);
+tt = dw.exercise.truthTable(circuit);
+if tt.valid
+    doc.heading(tr.t('pdf.equation'));
+    for i = 1:numel(tt.outputs)
+        expr = dw.sim.expression(circuit, tt.outputs{i});
+        if ~isempty(expr)
+            doc.paragraph([tt.outputNames{i} ' = ' expr], 'FontWeight', 'bold');
+        end
+    end
+    doc.heading(tr.t('pdf.truthTable'));
+    doc.addTruthTable(tt, tt.out, opt.LevelNames);
+end
 doc.heading(tr.t('diagram.title'));
 doc.addDiagram(opt.Result, 'LabelMode', opt.LabelMode, 'LevelNames', opt.LevelNames);
 doc.heading(tr.t('pdf.observations'));
 doc.addLines(5);
-file = doc.finish(file);
 end
 
 function meta = mergeMeta(meta, extra)
