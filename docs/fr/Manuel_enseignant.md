@@ -548,6 +548,6 @@ Les tests vérifient entre autres les cas de référence R1 à R6 (MATLAB et la 
 
 ### Licence
 
-- Le code du programme est sous licence MIT (fichier `LICENSE`).
-- Les exercices, les circuits d’exemple, les fichiers de langue et les guides de `shared/` et `docs/` sont sous la licence Creative Commons Attribution – Partage dans les mêmes conditions 4.0 International (CC BY-SA 4.0), voir `LICENSE-CONTENT.md`.
+- Tous droits réservés (fichier `LICENSE`) : le programme, les exercices, les exemples, les fichiers de langue et les guides ne peuvent être utilisés qu’avec un accès (licence) accordé par Tom Bleyer. Le code source est consultable, mais sans autorisation écrite il ne peut être ni utilisé, ni reproduit, ni modifié, ni transmis. Les versions jusqu’à 0.3.1 restent sous leur licence d’alors (MIT ou CC BY-SA 4.0).
+- Sur les pages hébergées (GitHub Pages), une page d’accès demande l’accès : invitation par code QR (`?einladung=…`), identifiant et mot de passe (`?zugang=…` préremplit l’identifiant) ou clé d’accès de l’enseignant. En local et dans la version sur clé USB, aucune connexion n’est nécessaire. Détails : `docs/ZUGANG.md` (en allemand).
 - La Digital-Werkstatt n’est pas un produit de Siemens et n’a aucun lien avec Siemens.

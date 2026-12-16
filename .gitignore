@@ -6,3 +6,4 @@ node_modules/
 DigitalWerkstatt-Export/
 examples/**/*.pdf
 dist/
+stick/Digital-Werkstatt.html

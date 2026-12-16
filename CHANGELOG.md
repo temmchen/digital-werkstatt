@@ -1,5 +1,12 @@
 # Änderungen / Modifications
 
+## 0.4.0 – 16.12.2026
+
+- **Zugang** / **accès** (Web): Die gehosteten Seiten (volle Fassung und Schülerfassung) fragen vor dem Start nach einem von Tom Bleyer erteilten Zugang – dasselbe Zugangs-Tor wie in der Werkbank Elektrotechnik, Software `digital`, eigene Ablage im Browser. Einladung per QR-Code (`?einladung=`), Anmeldename und Passwort (`?zugang=`), Passkey der Lehrkraft, Zugang beantragen. Lokal, mit `file://` und in der Stick-Fassung ist alles frei. Schalter `"aktiv"` in `config/zugang.json` (ausgeliefert mit `false`), Beschreibung in `docs/ZUGANG.md`. Les pages hébergées demandent un accès accordé par Tom Bleyer.
+- **Lizenz** / **licence**: Alle Rechte vorbehalten – Nutzung nur mit Zugang (`LICENSE`, DE/FR). Stände bis 0.3.1 bleiben unter MIT bzw. CC BY-SA 4.0; `LICENSE-CONTENT.md` entfällt. Tous droits réservés – utilisation uniquement avec un accès.
+- **Stick-Fassung** / **version sur clé USB**: `node web/tools/stick.mjs` baut `stick/Digital-Werkstatt.html` – eine Datei für den Doppelklick am Schul-PC, ohne Internet, Server, Installation und Anmeldung (alle Programmteile, Übungen, Beispiele und Sprachen eingebettet), dazu `stick/LIESMICH.txt`; `--ziel <Ordner>` kopiert nach `<Ordner>/Digital-Werkstatt/`. Browser-Prüfung `web/test/stick.check.mjs` (Chromium, Firefox, WebKit).
+- Web: Dateien werden über `web/js/load.js` geladen (auf dem Stick aus der Seite selbst). Die Weiterleitung von GitHub Pages behält `?…` und `#…` (Einladungslinks auf die Startadresse).
+
 ## 0.3.1 – 12.12.2026
 
 - **Querstrich auch im Eingabefeld** / **barre aussi dans le champ de saisie** (MATLAB und Web): Das Zeichen ¬ ist für Lernende nicht mehr zu sehen. Der Knopf mit dem Querstrich setzt NICHT über den Buchstaben vor der Schreibmarke oder über den markierten Teil; getipptes `!B`, `¬B`, `B'` oder `!(A ∨ B)` wird sofort zu B̅ bzw. A̅∨̅B̅. MATLAB-Eingabefelder mit Menlo (Mac) bzw. Consolas (Windows), damit der Strich über dem Buchstaben steht. Intern bleibt `¬`.

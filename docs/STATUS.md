@@ -1,6 +1,6 @@
 # Status
 
-Stand: 12.12.2026 · Phasen 1–10 erledigt. Haltepunkt 2 freigegeben: Repository **öffentlich** https://github.com/temmchen/digital-werkstatt, Web-Version auf GitHub Pages https://temmchen.github.io/digital-werkstatt/web/
+Stand: 16.12.2026 · Phasen 1–10 erledigt, Version 0.4.0 (Zugang, Lizenz, Stick-Fassung). Haltepunkt 2 freigegeben: Repository **öffentlich** https://github.com/temmchen/digital-werkstatt, Web-Version auf GitHub Pages https://temmchen.github.io/digital-werkstatt/web/
 
 ## Erledigt
 
@@ -16,6 +16,7 @@ Stand: 12.12.2026 · Phasen 1–10 erledigt. Haltepunkt 2 freigegeben: Repositor
 - Doku DE/FR in `docs/de` und `docs/fr` (Schülerheft, Lehrerhandbuch, Simulationsmodell, Dateiformat), Französisch gegengelesen; Checkliste `docs/TEST_MATLAB_ONLINE.md`.
 - GitHub: Repository öffentlich, Pages eingerichtet; Ablauf „Tests“ grün für Web, MATLAB R2023b und MATLAB aktuell.
 - **Version 0.2.0 – Schaltfunktion** (MATLAB `+dw/+logic`, `dw.ui.LogicView`; Web `web/js/core/logic.js`, `web/js/ui/logic.js`): Gleichung oder Wahrheitstabelle → Schaltung, DNF (disjunktive Normalform), vereinfachte Gleichung (Quine-McCluskey mit exakter Überdeckung), Zeitablaufdiagramm; Animation durch die Tabelle (binär/Gray-Code, ⚡ bei Ausgangsänderung). MATLAB und Web erzeugen dieselben Schaltungen (Referenz `shared/logic/reference.json`, Test `TestLogic`, Web `logic.test.mjs`). Fehler `h.Value` an einem Button (LiveSim) behoben.
+- **Version 0.4.0 – Zugang, Lizenz, Stick-Fassung:** Zugangs-Tor `web/js/zugang/` (aus der Smarthome-Werkstatt bzw. Werkbank übernommen, Software `digital`, Ablage `digital-werkstatt.zugang.*`), eingebunden in `web/js/app.js` › `checkAccess()` vor dem Start; Schalter `"aktiv"` in `config/zugang.json` (noch `false`, bis der Dienst 1.4.0 `digital` kennt), Beschreibung `docs/ZUGANG.md`, Tests `web/test/zugang.test.mjs`. Lizenz „Alle Rechte vorbehalten – Nutzung nur mit Zugang“ (`LICENSE` DE/FR, README, Handbücher, Schülerfassung). Stick-Fassung `web/tools/stick.mjs` → `stick/Digital-Werkstatt.html` (eine Datei, file://, 29 Module, Daten aus `shared/catalog.json` eingebettet) + `stick/LIESMICH.txt`; Browser-Prüfung `web/test/stick.check.mjs` in Chromium, Firefox und WebKit grün (Stick und Tor auf nachgebildeter Pages-Seite).
 - **Version 0.3.1 – Querstrich auch in der Eingabe:** `toBars`/`barAt` in `web/js/core/notation.js` + `web/js/ui/barinput.js`, MATLAB `dw.logic.toBars` (Modus `'last'` für den Knopf), `dw.ui.barFont`. Bausteinnummer im Web-Schaltplan über dem Rahmen.
 - **Version 0.3.0 – Querstrich und Typ G:** NICHT wird nur in der Anzeige als Querstrich gezeigt (intern bleibt `¬`): Web `web/js/core/notation.js` (Seiten-Beobachter in `app.js`), MATLAB `dw.logic.notTree/toHtml/toLatex/toUnicode/barSpans/fromBars`, `dw.ui.richText` (uihtml), PDF-Striche in `dw.export.Document`. Übungstyp G (`task.find`): `checkEquation`, `findSolutionText`, `findTable` in `web/js/core/exercise.js` und `+dw/+exercise`; Übungen 1.8, 2.9, 2.10.
 - **Schülerfassung ohne MATLAB:** https://github.com/temmchen/digital-werkstatt-schueler, Seite https://temmchen.github.io/digital-werkstatt-schueler/ – erzeugt mit `node web/tools/schuelerfassung.mjs`.
@@ -33,6 +34,7 @@ Stand: 12.12.2026 · Phasen 1–10 erledigt. Haltepunkt 2 freigegeben: Repositor
 
 ## Offen
 
+- Zugangs-Tor einschalten: nach dem Deploy des Dienstes 1.4.0 (Software `digital`) in `config/zugang.json` `"aktiv": true` setzen, Schülerfassung neu erzeugen, beide Repositorys pushen, Pages-Ablauf der vollen Fassung von Hand starten.
 - Test in MATLAB Online nach `docs/TEST_MATLAB_ONLINE.md` (durch eine Lehrkraft).
 
 ## Befehle
@@ -40,3 +42,5 @@ Stand: 12.12.2026 · Phasen 1–10 erledigt. Haltepunkt 2 freigegeben: Repositor
     matlab -batch "r = runtests('tests'); disp(table(r))"
     cd web && npm test
     python3 web/tools/serve.py      # dann http://127.0.0.1:8742/web/
+    node web/tools/stick.mjs        # Stick-Fassung stick/Digital-Werkstatt.html (--ziel <Ordner>)
+    node web/test/stick.check.mjs   # Browser-Prüfung (Playwright)

@@ -44,7 +44,9 @@ Die Dateien gehören zur jeweils neuesten [Version](https://github.com/temmchen/
 
     python3 web/tools/serve.py
 
-dann <http://127.0.0.1:8742/web/> öffnen. „Offline“ heißt: Die Seite braucht kein Internet und lädt nichts von fremden Servern; sie braucht aber einen Webserver (lokal genügt der Befehl oben mit Python), denn direkt als Datei (`file://`) geöffnet blockiert der Browser das Nachladen. Ohne eigene Installation geht es über GitHub Pages: <https://temmchen.github.io/digital-werkstatt/web/>. Französisch: `?lang=fr`; Direktlinks: `#exercise=3.2`, `#worksheet=3.2`, `#solution=3.2`.
+dann <http://127.0.0.1:8742/web/> öffnen.
+
+**Stick-Fassung** für Schul-PCs (Doppelklick, ohne Internet, ohne Server, ohne Anmeldung): `node web/tools/stick.mjs` schreibt `stick/Digital-Werkstatt.html` (eine Datei mit allen Programmteilen und Übungen) und `stick/LIESMICH.txt`; mit `--ziel <Ordner>` zusätzlich nach `<Ordner>/Digital-Werkstatt/`. Prüfung in Chromium und Firefox: `node web/test/stick.check.mjs` (braucht Playwright). „Offline“ heißt: Die Seite braucht kein Internet und lädt nichts von fremden Servern; sie braucht aber einen Webserver (lokal genügt der Befehl oben mit Python), denn direkt als Datei (`file://`) geöffnet blockiert der Browser das Nachladen. Ohne eigene Installation geht es über GitHub Pages (mit Zugang, siehe [Lizenz](#lizenz)): <https://temmchen.github.io/digital-werkstatt/web/>. Französisch: `?lang=fr`; Direktlinks: `#exercise=3.2`, `#worksheet=3.2`, `#solution=3.2`.
 
 ## Skripte
 
@@ -72,4 +74,8 @@ Beispiele je Stufe in `examples/de` und `examples/fr`; `dw.table(c)` gibt die Wa
 
 Die Digital-Werkstatt ist kein Produkt von Siemens und steht in keiner Verbindung zu Siemens. Es werden keine Schülerdaten gespeichert; ein Name auf dem Ergebnisblatt erscheint nur im Ausdruck.
 
-Lizenz: Programm unter MIT ([LICENSE](LICENSE)), Übungen und Texte unter CC BY-SA 4.0 (Creative Commons Namensnennung – Weitergabe unter gleichen Bedingungen) ([LICENSE-CONTENT.md](LICENSE-CONTENT.md)).
+## Lizenz
+
+Alle Rechte vorbehalten ([LICENSE](LICENSE)). Die Digital-Werkstatt darf nur mit einem von Tom Bleyer erteilten **Zugang** (Lizenz) genutzt werden: Schülerinnen, Schüler und Lehrkräfte mit Zugang nutzen die gehostete Seite bzw. die ihnen ausgegebene Fassung (Stick-Fassung, MATLAB-App) im Unterricht. Der Quelltext ist einsehbar; Nutzung, Vervielfältigung, Veränderung und Weitergabe nur mit schriftlicher Erlaubnis. Stände bis Version 0.3.1 bleiben unter ihrer damaligen Lizenz (MIT bzw. CC BY-SA 4.0).
+
+Auf GitHub Pages fragt die Seite nach dem Zugang: Einladung per QR-Code (`?einladung=…`), Anmeldename und Passwort (`?zugang=<name>` füllt den Namen vor) oder Passkey der Lehrkraft. Lokal (`serve.py`) und in der Stick-Fassung ist keine Anmeldung nötig. Einzelheiten und Schalter: [docs/ZUGANG.md](docs/ZUGANG.md).

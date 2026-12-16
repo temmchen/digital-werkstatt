@@ -27,4 +27,4 @@ unzip('https://github.com/temmchen/digital-werkstatt/releases/latest/download/Di
 
 Die Digital-Werkstatt ist kein Produkt von Siemens und steht in keiner Verbindung zu Siemens. · L’atelier numérique n’est pas un produit Siemens et n’a aucun lien avec Siemens.
 
-Lizenz / Licence : Programm MIT ([LICENSE](LICENSE)), Inhalte CC BY-SA 4.0 ([LICENSE-CONTENT.md](LICENSE-CONTENT.md)).
+Lizenz: Alle Rechte vorbehalten – Nutzung nur mit einem von Tom Bleyer erteilten Zugang ([LICENSE](LICENSE)). Die Web-Seite fragt nach dem Zugang (Einladung, Anmeldename und Passwort). · Licence : tous droits réservés – utilisation uniquement avec un accès accordé par Tom Bleyer ([LICENSE](LICENSE)). La page web demande l’accès (invitation, identifiant et mot de passe).

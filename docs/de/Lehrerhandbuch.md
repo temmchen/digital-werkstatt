@@ -548,6 +548,6 @@ Die Tests prüfen unter anderem die Referenzfälle R1 bis R6 (MATLAB und Web mü
 
 ### Lizenz
 
-- Der Programmcode steht unter der MIT-Lizenz (Datei `LICENSE`).
-- Übungen, Beispielschaltungen, Sprachdateien und Anleitungen in `shared/` und `docs/` stehen unter der Lizenz Creative Commons Namensnennung – Weitergabe unter gleichen Bedingungen 4.0 International (CC BY-SA 4.0), siehe `LICENSE-CONTENT.md`.
+- Alle Rechte vorbehalten (Datei `LICENSE`): Programm, Übungen, Beispiele, Sprachdateien und Anleitungen dürfen nur mit einem von Tom Bleyer erteilten Zugang (Lizenz) genutzt werden. Der Quelltext ist einsehbar, darf aber ohne schriftliche Erlaubnis weder genutzt noch vervielfältigt, verändert oder weitergegeben werden. Stände bis Version 0.3.1 bleiben unter ihrer damaligen Lizenz (MIT bzw. CC BY-SA 4.0).
+- Auf den gehosteten Seiten (GitHub Pages) fragt ein Zugangs-Tor nach dem Zugang: Einladung per QR-Code (`?einladung=…`), Anmeldename und Passwort (`?zugang=…` füllt den Namen vor) oder Passkey der Lehrkraft. Lokal und in der Stick-Fassung ist keine Anmeldung nötig. Einzelheiten: `docs/ZUGANG.md`.
 - Die Digital-Werkstatt ist kein Produkt von Siemens und steht in keiner Verbindung zu Siemens.

@@ -44,7 +44,9 @@ Les fichiers correspondent à la [version](https://github.com/temmchen/digital-w
 
     python3 web/tools/serve.py
 
-puis ouvrir <http://127.0.0.1:8742/web/?lang=fr>. « Hors ligne » signifie : la page n’a pas besoin d’internet et ne charge rien depuis des serveurs tiers ; il lui faut toutefois un serveur web (en local, la commande ci-dessus avec Python suffit), car ouverte directement comme fichier (`file://`), le navigateur bloque le chargement. Sans installation, via GitHub Pages : <https://temmchen.github.io/digital-werkstatt/web/?lang=fr>. Liens directs : `#exercise=3.2`, `#worksheet=3.2`, `#solution=3.2`.
+puis ouvrir <http://127.0.0.1:8742/web/?lang=fr>.
+
+**Version sur clé USB** pour les PC de l’école (double-clic, sans internet, sans serveur, sans connexion) : `node web/tools/stick.mjs` écrit `stick/Digital-Werkstatt.html` (un seul fichier avec tous les modules et exercices) et `stick/LIESMICH.txt` ; avec `--ziel <dossier>`, également dans `<dossier>/Digital-Werkstatt/`. Contrôle dans Chromium et Firefox : `node web/test/stick.check.mjs` (nécessite Playwright). « Hors ligne » signifie : la page n’a pas besoin d’internet et ne charge rien depuis des serveurs tiers ; il lui faut toutefois un serveur web (en local, la commande ci-dessus avec Python suffit), car ouverte directement comme fichier (`file://`), le navigateur bloque le chargement. Sans installation, via GitHub Pages (avec un accès, voir [Licence](#licence)) : <https://temmchen.github.io/digital-werkstatt/web/?lang=fr>. Liens directs : `#exercise=3.2`, `#worksheet=3.2`, `#solution=3.2`.
 
 ## Scripts
 
@@ -71,4 +73,8 @@ Exemples par niveau dans `examples/fr` ; `dw.table(c)` affiche la table de véri
 
 L’atelier numérique n’est pas un produit Siemens et n’a aucun lien avec Siemens. Aucune donnée d’élève n’est enregistrée ; un nom sur la feuille de résultat n’apparaît qu’à l’impression.
 
-Licence : programme sous MIT ([LICENSE](LICENSE)), exercices et textes sous CC BY-SA 4.0 (Creative Commons Attribution – Partage dans les mêmes conditions) ([LICENSE-CONTENT.md](LICENSE-CONTENT.md)).
+## Licence
+
+Tous droits réservés ([LICENSE](LICENSE)). La Digital-Werkstatt ne peut être utilisée qu’avec un **accès** (licence) accordé par Tom Bleyer : les élèves et les enseignants disposant d’un accès utilisent la page hébergée ou la version qui leur a été remise (version sur clé USB, application MATLAB) en cours. Le code source est consultable ; utilisation, reproduction, modification et transmission uniquement avec une autorisation écrite. Les versions jusqu’à 0.3.1 restent sous leur licence d’alors (MIT ou CC BY-SA 4.0).
+
+Sur GitHub Pages, la page demande l’accès : invitation par code QR (`?einladung=…`), identifiant et mot de passe (`?zugang=<identifiant>` préremplit l’identifiant) ou clé d’accès de l’enseignant. En local (`serve.py`) et dans la version sur clé USB, aucune connexion n’est nécessaire. Détails et interrupteur : [docs/ZUGANG.md](docs/ZUGANG.md) (en allemand).

@@ -17,7 +17,7 @@ mkdir(stage);
 cleanup = onCleanup(@() rmdir(fileparts(stage), 's'));
 items = {'DigitalWerkstatt.m', '+dw', 'shared', 'config', 'examples', ...
     fullfile('docs', 'de'), fullfile('docs', 'fr'), fullfile('docs', 'img'), ...
-    'README.md', 'README.de.md', 'README.fr.md', 'CHANGELOG.md', 'LICENSE', 'LICENSE-CONTENT.md'};
+    'README.md', 'README.de.md', 'README.fr.md', 'CHANGELOG.md', 'LICENSE'};
 for i = 1:numel(items)
     src = fullfile(root, items{i});
     dst = fullfile(stage, items{i});

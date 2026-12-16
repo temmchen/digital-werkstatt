@@ -1,0 +1,44 @@
+﻿DIGITAL-WERKSTATT – Stick-Fassung
+=================================
+
+DEUTSCH
+
+Starten
+  Doppelklick auf „Digital-Werkstatt.html“. Die Digital-Werkstatt
+  öffnet sich im Browser (Chrome, Edge oder Firefox). Kein Internet,
+  keine Anmeldung, keine Installation nötig.
+
+Speichern
+  Einstellungen und die automatische Sicherung der Schaltungs-Werkstatt
+  bleiben im Browser DIESES Rechners. Schul-PCs löschen sie oft beim
+  Abmelden: Schaltungen mit „Speichern“ als Datei sichern. Druckblätter
+  und PDF über den Druckdialog des Browsers.
+
+Datenschutz
+  Nichts geht ins Internet. Alles bleibt auf diesem Rechner.
+
+Lizenz
+  Alle Rechte vorbehalten. Nutzung nur mit einem von Tom Bleyer
+  erteilten Zugang; nicht weitergeben.
+
+
+FRANÇAIS
+
+Démarrer
+  Double-cliquer sur « Digital-Werkstatt.html ». L’atelier s’ouvre dans
+  le navigateur (Chrome, Edge ou Firefox). Ni Internet, ni connexion,
+  ni installation.
+
+Enregistrer
+  Les réglages et la sauvegarde automatique de l’atelier de circuits
+  restent dans le navigateur de CET ordinateur. Les PC de l’école les
+  effacent souvent à la déconnexion : enregistrer les circuits comme
+  fichier avec « Enregistrer ». Fiches et PDF par la boîte de dialogue
+  d’impression du navigateur.
+
+Protection des données
+  Rien n’est envoyé sur Internet. Tout reste sur cet ordinateur.
+
+Licence
+  Tous droits réservés. Utilisation uniquement avec un accès accordé
+  par Tom Bleyer ; ne pas transmettre.

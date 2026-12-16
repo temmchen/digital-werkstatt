@@ -4,9 +4,10 @@
 //   node web/tools/schuelerfassung.mjs [target folder]     (default: ../digital-werkstatt-schueler)
 //
 // The target is emptied except for .git and then filled from this repository:
-// web (without the MATLAB comparison test), shared, config, the student guides in
-// German and French (browser parts only), screenshots, licences, README and the
-// two GitHub workflows (tests, Pages). Nothing is edited by hand in the target.
+// web (without the MATLAB comparison test and the stick tool), shared, config (with the
+// access gate switch config/zugang.json), the student guides in German and French
+// (browser parts only), screenshots, LICENSE, README and the two GitHub workflows
+// (tests, Pages). Nothing is edited by hand in the target.
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -21,7 +22,7 @@ const FULL = 'https://github.com/temmchen/digital-werkstatt';
 const GUIDES = {
   'docs/de/Schuelerheft.md': [
     ['Es gibt zwei Wege. Beide zeigen dieselben fünf Bereiche.\n\n- **Im Browser (Web-Version):** Deine Lehrkraft nennt dir eine Adresse. Du öffnest sie in einem aktuellen Browser. Du musst nichts installieren.\n- **In MATLAB:** Du gibst im Befehlsfenster `DigitalWerkstatt` ein und drückst die Eingabetaste. Es öffnet sich ein Fenster. In MATLAB Online (MATLAB im Browser) ist es derselbe Befehl.',
-      `Öffne in einem aktuellen Browser (Safari, Chrome, Edge oder Firefox) die Adresse\n\n**<${PAGES}>**\n\nDu musst nichts installieren und brauchst kein Konto. Das Programm speichert nichts über dich; Einstellungen wie die Sprache bleiben nur in deinem Browser.`],
+      `Öffne in einem aktuellen Browser (Safari, Chrome, Edge oder Firefox) die Adresse\n\n**<${PAGES}>**\n\nDu musst nichts installieren. Beim ersten Öffnen meldest du dich mit dem Zugang an, den dir deine Lehrkraft gibt (Einladung per QR-Code oder Anmeldename und Passwort). Das Programm speichert nichts über dich; Einstellungen wie die Sprache bleiben nur in deinem Browser.`],
     ['| `Diagramm (PDF)` (MATLAB) oder `Diagramm (SVG)` (Browser) |', '| `Diagramm (SVG)` |'],
     ['**In MATLAB** landen die Dateien im Ordner, der bei `Ordner` steht. Das ist zu Beginn der Unterordner `DigitalWerkstatt-Export` im aktuellen MATLAB-Ordner. In **MATLAB Online** findest du die Dateien links im Dateibereich. Mit Rechtsklick und `Herunterladen` holst du sie auf dein Gerät.\n\n**Im Browser** werden', 'Der Browser lädt'],
     ['CSV-, TikZ-, JSON-, SVG- und PNG-Dateien heruntergeladen. Die PDF-Dateien', 'CSV-, TikZ-, JSON-, SVG- und PNG-Dateien herunter (meist in den Ordner „Downloads“). Die PDF-Dateien'],
@@ -30,7 +31,7 @@ const GUIDES = {
   'docs/fr/Cahier_eleve.md': [
     ['Il y a deux possibilités. Les deux montrent les mêmes cinq zones.\n\n', ''],
     ['- **Dans le navigateur (version web) :** Ton enseignant te donne une adresse. Tu l’ouvres dans un navigateur récent. Tu n’as rien à installer.\n- **Dans MATLAB :** Tu tapes `DigitalWerkstatt` dans la fenêtre de commande et tu appuies sur la touche Entrée. Une fenêtre s’ouvre. Dans MATLAB Online (MATLAB dans le navigateur), la commande est la même.',
-      `Ouvre dans un navigateur récent (Safari, Chrome, Edge ou Firefox) l’adresse\n\n**<${PAGES}?lang=fr>**\n\nTu n’as rien à installer et tu n’as pas besoin de compte. Le programme n’enregistre rien sur toi ; les réglages comme la langue restent seulement dans ton navigateur.`],
+      `Ouvre dans un navigateur récent (Safari, Chrome, Edge ou Firefox) l’adresse\n\n**<${PAGES}?lang=fr>**\n\nTu n’as rien à installer. À la première ouverture, tu te connectes avec l’accès que te donne ton enseignant (invitation par code QR ou identifiant et mot de passe). Le programme n’enregistre rien sur toi ; les réglages comme la langue restent seulement dans ton navigateur.`],
     ['| `Chronogramme (PDF)` (MATLAB) ou `Chronogramme (SVG)` (navigateur) |', '| `Chronogramme (SVG)` |'],
     [/\*\*Dans MATLAB\*\*, les fichiers[^\n]*\n\n/, ''],
     ['**Dans le navigateur**, les fichiers CSV, TikZ, JSON, SVG et PNG sont téléchargés.', 'Le navigateur télécharge les fichiers CSV, TikZ, JSON, SVG et PNG (le plus souvent dans le dossier « Téléchargements »).'],
@@ -67,8 +68,8 @@ const README = `# Digital-Werkstatt – Schülerfassung · version élève
 |---|---|
 | **<${PAGES}>** | **<${PAGES}?lang=fr>** |
 
-Nichts installieren, kein Konto, keine Cookies, keine Werbung. Die Seite lädt nichts von fremden Servern.
-Rien à installer, pas de compte, pas de cookies, pas de publicité. La page ne charge rien depuis des serveurs tiers.
+Nur mit Zugang: Deine Lehrkraft gibt dir eine Einladung (QR-Code) oder Anmeldename und Passwort. Nichts installieren, keine Cookies, keine Werbung.
+Uniquement avec un accès : ton enseignant te donne une invitation (code QR) ou un identifiant et un mot de passe. Rien à installer, pas de cookies, pas de publicité.
 
 ![Die Schaltungs-Werkstatt](docs/img/werkstatt.png)
 
@@ -89,13 +90,8 @@ Rien à installer, pas de compte, pas de cookies, pas de publicité. La page ne 
 
 ## Ohne Internet · Sans internet
 
-Deutsch: Grüner Knopf **Code › Download ZIP**, entpacken, im entpackten Ordner ein Terminal öffnen und
-\`python3 web/tools/serve.py\` eingeben, dann <http://127.0.0.1:8742/web/> öffnen. Ein Doppelklick auf
-\`web/index.html\` genügt nicht: Der Browser blockiert dann das Nachladen der Programmteile.
-
-Français : bouton vert **Code › Download ZIP**, décompresser, ouvrir un terminal dans le dossier et taper
-\`python3 web/tools/serve.py\`, puis ouvrir <http://127.0.0.1:8742/web/?lang=fr>. Un double-clic sur
-\`web/index.html\` ne suffit pas : le navigateur bloque alors le chargement des modules.
+Für Schul-PCs ohne Internet gibt deine Lehrkraft eine Stick-Fassung aus (eine Datei, Doppelklick).
+Pour les PC de l’école sans internet, ton enseignant distribue une version sur clé USB (un fichier, double-clic).
 
 ## Hinweise · Remarques
 
@@ -103,8 +99,8 @@ Français : bouton vert **Code › Download ZIP**, décompresser, ouvrir un term
   Cette version ne contient que la version navigateur. La version complète avec l’application MATLAB et le manuel de l’enseignant : <${FULL}>.
 - Die Digital-Werkstatt ist kein Produkt von Siemens und steht in keiner Verbindung zu Siemens. Es werden keine Schülerdaten gespeichert; ein Name auf dem Ergebnisblatt erscheint nur im Ausdruck.
   L’atelier numérique n’est pas un produit Siemens et n’a aucun lien avec Siemens. Aucune donnée d’élève n’est enregistrée ; un nom sur la feuille de résultat n’apparaît qu’à l’impression.
-- Programmcode: MIT-Lizenz (\`LICENSE\`). Übungen und Anleitungen: CC BY-SA 4.0 (\`LICENSE-CONTENT.md\`).
-  Code : licence MIT. Exercices et guides : CC BY-SA 4.0.
+- Lizenz: Alle Rechte vorbehalten – Nutzung nur mit einem von Tom Bleyer erteilten Zugang (\`LICENSE\`). Der Quelltext ist einsehbar, darf aber ohne schriftliche Erlaubnis nicht genutzt, vervielfältigt, verändert oder weitergegeben werden. Stände bis Version 0.3.1 bleiben unter ihrer damaligen Lizenz (MIT bzw. CC BY-SA 4.0).
+  Licence : tous droits réservés – utilisation uniquement avec un accès accordé par Tom Bleyer (\`LICENSE\`). Le code source est consultable, mais ne peut être ni utilisé, ni reproduit, ni modifié, ni transmis sans autorisation écrite. Les versions jusqu’à 0.3.1 restent sous leur licence d’alors (MIT ou CC BY-SA 4.0).
 
 Diese Fassung wird aus <${FULL}> erzeugt; Änderungen bitte dort.
 Cette version est produite à partir de <${FULL}> ; merci d’y proposer les modifications.
@@ -181,10 +177,11 @@ export function build(target) {
   rmSync(join(target, 'web', 'test', 'route.test.mjs'));            // compares with MATLAB output
   rmSync(join(target, 'web', 'tools', 'schuelerfassung.mjs'));       // this builder
   rmSync(join(target, 'web', 'test', 'schueler.test.mjs'));          // and its test
+  rmSync(join(target, 'web', 'tools', 'stick.mjs'));                 // stick edition: full version only
+  rmSync(join(target, 'web', 'test', 'stick.check.mjs'));
   copy('shared');
   copy('config');
   copy('LICENSE');
-  copy('LICENSE-CONTENT.md');
   for (const img of readdirSync(join(root, 'docs', 'img'))) copy(join('docs', 'img', img));
   for (const file of Object.keys(GUIDES)) {
     mkdirSync(dirname(join(target, file)), { recursive: true });

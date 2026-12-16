@@ -112,6 +112,6 @@ Nachtrag 12.12.2026: Jedes Druckblatt (Arbeitsblatt, Lösung, Protokoll, Ergebni
 4. **Stimulus = Signalpegel:** Bei einem Öffner steht im Diagramm in Ruhe 1, der Tastendruck ist ein 0-Impuls. Einverstanden?
 5. **RS-Symbol:** Der Vorrang ist nach IEC mit „1“ am dominanten Eingang gekennzeichnet (R1 bzw. S1). Gewünscht, oder lieber ausgeschrieben?
 6. **Lösungsblatt:** enthält Schaltplan, Lösung und Erläuterung, aber nicht den Aufgabentext. Gewünscht?
-7. **Lizenz:** Code MIT, Übungen und Texte CC BY-SA 4.0 – bitte bestätigen.
+7. **Lizenz:** Code MIT, Übungen und Texte CC BY-SA 4.0 – bitte bestätigen. *Geändert am 16.12.2026 (Version 0.4.0): Alle Rechte vorbehalten, Nutzung nur mit einem erteilten Zugang (`LICENSE`, `docs/ZUGANG.md`).*
 8. **Glossar** aus Abschnitt 11 – bitte bestätigen. Zusätzlich verwendet: Protokoll – compte rendu; Schaltplan – logigramme; Praxisbezug – lien avec la pratique; Bausteinliste – liste des blocs.
 9. **Schule und Logo** für `config/dw-config.json` (bisher leer).
