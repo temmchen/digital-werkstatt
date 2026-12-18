@@ -427,6 +427,8 @@ function baueHtml() {
   html = html.replace(/^([ \t]*)<link rel="stylesheet" href="([^"]+)"( media="[^"]+")?>\n/gm, (_, einzug, p, media = '') =>
     `${einzug}<style${media}>/* ${p} */\n${sicherFuerHtml(cssMitDaten(lies(web(p)).replace(/\r\n/g, '\n').replace(/\s+$/, ''), web(p)), 'style')}\n${einzug}</style>\n`);
   // module script → classic script at the end of <body> (the DOM is there by then)
+  // Die Stick-Fassung erhält keine Anmeldedaten aus dem Browser.
+  html = html.replace(/^[ \t]*<script data-voltjournal>[\s\S]*?<\/script>\n/m, '');
   const skriptTag = /^[ \t]*<script type="module" src="([^"]+)"[^>]*><\/script>\n/m;
   const m = skriptTag.exec(html);
   if (!m || web(m[1]) !== EINSTIEG) fehler(`${SEITE}: <script type="module" src="js/app.js"> fehlt`);
